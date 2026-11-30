@@ -201,7 +201,7 @@
             <h1 id="m-m2" class="doc-title doc-page-title">Análise de tarefas: HTA e CTT</h1>
             <div class="header-info" style="border-left: 4px solid #a855f7;">
                 <p><strong>Autor:</strong> Matheus do Vale Lameira, matrícula 202070064 · <strong>Validador:</strong> Matheus do Vale Lameira</p>
-                <p><strong>Funcionalidades:</strong> Simulador de IRA e Street View · <strong>Conteúdo desta página:</strong> seção 3 · Tabelas 1 e 2 · Quadros 1 a 5 · Figuras 1 a 14</p>
+                <p><strong>Funcionalidades:</strong> Simulador de IRA e Street View · <strong>Conteúdo desta página:</strong> seção 3 · Tabelas 1 e 2 · Quadros 1 a 9 · Figuras 1 a 14</p>
                 <p><strong>Documento completo em PDF:</strong> <a href="docs/Grupo2MatheusdoValeEtapa5SimuladorIRAStreetView_Final.pdf" download>Baixar Grupo2MatheusdoValeEtapa5SimuladorIRAStreetView_Final.pdf</a></p>
                 <p><strong>Outros artefatos do autor:</strong> <a href="entrega5_relato-planejamento-matheus.html">Visão geral e funcionalidades</a> · <a href="entrega5_relato-m-storyboard.html">Storyboard: enredo</a> · <a href="entrega5_relato-m-planejamento-avaliacao.html">Planejamento da avaliação do storyboard e da análise de tarefas</a> · <a href="entrega5_relato-m-resultados.html">Relato dos resultados da avaliação do storyboard e da análise de tarefas</a> · <a href="entrega5_relato-m-prototipo-papel.html">Planejamento da avaliação do protótipo de papel</a> · <a href="entrega5_relato-m-relato-prototipo.html">Planejamento do relato dos resultados do protótipo de papel</a> · <a href="entrega5_relato-m-anexos-a-c.html">Anexos A a C: termo, questionário e instruções</a> · <a href="entrega5_relato-m-anexos-d-g.html">Anexos D a G: roteiro, formulário, ficha e cartões</a></p>
             </div>
@@ -374,7 +374,7 @@
                         <tr><td class="td-strong">1.1 Abrir o Street View</td><td>input: NoFluxo aberto<br>feedback: Street View aberto</td></tr>
                         <tr><td class="td-strong">1.2 Informar a sala procurada</td><td>input: nome ou número da sala<br>feedback: sala informada aceita</td></tr>
                         <tr><td class="td-strong">1.3 Ver onde a sala fica</td><td>input: sala informada<br>feedback: localização da sala exibida</td></tr>
-                        <tr class="tr-main"><td class="td-strong">2. Reconhecer o caminho até a sala&nbsp;&nbsp;2.1&gt;2.2</td><td>input: localização da sala<br>feedback: caminho reconhecido<br>plano: percorrer o trajeto e observar o entorno<br>problema potencial: o trajeto na tela não corresponde ao que o aluno vê ao andar<br>recomendação: mostrar pontos de referência do entorno ao longo do trajeto</td></tr>
+                        <tr class="tr-main"><td class="td-strong">2. Reconhecer o caminho até a sala&nbsp;&nbsp;2.1&gt;2.2</td><td>input: localização da sala<br>feedback: caminho reconhecido<br>plano: percorrer o trajeto e observar o entorno; 2.1&gt;2.2 é a ordem em que começam, e depois as duas acontecem juntas, como na CTT (|[]|)<br>problema potencial: o trajeto na tela não corresponde ao que o aluno vê ao andar<br>recomendação: mostrar pontos de referência do entorno ao longo do trajeto</td></tr>
                         <tr><td class="td-strong">2.1 Percorrer o trajeto no Street View</td><td>input: localização da sala<br>feedback: imagem atualizada a cada avanço</td></tr>
                         <tr><td class="td-strong">2.2 Observar o entorno para se situar</td><td>input: imagem do trajeto<br>feedback: aluno se sente situado</td></tr>
                         <tr class="tr-main"><td class="td-strong">3. Identificar a sala&nbsp;&nbsp;3.1&gt;3.2</td><td>input: porta ou entrada diante do aluno e imagem do Street View<br>feedback: sala confirmada<br>plano: reconhecer a entrada e a identificação e confirmar; se não for a sala procurada, voltar ao 1<br>problema potencial: portas e corredores parecidos, com a identificação da sala pouco visível<br>recomendação: destacar a identificação da sala no Street View</td></tr>
@@ -391,7 +391,7 @@
                     <tbody>
                         <tr><td class="td-strong">0</td><td>Sequência</td><td>1&gt;2&gt;3: localizar a sala, reconhecer o caminho e identificar a sala; se a sala identificada não for a procurada, voltar ao 1.</td></tr>
                         <tr><td class="td-strong">1</td><td>Sequência</td><td>1.1&gt;1.2&gt;1.3: abrir o Street View, informar a sala e ver onde ela fica.</td></tr>
-                        <tr><td class="td-strong">2</td><td>Sequência</td><td>2.1&gt;2.2: percorrer o trajeto e observar o entorno.</td></tr>
+                        <tr><td class="td-strong">2</td><td>Sequência</td><td>2.1&gt;2.2: percorrer o trajeto e observar o entorno; 2.1&gt;2.2 é a ordem em que começam, e depois as duas acontecem juntas, como na CTT (|[]|).</td></tr>
                         <tr><td class="td-strong">3</td><td>Sequência</td><td>3.1&gt;3.2: reconhecer a entrada e a identificação e confirmar; se não for a sala procurada, voltar ao 1.</td></tr>
                     </tbody>
                 </table>
@@ -439,6 +439,84 @@
             </div>
             <p class="doc-source">Fonte: Matheus do Vale Lameira (2026), derivado das Figuras 1 a 14 e das Tabelas 1 e 2; complementa o documento sem alterá-lo.</p>
 
+            <h4 class="doc-h4" id="m-s3-5">3.5 Agentes, validação e erros humanos da HTA</h4>
+            <p class="doc-text">Complemento acrescentado em 30/11/2026, derivado das Tabelas 1 e 2, dos Quadros 3 e 5 e dos resultados da avaliação; não altera as figuras. Os Quadros 6 e 7 separam em colunas as ações do aluno e as do sistema (p. 191), com plano, entrada e feedback (p. 193). Os Quadros 8 e 9 antecipam os erros prováveis pela classificação de Reason (p. 196): no desempenho baseado em habilidades, o erro é de força ou de coordenação ao operar o dispositivo; no baseado em regras, a situação é classificada de forma equivocada e leva à regra errada; no baseado em conhecimento, a situação é nova e o conhecimento é incompleto ou incorreto. A classificação é uma análise do autor, a validar em avaliações.</p>
+            <p class="doc-text"><strong>Validação com as partes interessadas (p. 196):</strong> a decomposição foi levada a um aluno (P01), em 23/10/2026, por cartões de passos (<a href="entrega5_relato-m-resultados.html#m-sumario-dos-dados-coletados">resultados</a>). No Simulador, M-QT03 a M-QT05 foram classificadas como confirmadas, M-QT06 e M-QT07 como compreendidas, M-QT02 como a revisar e M-QT01 como inconclusiva. No Street View, SV-QT3 foi confirmada, SV-QT2 ficou a revisar e SV-QT1, inconclusiva. A validação é parcial: houve um participante, e não há registro de validação com especialista.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Quadro 6: HTA do Simulador de IRA com as ações da aluna e do sistema separadas</caption>
+                    <thead><tr><th><strong>Operação</strong></th><th><strong>Plano</strong></th><th><strong>Entrada</strong></th><th><strong>Ação do aluno</strong></th><th><strong>Ação do sistema</strong></th><th><strong>Feedback (estado final)</strong></th></tr></thead>
+                    <tbody>
+                        <tr><td class="td-strong"><strong>1.1 Abrir o Simulador de IRA</strong></td><td>1.1&gt;1.2</td><td>NoFluxo aberto</td><td>Abre o Simulador de IRA.</td><td>Abre o simulador com o IRA atual e os créditos do histórico importado.</td><td>Simulador aberto</td></tr>
+                        <tr><td class="td-strong"><strong>1.2 Ler o IRA atual e os créditos</strong></td><td>1.1&gt;1.2</td><td>Simulador aberto</td><td>Lê o IRA atual e os créditos.</td><td>Mantém os valores na tela.</td><td>Valores lidos</td></tr>
+                        <tr><td class="td-strong"><strong>2.1.1 Escolher um cenário pronto</strong></td><td>2.1.1/2.1.2</td><td>Lista de disciplinas</td><td>Escolhe um cenário.</td><td>Preenche as menções do cenário.</td><td>Menções preenchidas pelo cenário</td></tr>
+                        <tr><td class="td-strong"><strong>2.1.2 Informar a menção de cada disciplina</strong></td><td>2.1.1/2.1.2</td><td>Lista de disciplinas</td><td>Informa a menção de cada disciplina.</td><td>Registra cada menção.</td><td>Menção registrada em cada disciplina</td></tr>
+                        <tr><td class="td-strong"><strong>2.2 Marcar a disciplina a trancar</strong></td><td>2.1&gt;2.2, se for o caso</td><td>Dúvida sobre trancar</td><td>Marca a disciplina como “trancar”.</td><td>Mostra o efeito do trancamento.</td><td>Efeito do trancamento mostrado</td></tr>
+                        <tr><td class="td-strong"><strong>3.1 Pedir a simulação</strong></td><td>3.1&gt;3.2&gt;3.3</td><td>Menções definidas</td><td>Pede a simulação.</td><td>Calcula o IRA projetado por código determinístico e o exibe com a fórmula.</td><td>Simulação executada</td></tr>
+                        <tr><td class="td-strong"><strong>3.2 Ler o IRA projetado e a fórmula</strong></td><td>3.1&gt;3.2&gt;3.3</td><td>Resultado exibido</td><td>Lê o valor e a fórmula.</td><td>Mantém o resultado na tela.</td><td>Valor e fórmula compreendidos</td></tr>
+                        <tr><td class="td-strong"><strong>3.3 Pedir à Darcy que explique</strong></td><td>3.1&gt;3.2&gt;3.3, se houver dúvida</td><td>Dúvida sobre o número</td><td>Pergunta à Darcy.</td><td>A Darcy explica o resultado, sem calcular.</td><td>Explicação recebida</td></tr>
+                        <tr><td class="td-strong"><strong>4.1 Comparar os cenários de IRA</strong></td><td>4.1&gt;4.2</td><td>IRA projetado de cada cenário</td><td>Compara e escolhe um cenário.</td><td>Exibe o IRA de cada cenário.</td><td>Cenário preferido escolhido</td></tr>
+                        <tr><td class="td-strong"><strong>4.2 Ajustar a grade</strong></td><td>4.1&gt;4.2</td><td>Cenário escolhido</td><td>Ajusta a grade.</td><td>Recalcula o IRA projetado.</td><td>Grade ajustada e IRA recalculado</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Quadro 7: HTA do Street View com as ações do aluno e do sistema separadas</caption>
+                    <thead><tr><th><strong>Operação</strong></th><th><strong>Plano</strong></th><th><strong>Entrada</strong></th><th><strong>Ação do aluno</strong></th><th><strong>Ação do sistema</strong></th><th><strong>Feedback (estado final)</strong></th></tr></thead>
+                    <tbody>
+                        <tr><td class="td-strong"><strong>1.1 Abrir o Street View</strong></td><td>1.1&gt;1.2&gt;1.3</td><td>NoFluxo aberto</td><td>Abre o Street View.</td><td>Apresenta a busca da sala.</td><td>Street View aberto</td></tr>
+                        <tr><td class="td-strong"><strong>1.2 Informar a sala procurada</strong></td><td>1.1&gt;1.2&gt;1.3</td><td>Nome ou número da sala</td><td>Informa a sala.</td><td>Recebe e reconhece a sala informada.</td><td>Sala informada aceita</td></tr>
+                        <tr><td class="td-strong"><strong>1.3 Ver onde a sala fica</strong></td><td>1.1&gt;1.2&gt;1.3</td><td>Sala informada</td><td>Olha a localização.</td><td>Exibe a localização da sala.</td><td>Localização da sala exibida</td></tr>
+                        <tr><td class="td-strong"><strong>2.1 Percorrer o trajeto</strong></td><td>2.1&gt;2.2, juntas depois do início</td><td>Localização da sala</td><td>Avança pelo trajeto.</td><td>Atualiza a imagem a cada avanço.</td><td>Imagem atualizada</td></tr>
+                        <tr><td class="td-strong"><strong>2.2 Observar o entorno</strong></td><td>2.1&gt;2.2, juntas depois do início</td><td>Imagem do trajeto</td><td>Observa os pontos de referência.</td><td>Mostra a imagem do entorno.</td><td>Aluno se sente situado</td></tr>
+                        <tr><td class="td-strong"><strong>3.1 Reconhecer a entrada e a identificação</strong></td><td>3.1&gt;3.2</td><td>Porta e imagem do Street View</td><td>Compara a porta com a imagem.</td><td>Mostra a imagem da entrada.</td><td>Identificação lida</td></tr>
+                        <tr><td class="td-strong"><strong>3.2 Confirmar que é a sala procurada</strong></td><td>3.1&gt;3.2; se não for, volta ao 1</td><td>Identificação lida</td><td>Confirma a sala ou volta à busca.</td><td>Se o aluno voltar, reabre a busca.</td><td>Confirmação ou volta à busca</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Quadro 8: erros humanos prováveis no Simulador de IRA, pela classificação de Reason (análise do autor)</caption>
+                    <thead><tr><th><strong>Operação</strong></th><th><strong>Erro humano provável</strong></th><th><strong>Desempenho (Reason)</strong></th><th><strong>Como evitar ou recuperar</strong></th></tr></thead>
+                    <tbody>
+                        <tr><td class="td-strong"><strong>1.1</strong></td><td>Tocar em outro item do painel e abrir outra funcionalidade.</td><td>Habilidades</td><td>Entrada do simulador bem separada no painel e volta fácil.</td></tr>
+                        <tr><td class="td-strong"><strong>1.2</strong></td><td>Tomar o IRA atual pelo projetado.</td><td>Regras</td><td>Rotular e separar “atual” e “projetado”.</td></tr>
+                        <tr><td class="td-strong"><strong>2.1.1</strong></td><td>Escolher o cenário otimista achando que é o provável.</td><td>Regras</td><td>Nomear e descrever os cenários, com as menções de cada um à vista.</td></tr>
+                        <tr><td class="td-strong"><strong>2.1.2</strong></td><td>Marcar a menção na disciplina vizinha.</td><td>Habilidades</td><td>Área de toque ampla, disciplina identificada junto da menção e correção imediata.</td></tr>
+                        <tr><td class="td-strong"><strong>2.1.2</strong></td><td>Estimar a menção sem referência de dificuldade da disciplina.</td><td>Conhecimento</td><td>Mostrar a dificuldade média das avaliações de disciplinas (Tabela 1).</td></tr>
+                        <tr><td class="td-strong"><strong>2.2</strong></td><td>Achar que marcar “trancar” tranca a disciplina de verdade.</td><td>Conhecimento</td><td>Avisar que é só uma simulação.</td></tr>
+                        <tr><td class="td-strong"><strong>3.1</strong></td><td>Pedir a simulação com disciplina sem menção, achando que o valor padrão serve.</td><td>Regras</td><td>Indicar as disciplinas sem menção antes de simular.</td></tr>
+                        <tr><td class="td-strong"><strong>3.2</strong></td><td>Tomar a projeção por IRA oficial.</td><td>Conhecimento</td><td>Aviso de que o valor é uma estimativa calculada pelo sistema (problema P-1).</td></tr>
+                        <tr><td class="td-strong"><strong>3.3</strong></td><td>Pedir à Darcy a conta e confiar no número dela.</td><td>Regras</td><td>A Darcy só explica; o cálculo vem do sistema (Tabela 1).</td></tr>
+                        <tr><td class="td-strong"><strong>4.1</strong></td><td>Entender o comentário como recomendação do sistema sobre o que trancar.</td><td>Regras</td><td>Mostrar o IRA de cada cenário sem recomendar (problema P-2).</td></tr>
+                        <tr><td class="td-strong"><strong>4.2</strong></td><td>Alterar a disciplina errada na grade.</td><td>Habilidades</td><td>Mostrar o que mudou no IRA e permitir desfazer.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Quadro 9: erros humanos prováveis no Street View, pela classificação de Reason (análise do autor)</caption>
+                    <thead><tr><th><strong>Operação</strong></th><th><strong>Erro humano provável</strong></th><th><strong>Desempenho (Reason)</strong></th><th><strong>Como evitar ou recuperar</strong></th></tr></thead>
+                    <tbody>
+                        <tr><td class="td-strong"><strong>1.1</strong></td><td>Tocar em outro item do painel no lugar do Street View.</td><td>Habilidades</td><td>Botão do Street View destacado.</td></tr>
+                        <tr><td class="td-strong"><strong>1.2</strong></td><td>Errar a digitação do número da sala.</td><td>Habilidades</td><td>Aceitar variações e sugerir salas.</td></tr>
+                        <tr><td class="td-strong"><strong>1.2</strong></td><td>Informar a sala no formato errado ou confundir o campus ou o bloco.</td><td>Regras</td><td>Menus de campus e de bloco (problema P-4) e aceitar variações.</td></tr>
+                        <tr><td class="td-strong"><strong>1.2</strong></td><td>Não saber o código da sala.</td><td>Conhecimento</td><td>Busca pela matéria (problema P-5).</td></tr>
+                        <tr><td class="td-strong"><strong>1.3</strong></td><td>Interpretar mal a localização mostrada.</td><td>Conhecimento</td><td>Pontos de referência nomeados.</td></tr>
+                        <tr><td class="td-strong"><strong>2.1</strong></td><td>Tocar em voltar querendo avançar.</td><td>Habilidades</td><td>Controles afastados e rotulados.</td></tr>
+                        <tr><td class="td-strong"><strong>2.2</strong></td><td>Tomar um corredor parecido pelo certo.</td><td>Regras</td><td>Referências que distingam os corredores e indicação de direção.</td></tr>
+                        <tr><td class="td-strong"><strong>3.1</strong></td><td>Ler a placa de uma porta vizinha.</td><td>Regras</td><td>Destacar a identificação da sala procurada (Tabela 2).</td></tr>
+                        <tr><td class="td-strong"><strong>3.2</strong></td><td>Confirmar sem conferir a placa.</td><td>Habilidades</td><td>Mostrar o número procurado junto da confirmação.</td></tr>
+                        <tr><td class="td-strong"><strong>3.2</strong></td><td>Não saber o que fazer se a aula tiver mudado de sala.</td><td>Conhecimento</td><td>Mostrar a matéria e o horário junto da sala.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Matheus do Vale Lameira (2026), derivado das Tabelas 1 e 2, dos Quadros 3 e 5 e do relato dos resultados; classificação de Reason conforme Barbosa e Silva (2010), p. 196.</p>
+
 <div class="doc-history">
 <section class="section-container" style="max-width: 1000px; margin: 3rem auto 0; padding: 0 1rem;">
             <h2 style="font-size: 2rem; margin-bottom: 2rem; font-weight: 400; text-align: left;">Histórico de versão</h2>
@@ -460,7 +538,7 @@
                             <td style="padding: 1.5rem 1rem; color: #a1a1aa;">23/10/2026</td>
                             <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Publicação de Análise de tarefas, HTA e CTT, a partir do documento Grupo2MatheusdoValeEtapa5SimuladorIRAStreetView_Final, sem alteração do conteúdo</td>
                             <td style="padding: 1.5rem 1rem; color: #ef4444;">Matheus do Vale Lameira</td>
-                            <td style="padding: 1.5rem 1rem; color: #ef4444;">A definir (validação pendente)</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Matheus do Vale Lameira (validação do autor)</td>
                             <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): estruturação da página no padrão da Entrega 5 e revisão da estrutura; o conteúdo é do autor</td>
                         </tr>
                         <tr>
@@ -468,8 +546,24 @@
                             <td style="padding: 1.5rem 1rem; color: #a1a1aa;">23/10/2026</td>
                             <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Inclusão dos Quadros 1 a 5, com os planos da HTA, a legenda da CTT e a especificação dos nós, e do texto alternativo detalhado de cada diagrama</td>
                             <td style="padding: 1.5rem 1rem; color: #ef4444;">Matheus do Vale Lameira</td>
-                            <td style="padding: 1.5rem 1rem; color: #ef4444;">A definir (validação pendente)</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Matheus do Vale Lameira (validação do autor)</td>
                             <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): estruturação da página no padrão da Entrega 5 e revisão da estrutura; o conteúdo é do autor</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.2</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Itens 33, 35, 36, 38 e 39: plano 2 do Street View compatível com a CTT; Quadros 6 a 9 com ações por agente, entradas, feedback, validação e erros pela classificação de Reason</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Matheus do Vale Lameira</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Matheus do Vale Lameira (validação do autor)</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): verificação pela lista de 105 itens e redação das correções, validado pelo autor</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.3</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Revisão final de 30/11/2026: registros do autor marcados como validados</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Matheus do Vale Lameira</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Matheus do Vale Lameira (validação do autor)</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): aplicação das correções, das validações e dos hiperlinks pedidos pelo autor</td>
                         </tr>
                     </tbody>
                 </table>
