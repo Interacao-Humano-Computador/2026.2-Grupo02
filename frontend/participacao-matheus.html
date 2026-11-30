@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Participação de Matheus do Vale Lameira por etapa: documentos criados e revisados, com hiperlinks.">
+    <title>Participação de Matheus | IHC Grupo 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .landing-body {
+            background: #000000;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #fafafa;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; align-items: center; }
+        .navbar-links a { color: #a1a1aa; text-decoration: none; transition: color 0.3s; }
+        .navbar-links a:hover { color: #a855f7; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+        .text-gradient-purple {
+            background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .section-container { max-width: 1080px; margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+        .footer-institutional { padding: 4rem 2rem; text-align: center; background: #000000; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto; }
+
+        /* Estilos do Documento */
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(9, 9, 11, 0.6);
+            backdrop-filter: blur(12px);
+            font-size: 0.88rem;
+            margin-bottom: 3rem;
+            border-radius: 12px;
+            position: sticky;
+            top: 1rem;
+            z-index: 50;
+        }
+        .doc-nav a { color: #a1a1aa; font-weight: 500; text-decoration: none; transition: all 0.2s; padding: 0.35rem 0.75rem; border-radius: 6px; }
+        .doc-nav a:hover { color: #fafafa; background: rgba(255,255,255,0.05); }
+        .doc-nav a.highlight-back { color: #34d399; font-weight: 600; }
+        
+        .header-info {
+            background: rgba(9, 9, 11, 0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        @media (max-width: 768px) {
+            .header-info { grid-template-columns: 1fr; }
+        }
+        .header-info-content { color: #a1a1aa; font-size: 0.95rem; line-height: 1.8; }
+        .header-info-content strong { color: #fafafa; }
+        .header-info-content a { color: #10b981; text-decoration: none; }
+        .header-info-content a:hover { text-decoration: underline; }
+
+        .btn-download-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: #ffffff !important;
+            padding: 0.85rem 1.4rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .btn-download-pdf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+            color: #ffffff !important;
+        }
+
+        h1.doc-title { font-size: 2.5rem; border-bottom: 1px solid rgba(16, 185, 129, 0.3); padding-bottom: 1rem; margin-bottom: 2rem; color: #fafafa; letter-spacing: -0.5px; }
+        h2.doc-section { font-size: 1.75rem; color: #10b981; margin-top: 3.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.75rem; margin-bottom: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        h3.doc-subsection { font-size: 1.25rem; color: #fafafa; margin-top: 2rem; margin-bottom: 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+        
+        p.doc-text, ul.doc-list li, ol.doc-list li { font-size: 1rem; color: #e4e4e7; line-height: 1.8; margin-bottom: 1.25rem; }
+        ul.doc-list, ol.doc-list { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+
+        /* Dashboard de Métricas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .stat-card {
+            background: rgba(9, 9, 11, 0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #10b981, #34d399);
+        }
+
+        .stat-header { display: flex; justify-content: space-between; align-items: center; }
+        .stat-group-name { font-size: 1.1rem; font-weight: 700; color: #ffffff; }
+        .stat-target { font-size: 0.8rem; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+        }
+        .progress-segment { height: 100%; transition: width 0.6s ease; }
+        .segment-conforme { background-color: #10b981; }
+        .segment-nao-se-aplica { background-color: #3b82f6; }
+        .segment-nao-conforme { background-color: #ef4444; }
+
+        .stat-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            font-size: 0.8rem;
+            color: #d4d4d8;
+        }
+        .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+        .legend-indicator { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+        /* Tabelas padronizadas */
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: #09090b;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+        .table-standard { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        .table-standard caption { text-align: left; padding: 1.25rem 1rem; color: #a1a1aa; font-style: italic; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .table-standard th { padding: 1.25rem 1rem; font-weight: 700; color: #fafafa; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); }
+        .table-standard td { padding: 1.1rem 1rem; color: #a1a1aa; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+        .table-standard tr:hover td { background: rgba(255,255,255,0.015); }
+        .table-standard tr:last-child td { border-bottom: none; }
+
+        /* Badges de Status */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-conforme {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .badge-nao-se-aplica {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .badge-nao-conforme {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-incompleto { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .segment-incompleto { background-color: #f59e0b; }
+        body.alto-contraste .badge-incompleto { background: #fff7e6 !important; color: #000000 !important; border-color: #000000 !important; }
+
+        .note-box {
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 4px solid #10b981;
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+            color: #d1fae5;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .note-box strong { color: #ffffff; }
+
+        body.alto-contraste .landing-body { background: #ffffff !important; color: #000000 !important; }
+        body.alto-contraste .doc-nav { background: #f4f4f5 !important; border-color: #000000 !important; }
+        body.alto-contraste .doc-nav a { color: #000000 !important; }
+
+        /* Gráficos da inspeção */
+        .chart-card { background: rgba(9, 9, 11, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.5rem; margin: 0 0 2.5rem; }
+        .chart-card figcaption { font-weight: 700; color: #fafafa; margin-bottom: 0.35rem; line-height: 1.5; }
+        .chart-sub { color: #a1a1aa; font-size: 0.88rem; margin: 0 0 1.25rem; line-height: 1.6; }
+        .chart-source { color: #a1a1aa; font-size: 0.85rem; margin: 1.25rem 0 0; }
+        .chart-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 1.25rem; padding: 0; list-style: none; font-size: 0.85rem; color: #d4d4d8; }
+        .chart-legend li { display: flex; align-items: center; gap: 0.45rem; margin: 0; }
+        .chart-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+        .c-conforme { background-color: #10b981; }
+        .c-incompleto { background-color: #f59e0b; }
+        .c-nao-conforme { background-color: #ef4444; }
+        .c-nao-se-aplica { background-color: #3b82f6; }
+
+        .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.9rem; }
+        .bar-row:last-of-type { margin-bottom: 0; }
+        .bar-label { flex: 0 0 170px; color: #e4e4e7; font-size: 0.92rem; font-weight: 600; line-height: 1.4; }
+        .bar-label small { display: block; color: #a1a1aa; font-weight: 400; font-size: 0.8rem; }
+        .bar-track { flex: 1 1 200px; height: 22px; background: rgba(255,255,255,0.05); border-radius: 0 4px 4px 0; border-left: 1px solid rgba(255,255,255,0.25); }
+        .bar-fill { height: 100%; border-radius: 0 4px 4px 0; min-width: 0; }
+        .bar-value { flex: 0 0 96px; color: #fafafa; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+        .bar-value small { color: #a1a1aa; font-size: 0.8rem; }
+
+        .stack-track { flex: 1 1 200px; height: 30px; border-left: 1px solid rgba(255,255,255,0.25); }
+        .stack-bar { display: flex; gap: 2px; height: 100%; }
+        .stack-seg { display: flex; align-items: center; justify-content: center; color: #09090b; font-weight: 700; font-size: 0.88rem; min-width: 0; }
+        .stack-seg:last-child { border-radius: 0 4px 4px 0; }
+
+        .item-group { color: #a1a1aa; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; margin: 1.25rem 0 0.6rem; }
+        .item-group:first-of-type { margin-top: 0; }
+        .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 0.6rem; }
+        .item-tile { display: block; border: 1px solid rgba(255,255,255,0.1); border-left-width: 5px; border-radius: 6px; padding: 0.55rem 0.7rem; background: rgba(255,255,255,0.02); text-decoration: none; transition: background 0.2s; }
+        .item-tile:hover, .item-tile:focus-visible { background: rgba(255,255,255,0.07); }
+        .item-tile strong { display: block; color: #fafafa; font-size: 0.95rem; }
+        .item-tile span { color: #d4d4d8; font-size: 0.8rem; white-space: nowrap; }
+        .t-conforme { border-left-color: #10b981; }
+        .t-incompleto { border-left-color: #f59e0b; }
+        .t-nao-conforme { border-left-color: #ef4444; }
+
+        .doc-content p a, .doc-content li a { color: #34d399; text-underline-offset: 2px; }
+        tr:target td { background: rgba(16, 185, 129, 0.08); }
+
+        body.alto-contraste .chart-card { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .bar-track { background: #e5e7eb !important; border-left-color: #000000 !important; }
+        body.alto-contraste .stack-track { border-left-color: #000000 !important; }
+        body.alto-contraste .item-tile { background: #ffffff !important; border-top-color: #000000 !important; border-right-color: #000000 !important; border-bottom-color: #000000 !important; }
+        body.alto-contraste .item-tile strong { color: #000000 !important; }
+        body.alto-contraste .note-box { background: #ecfdf5 !important; }
+    </style>
+    <style>:root { --doc-accent: #10b981; }</style>
+</head>
+<body class="landing-body">
+    
+    <!-- LAYOUT PRINCIPAL COM MENU LATERAL (SIDEBAR) -->
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <a href="index.html" style="text-decoration: none;">
+                        <span class="logo-text" style="color: #fff; text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 20px #a855f7; font-weight: 900; letter-spacing: 1px; font-style: italic;">NOFLX UNB</span>
+                    </a>
+                </div>
+                <button class="sidebar-toggle-close" id="sidebarCloseBtn" aria-label="Fechar Menu">✕</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Navegação</div>
+                <ul class="sidebar-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="entregas.html" class="sidebar-btn-outline">Entregas</a></li>
+                    <li><a href="atas.html">Atas</a></li>
+                    <li><a href="planejamento.html">Planejamento</a></li>
+                </ul>
+
+                <div class="sidebar-dashboard-box">
+                    <a href="dashboard.html" class="btn-dashboard">Dashboard ➔</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-accessibility">
+                    <button id="btnContraste" class="btn-contraste-icon" aria-label="Alternar Alto Contraste" title="Alternar Alto Contraste"></button>
+                </div>
+            </div>
+        </aside>
+
+        <button class="sidebar-mobile-toggle" id="sidebarOpenBtn" aria-label="Abrir Menu">☰</button>
+
+        <div class="main-wrapper">
+
+    <main style="display: flex; flex-direction: column; flex: 1;">
+        <div class="doc-layout">
+                <aside class="doc-stagenav" aria-label="Etapas">
+                    <a class="doc-stagenav-back" href="entregas.html">← Menu de Entregas</a>
+                    <p class="doc-stagenav-title">Participação por etapa</p>
+                    <ul>
+                        <li><a href="participacao-matheus.html" class="active" aria-current="page">Matheus do Vale Lameira</a></li>
+                        <li><a href="#etapa-1">Etapa 1</a></li>
+                        <li><a href="#etapa-2">Etapa 2</a></li>
+                        <li><a href="#etapa-3">Etapa 3</a></li>
+                        <li><a href="#etapa-4">Etapa 4</a></li>
+                        <li><a href="#etapa-5">Etapa 5</a></li>
+                        <li><a href="#etapa-6">Etapa 6</a></li>
+                        <li><a href="#etapa-7">Etapa 7</a></li>
+                        <li><a href="#etapa-8">Etapa 8</a></li>
+                    </ul>
+                </aside>
+            <article class="doc-content">
+            <div class="header-info">
+                <div class="header-info-content">
+                    <p><strong>Integrante:</strong> Matheus do Vale Lameira, matrícula 202070064</p>
+                    <p><strong>Grupo:</strong> 02, NoFluxoUnB | <strong>Disciplina:</strong> Interação Humano-Computador, 2026.2</p>
+                    <p><strong>Professor:</strong> Prof. Dr. André Barros de Sales</p>
+                    <p><strong>Modelo seguido:</strong> <a href="https://docs.google.com/spreadsheets/d/1ffFUf-Bq6wfhiNHA2QBVmuRpzA7DXaKcYr7YtXpczLk/edit?gid=675832063#gid=675832063" target="_blank" rel="noopener">planilha Afinamento de Participações</a></p>
+                </div>
+            </div>
+
+            <h1 class="doc-title">Participação de Matheus do Vale Lameira por etapa<span class="text-gradient">.</span></h1>
+            <p class="doc-text"><strong>A</strong>, autor ou coautor do documento; <strong>R</strong>, revisor registrado no histórico de versão. A quantidade conta as páginas ligadas. Só entra o que o site comprova, pela tabela de contribuição, pelo cabeçalho, pelo histórico de versão ou pela lista de inspetores. Documentos feitos em grupo estão marcados.</p>
+
+            <h2 class="doc-section" id="resumo">Resumo</h2>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 1: documentos criados e revisados por etapa.</caption>
+                    <thead><tr><th>Etapa</th><th>Documentos criados (A)</th><th>Documentos revisados (R)</th></tr></thead>
+                    <tbody>
+                        <tr><td><a href="#etapa-1">Etapa 1</a></td><td>4</td><td>5</td></tr>
+                        <tr><td><a href="#etapa-2">Etapa 2</a></td><td>16</td><td>1</td></tr>
+                        <tr><td><a href="#etapa-3">Etapa 3</a></td><td>8</td><td>1</td></tr>
+                        <tr><td><a href="#etapa-4">Etapa 4</a></td><td>9</td><td>2</td></tr>
+                        <tr><td><a href="#etapa-5">Etapa 5</a></td><td>10</td><td>0</td></tr>
+                        <tr><td><a href="#etapa-6">Etapa 6</a></td><td>9</td><td>1</td></tr>
+                        <tr><td><a href="#etapa-7">Etapa 7</a></td><td>11</td><td>0</td></tr>
+                        <tr><td><a href="#etapa-8">Etapa 8</a></td><td>2</td><td>0</td></tr>
+                        <tr><td class="td-strong">Total</td><td><strong>69</strong></td><td><strong>10</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="doc-section" id="etapa-1">Etapa 1</h2>
+            <p class="doc-text"><a href="entrega1.html">Abrir a Etapa 1</a></p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 2: participação de Matheus do Vale Lameira na Etapa 1.</caption>
+                    <thead><tr><th>Artefato ou atividade</th><th>Papel</th><th>Documentos</th><th>Quantidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Ferramentas do projeto</td><td>A</td><td><a href="entrega1_ferramentas.html">Ferramentas (documento)</a> · <a href="plan_ferramentas.html">Ferramentas (planejamento)</a></td><td>2 (com hiperlink)</td></tr>
+                        <tr><td>Site no GitHub Pages, menu lateral e padronização dos artefatos</td><td>A</td><td><a href="entrega1.html">Entrega 1</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Atas e apresentações</td><td>R</td><td><a href="atas.html">Atas</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Sites avaliados</td><td>R</td><td><a href="plan_sites.html">Sites avaliados</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Página inicial, equipe e dashboard</td><td>R</td><td><a href="index.html">Início</a> · <a href="equipe.html">Equipe</a> · <a href="dashboard.html">Dashboard</a></td><td>3 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao1.html">Inspeção da Etapa 1</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados</td><td>A</td><td>Soma das linhas com A</td><td><strong>4</strong></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados</td><td>R</td><td>Soma das linhas com R</td><td><strong>5</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2 class="doc-section" id="etapa-2">Etapa 2</h2>
+            <p class="doc-text"><a href="entrega2.html">Abrir a Etapa 2</a></p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 3: participação de Matheus do Vale Lameira na Etapa 2.</caption>
+                    <thead><tr><th>Artefato ou atividade</th><th>Papel</th><th>Documentos</th><th>Quantidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>R</td><td><a href="atas.html">Atas</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Aspectos éticos</td><td>A</td><td><a href="entrega2_etica.html">Aspectos éticos</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Coleta de dados: sessões e termos de consentimento (em grupo)</td><td>A</td><td><a href="entrega2_base.html">Base de dados das personas</a> · <a href="entrega2_apendice-a.html">Apêndice A, gravações</a></td><td>2 (com hiperlink)</td></tr>
+                        <tr><td>Perfil de usuário, com o Perfil 9 e os atributos (em grupo)</td><td>A</td><td><a href="entrega2_perfis.html">Perfis</a> · <a href="entrega2_atributos.html">Atributos</a></td><td>2 (com hiperlink)</td></tr>
+                        <tr><td>Personas Caio Ferreira e Helena Duarte, e elenco (em grupo)</td><td>A</td><td><a href="entrega2_personas.html">Personas</a> · <a href="entrega2_elenco.html">Elenco</a></td><td>2 (com hiperlink)</td></tr>
+                        <tr><td>Cenários, com o Cenário 8 (em grupo)</td><td>A</td><td><a href="entrega2_cenarios.html">Cenários</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Análise de tarefas (HTA) da TAR-03, TAR-04 e TAR-11</td><td>A</td><td><a href="entrega2_tarefas.html">Análise de tarefas</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo (listas de verificação)</td><td>A</td><td><a href="entrega2_lv-coleta.html">Coleta de dados</a> · <a href="entrega2_lv-perfil.html">Perfil</a> · <a href="entrega2_lv-personas.html">Personas</a> · <a href="entrega2_lv-cenarios.html">Cenários</a> · <a href="entrega2_lv-hta.html">HTA</a> · <a href="entrega2_lv-ctt.html">CTT</a></td><td>6 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao2.html">Inspeção da Etapa 2</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados</td><td>A</td><td>Soma das linhas com A</td><td><strong>16</strong></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados</td><td>R</td><td>Soma das linhas com R</td><td><strong>1</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2 class="doc-section" id="etapa-3">Etapa 3</h2>
+            <p class="doc-text"><a href="entrega3.html">Abrir a Etapa 3</a></p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 4: participação de Matheus do Vale Lameira na Etapa 3.</caption>
+                    <thead><tr><th>Artefato ou atividade</th><th>Papel</th><th>Documentos</th><th>Quantidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>R</td><td><a href="atas.html">Atas</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Características da plataforma (com Felipe)</td><td>A</td><td><a href="entrega3_plataforma.html">Características da plataforma</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Princípios gerais de projeto (com Felipe)</td><td>A</td><td><a href="entrega3_principios.html">Princípios gerais</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Guia de estilo (com Felipe)</td><td>A</td><td><a href="entrega3_guia.html">Guia de estilo</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo (listas de verificação)</td><td>A</td><td><a href="entrega3_lv-principios.html">Princípios</a> · <a href="entrega3_lv-plataforma.html">Plataforma</a> · <a href="entrega3_lv-metas.html">Metas</a> · <a href="entrega3_lv-guia.html">Guia de estilo</a></td><td>4 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao3.html">Inspeção da Etapa 3</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados</td><td>A</td><td>Soma das linhas com A</td><td><strong>8</strong></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados</td><td>R</td><td>Soma das linhas com R</td><td><strong>1</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2 class="doc-section" id="etapa-4">Etapa 4</h2>
+            <p class="doc-text"><a href="entrega4.html">Abrir a Etapa 4</a></p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 5: participação de Matheus do Vale Lameira na Etapa 4.</caption>
+                    <thead><tr><th>Artefato ou atividade</th><th>Papel</th><th>Documentos</th><th>Quantidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>R</td><td><a href="atas.html">Atas</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Planejamento da avaliação do storyboard e da análise de tarefas (em grupo)</td><td>A</td><td><a href="entrega4_storyboard.html">Storyboard</a> · <a href="entrega4_analise-tarefas.html">Análise de tarefas</a></td><td>2 (com hiperlink)</td></tr>
+                        <tr><td>Planejamento do relato dos resultados</td><td>A</td><td><a href="entrega4_planejamento-relato-matheus.html">Visão geral</a> · <a href="entrega4_relato-m-sessao-severidade.html">Sessão e severidade</a> · <a href="entrega4_relato-m-resultados.html">Modelos de resultados</a> · <a href="entrega4_relato-m-hipoteses-comunicacao.html">Hipóteses e comunicação</a> · <a href="entrega4_relato-m-problemas-reprojeto.html">Problemas e reprojeto</a></td><td>5 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo: lista de verificação do storyboard (com Felipe)</td><td>A</td><td><a href="entrega4_lv-visao.html">Lista de verificação</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao4.html">Inspeção da Etapa 4</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Plano de trabalho por integrante</td><td>R</td><td><a href="entrega4_plano-trabalho.html">Plano de trabalho</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados</td><td>A</td><td>Soma das linhas com A</td><td><strong>9</strong></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados</td><td>R</td><td>Soma das linhas com R</td><td><strong>2</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2 class="doc-section" id="etapa-5">Etapa 5</h2>
+            <p class="doc-text"><a href="entrega5.html">Abrir a Etapa 5</a></p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 6: participação de Matheus do Vale Lameira na Etapa 5.</caption>
+                    <thead><tr><th>Artefato ou atividade</th><th>Papel</th><th>Documentos</th><th>Quantidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Visão geral e anexos</td><td>A</td><td><a href="entrega5_relato-planejamento-matheus.html">Visão geral</a> · <a href="entrega5_relato-m-anexos-a-c.html">Anexos A a C</a> · <a href="entrega5_relato-m-anexos-d-g.html">Anexos D a G</a></td><td>3 (com hiperlink)</td></tr>
+                        <tr><td>Storyboards</td><td>A</td><td><a href="entrega5_relato-m-storyboard.html">Storyboard</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>HTA e CTT</td><td>A</td><td><a href="entrega5_relato-m-analise-tarefas.html">Análise de tarefas</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Planejamento da avaliação do storyboard e da análise de tarefas</td><td>A</td><td><a href="entrega5_relato-m-planejamento-avaliacao.html">Planejamento</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Execução e relato da avaliação do storyboard e da análise de tarefas</td><td>A</td><td><a href="entrega5_relato-m-resultados.html">Resultados</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Planejamento da avaliação do protótipo de papel</td><td>A</td><td><a href="entrega5_relato-m-prototipo-papel.html">Planejamento</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Planejamento do relato do protótipo de papel</td><td>A</td><td><a href="entrega5_relato-m-relato-prototipo.html">Planejamento do relato</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo + 1 (inspetor)</td><td>A</td><td><a href="inspecao5.html">Inspeção da Etapa 5</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados</td><td>A</td><td>Soma das linhas com A</td><td><strong>10</strong></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados</td><td>R</td><td>Soma das linhas com R</td><td><strong>0</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2 class="doc-section" id="etapa-6">Etapa 6</h2>
+            <p class="doc-text"><a href="entrega6.html">Abrir a Etapa 6</a></p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 7: participação de Matheus do Vale Lameira na Etapa 6.</caption>
+                    <thead><tr><th>Artefato ou atividade</th><th>Papel</th><th>Documentos</th><th>Quantidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>R</td><td><a href="atas.html">Atas</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Visão geral e anexos</td><td>A</td><td><a href="entrega6_relato-m-visao-geral.html">Visão geral</a> · <a href="entrega6_relato-m-anexos-a-c.html">Anexos A a C</a> · <a href="entrega6_relato-m-anexos-d-f.html">Anexos D a F</a></td><td>3 (com hiperlink)</td></tr>
+                        <tr><td>Protótipo de papel</td><td>A</td><td><a href="entrega6_relato-m-prototipo-papel.html">Protótipo de papel</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Relato dos resultados do protótipo de papel</td><td>A</td><td><a href="entrega6_relato-m-relato-prototipo-papel.html">Relato</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Planejamento da avaliação do protótipo de alta fidelidade</td><td>A</td><td><a href="entrega6_relato-m-alta-fidelidade.html">Planejamento</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Planejamento do relato dos resultados do protótipo de alta fidelidade</td><td>A</td><td><a href="entrega6_relato-m-relato-alta-fidelidade.html">Planejamento do relato</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo (lista de verificação da Entrega 6, em grupo)</td><td>A</td><td><a href="entrega6_lv-visao.html">Lista de verificação</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo + 1 (inspetor)</td><td>A</td><td><a href="inspecao6.html">Inspeção da Etapa 6</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados</td><td>A</td><td>Soma das linhas com A</td><td><strong>9</strong></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados</td><td>R</td><td>Soma das linhas com R</td><td><strong>1</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2 class="doc-section" id="etapa-7">Etapa 7</h2>
+            <p class="doc-text"><a href="entrega7.html">Abrir a Etapa 7</a></p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 8: participação de Matheus do Vale Lameira na Etapa 7.</caption>
+                    <thead><tr><th>Artefato ou atividade</th><th>Papel</th><th>Documentos</th><th>Quantidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Protótipo de alta fidelidade</td><td>A</td><td><a href="entrega7_relato-m-prototipo-alta-fidelidade.html">Visão geral e protótipo</a> · <a href="prototipo-matheus/index.html">Protótipo do Street View</a></td><td>2 (com hiperlink)</td></tr>
+                        <tr><td>Planejamento da avaliação do protótipo de alta fidelidade</td><td>A</td><td><a href="entrega7_relato-m-planejamento-alta-fidelidade.html">Planejamento</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Relato dos resultados do protótipo de alta fidelidade</td><td>A</td><td><a href="entrega7_relato-m-relato-alta-fidelidade.html">Relato</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Anexos A a G</td><td>A</td><td><a href="entrega7_relato-m-anexos-a-c.html">Anexos A a C</a> · <a href="entrega7_relato-m-anexos-d-f.html">Anexos D a F</a> · <a href="entrega7_relato-m-anexo-g-guia-aplicacao.html">Anexo G</a></td><td>3 (com hiperlink)</td></tr>
+                        <tr><td>Aval do professor e legenda dos códigos</td><td>A</td><td><a href="entrega7_aval-professor.html">Aval do professor</a> · <a href="entrega7_legenda.html">Legenda</a></td><td>2 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo: lista de verificação da Entrega 7</td><td>A</td><td><a href="entrega7_lv-visao.html">Lista de verificação</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo + 1 (inspetor)</td><td>A</td><td><a href="inspecao7.html">Inspeção da Etapa 7</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados</td><td>A</td><td>Soma das linhas com A</td><td><strong>11</strong></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados</td><td>R</td><td>Soma das linhas com R</td><td><strong>0</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2 class="doc-section" id="etapa-8">Etapa 8</h2>
+            <p class="doc-text"><a href="inspecao8.html">Abrir a Etapa 8</a></p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 9: participação de Matheus do Vale Lameira na Etapa 8.</caption>
+                    <thead><tr><th>Artefato ou atividade</th><th>Papel</th><th>Documentos</th><th>Quantidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Verificação dos artefatos de Felipe (inspetor, 105 itens)</td><td>A</td><td><a href="inspecao8.html">Inspeção do próprio grupo</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td>Verificação do grupo + 1: artefatos do Grupo 1 (com Felipe)</td><td>A</td><td><a href="inspecao8_grupo1.html">Inspeção do Grupo 1</a></td><td>1 (com hiperlink)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados</td><td>A</td><td>Soma das linhas com A</td><td><strong>2</strong></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados</td><td>R</td><td>Soma das linhas com R</td><td><strong>0</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="doc-history">
+            <h2 class="doc-section">Histórico de versão</h2>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <thead><tr><th>Versão</th><th>Data</th><th>Descrição</th><th>Autor(es)</th><th>Revisor(es)</th><th>Declaração de ferramenta de IA</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td>1.0</td>
+                            <td>30/11/2026</td>
+                            <td>Criação da tabela de participação no formato da planilha do professor, a partir das tabelas de contribuição e dos históricos de versão do site</td>
+                            <td>Matheus do Vale Lameira</td>
+                            <td>A definir (validação pendente)</td>
+                            <td>Claude (Anthropic): montagem da tabela a partir dos registros do site, a validar pelo autor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            </div>
+
+            </article>
+
+            <nav class="doc-toc" aria-label="Índice desta página">
+                <p class="doc-toc-title">Índice</p>
+                <ul id="docTocList"></ul>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="footer-institutional">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="color: #fafafa; margin-bottom: 1rem;">IHC - Grupo 2</h3>
+            <p style="color: #a1a1aa; line-height: 1.6; margin-bottom: 2rem;">
+                Documentação e verificação dos artefatos da disciplina de Interação Humano-Computador da Universidade de Brasília.
+            </p>
+            <div style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: #71717a; font-size: 0.85rem;">
+                Universidade de Brasília (UnB) &copy; 2026<br>Campus UnB Gama (FGA)
+            </div>
+        </div>
+    </footer>
+
+        </div> <!-- fim main-wrapper -->
+    </div> <!-- fim app-layout -->
+
+    <script src="js/components/highContrastBtn.js"></script>
+    <script src="js/components/botaoTamanhoFonte.js"></script>
+    <script src="js/components/docToc.js"></script>
+    <script src="js/components/youHere.js"></script>
+</body>
+</html>
