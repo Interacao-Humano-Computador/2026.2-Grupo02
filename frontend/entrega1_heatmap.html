@@ -58,6 +58,19 @@
         .table-standard td { padding: 1.25rem 1rem; color: #a1a1aa; border-bottom: 1px solid rgba(255,255,255,0.05); }
         .table-standard tr:last-child td { border-bottom: none; }
         .table-header-highlight { background: rgba(168, 85, 247, 0.1); color: #d8b4fe !important; text-align: center; }
+        .e1-hm td.hm { font-family: 'JetBrains Mono', monospace; font-weight: 700; text-align: center; color: #fafafa; }
+        .e1-hm td.hm-7 { background: rgba(168, 85, 247, 0.85); }
+        .e1-hm td.hm-6 { background: rgba(168, 85, 247, 0.62); }
+        .e1-hm td.hm-5 { background: rgba(168, 85, 247, 0.42); }
+        .e1-hm td.hm-4 { background: rgba(168, 85, 247, 0.26); }
+        .e1-hm td.hm-3 { background: rgba(168, 85, 247, 0.14); }
+        .e1-hm td.hm-2 { background: rgba(168, 85, 247, 0.06); color: #a1a1aa; }
+        body.alto-contraste .e1-hm td.hm { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+        body.alto-contraste .e1-hm td.hm-7 { background: #6b21a8 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+        body.alto-contraste .e1-hm td.hm-6 { background: #a855f7 !important; }
+        body.alto-contraste .e1-hm td.hm-5 { background: #d8b4fe !important; }
+        body.alto-contraste .e1-hm td.hm-4 { background: #e9d5ff !important; }
+        body.alto-contraste .e1-hm td.hm-3, body.alto-contraste .e1-hm td.hm-2 { background: #ffffff !important; }
     </style>
     <style>:root { --doc-accent: #a855f7; }</style>
 </head>
@@ -140,10 +153,10 @@
             <article class="doc-content">
                 <p class="doc-breadcrumb"><a href="entregas.html">Entregas</a> › <a href="entrega1.html">Entrega 1</a></p>
 <h1 id="heatmap" class="doc-title doc-page-title">3. Heatmap de Disponibilidade dos Integrantes</h1>
-            <p class="doc-text">A grade a seguir apresenta a disponibilidade semanal dos integrantes da equipe, cruzando dias da semana e faixas de horário. A intensidade da cor e o número em cada célula indicam a quantidade de integrantes disponíveis naquele intervalo, permitindo identificar os melhores horários para reuniões e sessões de trabalho conjunto.</p>
+            <p class="doc-text">A grade da Tabela 3 apresenta a disponibilidade semanal dos integrantes da equipe, cruzando dias da semana e faixas de horário. A intensidade da cor e o número em cada célula indicam a quantidade de integrantes disponíveis naquele intervalo, permitindo identificar os melhores horários para reuniões e sessões de trabalho conjunto.</p>
             
             <div class="table-wrapper">
-                <table class="table-standard" style="text-align: center;">
+                <table class="table-standard e1-hm" style="text-align: center;">
                     <caption style="text-align: left; padding: 1rem; color: #a1a1aa; font-style: italic; font-size: 0.9rem;">Tabela 3 — Heatmap de disponibilidade semanal dos integrantes. Fonte: elaborado pelos autores, 2026.</caption>
                     <thead>
                         <tr>
@@ -151,20 +164,20 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">08:00-09:00</td><td>5</td><td>3</td><td>2</td><td>3</td><td>4</td><td>2</td><td>6</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">09:00-10:00</td><td>3</td><td>5</td><td>2</td><td>2</td><td>2</td><td>3</td><td>6</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">10:00-11:00</td><td>7</td><td>3</td><td>2</td><td>2</td><td>2</td><td>3</td><td>7</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">11:00-12:00</td><td>7</td><td>3</td><td>2</td><td>2</td><td>3</td><td>4</td><td>7</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">12:00-13:00</td><td>7</td><td>3</td><td>3</td><td>3</td><td>4</td><td>2</td><td>7</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">13:00-14:00</td><td>6</td><td>3</td><td>3</td><td>3</td><td>2</td><td>4</td><td>7</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">14:00-15:00</td><td>6</td><td>3</td><td>3</td><td>2</td><td>4</td><td>3</td><td>7</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">15:00-16:00</td><td>3</td><td>6</td><td>3</td><td>2</td><td>3</td><td>4</td><td>6</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">16:00-17:00</td><td>5</td><td>6</td><td>3</td><td>3</td><td>4</td><td>3</td><td>6</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">17:00-18:00</td><td>5</td><td>6</td><td>3</td><td>3</td><td>3</td><td>4</td><td>6</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">18:00-19:00</td><td>6</td><td>6</td><td>4</td><td>4</td><td>4</td><td>5</td><td>6</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">19:00-20:00</td><td>7</td><td>6</td><td>5</td><td>6</td><td>7</td><td>5</td><td>7</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">20:00-21:00</td><td>7</td><td>7</td><td>6</td><td>7</td><td>7</td><td>6</td><td>7</td></tr>
-                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">21:00-22:00</td><td>7</td><td>7</td><td>6</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">08:00-09:00</td><td class="hm hm-5">5</td><td class="hm hm-3">3</td><td class="hm hm-2">2</td><td class="hm hm-3">3</td><td class="hm hm-4">4</td><td class="hm hm-2">2</td><td class="hm hm-6">6</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">09:00-10:00</td><td class="hm hm-3">3</td><td class="hm hm-5">5</td><td class="hm hm-2">2</td><td class="hm hm-2">2</td><td class="hm hm-2">2</td><td class="hm hm-3">3</td><td class="hm hm-6">6</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">10:00-11:00</td><td class="hm hm-7">7</td><td class="hm hm-3">3</td><td class="hm hm-2">2</td><td class="hm hm-2">2</td><td class="hm hm-2">2</td><td class="hm hm-3">3</td><td class="hm hm-7">7</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">11:00-12:00</td><td class="hm hm-7">7</td><td class="hm hm-3">3</td><td class="hm hm-2">2</td><td class="hm hm-2">2</td><td class="hm hm-3">3</td><td class="hm hm-4">4</td><td class="hm hm-7">7</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">12:00-13:00</td><td class="hm hm-7">7</td><td class="hm hm-3">3</td><td class="hm hm-3">3</td><td class="hm hm-3">3</td><td class="hm hm-4">4</td><td class="hm hm-2">2</td><td class="hm hm-7">7</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">13:00-14:00</td><td class="hm hm-6">6</td><td class="hm hm-3">3</td><td class="hm hm-3">3</td><td class="hm hm-3">3</td><td class="hm hm-2">2</td><td class="hm hm-4">4</td><td class="hm hm-7">7</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">14:00-15:00</td><td class="hm hm-6">6</td><td class="hm hm-3">3</td><td class="hm hm-3">3</td><td class="hm hm-2">2</td><td class="hm hm-4">4</td><td class="hm hm-3">3</td><td class="hm hm-7">7</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">15:00-16:00</td><td class="hm hm-3">3</td><td class="hm hm-6">6</td><td class="hm hm-3">3</td><td class="hm hm-2">2</td><td class="hm hm-3">3</td><td class="hm hm-4">4</td><td class="hm hm-6">6</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">16:00-17:00</td><td class="hm hm-5">5</td><td class="hm hm-6">6</td><td class="hm hm-3">3</td><td class="hm hm-3">3</td><td class="hm hm-4">4</td><td class="hm hm-3">3</td><td class="hm hm-6">6</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">17:00-18:00</td><td class="hm hm-5">5</td><td class="hm hm-6">6</td><td class="hm hm-3">3</td><td class="hm hm-3">3</td><td class="hm hm-3">3</td><td class="hm hm-4">4</td><td class="hm hm-6">6</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">18:00-19:00</td><td class="hm hm-6">6</td><td class="hm hm-6">6</td><td class="hm hm-4">4</td><td class="hm hm-4">4</td><td class="hm hm-4">4</td><td class="hm hm-5">5</td><td class="hm hm-6">6</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">19:00-20:00</td><td class="hm hm-7">7</td><td class="hm hm-6">6</td><td class="hm hm-5">5</td><td class="hm hm-6">6</td><td class="hm hm-7">7</td><td class="hm hm-5">5</td><td class="hm hm-7">7</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">20:00-21:00</td><td class="hm hm-7">7</td><td class="hm hm-7">7</td><td class="hm hm-6">6</td><td class="hm hm-7">7</td><td class="hm hm-7">7</td><td class="hm hm-6">6</td><td class="hm hm-7">7</td></tr>
+                        <tr><td style="text-align: left; font-family: 'JetBrains Mono', monospace; color: #fafafa;">21:00-22:00</td><td class="hm hm-7">7</td><td class="hm hm-7">7</td><td class="hm hm-6">6</td><td class="hm hm-7">7</td><td class="hm hm-7">7</td><td class="hm hm-7">7</td><td class="hm hm-7">7</td></tr>
                     </tbody>
                 </table>
             </div>
