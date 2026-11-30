@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de verificação: coleta de dados, aspectos éticos e perfil | Entrega 2 | IHC Grupo 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .landing-body {
+            background: #000000;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(216, 180, 254, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #fafafa;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; align-items: center; }
+        .navbar-links a { color: #a1a1aa; text-decoration: none; transition: color 0.3s; }
+        .navbar-links a:hover { color: #a855f7; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #a855f7 0%, #d8b4fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .section-container { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+
+        .footer-institutional { padding: 4rem 2rem; text-align: center; background: #000000; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto; }
+
+        .doc-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(9, 9, 11, 0.4); font-size: 0.9rem; margin-bottom: 3rem; border-radius: 8px; }
+        .doc-nav a { color: #a1a1aa; font-weight: 500; text-decoration: none; transition: color 0.3s; }
+        .doc-nav a:hover { color: #a855f7; }
+        
+        .header-info { background: rgba(9, 9, 11, 0.6); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 2.5rem; color: #a1a1aa; font-size: 0.95rem; line-height: 1.8; }
+        .header-info strong { color: #fafafa; }
+        .header-info a { color: #a855f7; text-decoration: none; }
+        .header-info a:hover { text-decoration: underline; }
+
+        h1.doc-title { font-size: 2.5rem; border-bottom: 1px solid rgba(168, 85, 247, 0.3); padding-bottom: 1rem; margin-bottom: 2rem; color: #fafafa; }
+        h2.doc-section { font-size: 1.75rem; color: #a855f7; margin-top: 3rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem; margin-bottom: 1.5rem; font-weight: 600; }
+        
+        p.doc-text, ul.doc-list li { font-size: 1rem; color: #e4e4e7; line-height: 1.8; margin-bottom: 1.25rem; }
+        ul.doc-list { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+
+        .table-wrapper { overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: #000000; margin-bottom: 2.5rem; }
+        .table-standard { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        .table-standard th { padding: 1.25rem 1rem; font-weight: 700; color: #fafafa; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .table-standard td { padding: 1.25rem 1rem; color: #a1a1aa; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .table-standard tr:last-child td { border-bottom: none; }
+        .table-header-highlight { background: rgba(168, 85, 247, 0.1); color: #d8b4fe !important; text-align: center; }
+    
+        .doc-subsection { font-size: 1.25rem; color: #fafafa; margin-top: 2rem; margin-bottom: 1rem; font-weight: 600; }
+        .doc-h4 { font-size: 1.05rem; color: #d8b4fe; margin: 1.75rem 0 0.75rem; font-weight: 600; }
+        .doc-source { font-size: 0.85rem; color: #a1a1aa; text-align: center; margin: -1.75rem 0 2.5rem; }
+        .table-standard caption { caption-side: top; text-align: left; padding: 1rem; color: #a1a1aa; font-style: italic; font-size: 0.9rem; }
+        .table-standard td.td-strong { color: #fafafa; }
+        .table-hta { font-size: 0.85rem; min-width: 720px; }
+        @media (max-width: 600px) { .table-hta td, .table-hta th { padding: 0.75rem 0.6rem; } }
+        .table-standard caption { position: sticky; left: 0; max-width: calc(100vw - 4rem); white-space: normal; }
+        .table-hta td { vertical-align: top; }
+        .table-hta tr.tr-main td { color: #e4e4e7; background: rgba(168, 85, 247, 0.05); }
+        .table-standard a { color: #d8b4fe; }
+
+        .persona-card { border: 1px solid rgba(255,255,255,0.08); border-left: 4px solid #a855f7; border-radius: 8px; padding: 0.5rem 1.5rem 1rem; margin-bottom: 2rem; background: rgba(9, 9, 11, 0.4); }
+        .persona-tag { font-weight: 400; color: #a1a1aa; font-size: 1rem; }
+        .persona-quote { font-style: italic; color: #d8b4fe; margin: 0 0 1rem; padding-left: 1rem; border-left: 2px solid rgba(168, 85, 247, 0.4); }
+        .persona-list dt { font-weight: 700; color: #fafafa; margin-top: 0.75rem; }
+        .persona-list dd { color: #e4e4e7; line-height: 1.7; margin: 0.25rem 0 0; }
+        .scenario-req { border-left: 3px solid #a855f7; padding-left: 1rem; }
+
+        .doc-figure { margin: 0 0 2.5rem; }
+        .doc-figure figcaption { text-align: center; font-weight: 700; color: #fafafa; margin-bottom: 1rem; }
+        .doc-figure .doc-source { margin: 1rem 0 0; }
+        .hta-tree { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; overflow-x: auto; padding: 1rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; }
+        .hta-node { border: 1px solid #52525b; border-radius: 8px; padding: 0.6rem 0.8rem; background: #18181b; text-align: center; }
+        .hta-root { max-width: 560px; background: rgba(168, 85, 247, 0.12); border-color: #a855f7; }
+        .hta-title { display: block; font-weight: 700; color: #fafafa; font-size: 0.85rem; }
+        .hta-plan { display: block; font-style: italic; color: #a1a1aa; font-size: 0.72rem; margin-top: 0.35rem; }
+        .hta-children { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+        .hta-branch { flex: 1 1 170px; max-width: 230px; display: flex; flex-direction: column; gap: 0.5rem; }
+        .hta-ops { list-style: none; padding: 0 0 0 0.75rem; margin: 0; border-left: 2px solid #52525b; display: flex; flex-direction: column; gap: 0.4rem; }
+        .hta-ops li { border: 1px solid #3f3f46; border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.78rem; color: #e4e4e7; background: #09090b; }
+        .ctt-tree, .ctt-tree ul { list-style: disc; padding-left: 1.5rem; }
+        .ctt-tree li { color: #e4e4e7; line-height: 1.8; }
+        .ctt-op { color: #d8b4fe; font-family: 'JetBrains Mono', monospace; }
+        .note-box { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; color: #e4e4e7; line-height: 1.7; }
+
+        body.alto-contraste .persona-card,
+        body.alto-contraste .hta-tree { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-node,
+        body.alto-contraste .hta-ops li { background: #f1f3f5 !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-root { background: #e9d5ff !important; }
+        body.alto-contraste .persona-card { border-left-color: #6b21a8 !important; }
+        body.alto-contraste .persona-quote { border-left-color: #000000 !important; }
+        body.alto-contraste .hta-ops { border-left-color: #000000 !important; }
+        body.alto-contraste .persona-quote,
+        body.alto-contraste .doc-h4,
+        body.alto-contraste .ctt-op { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+        body.alto-contraste .table-hta tr.tr-main td { background: #f1f3f5 !important; }
+        body.alto-contraste .note-box { background: #fff7e6 !important; border-color: #000000 !important; }
+        .e8-res { font-weight: 700; white-space: nowrap; }
+        .e8-c { color: #4ade80; }
+        .e8-nc { color: #f87171; }
+        .e8-na { color: #a1a1aa; }
+        .e8-pend { color: #fbbf24; font-weight: 600; }
+        .e8-q { color: #d4d4d8; }
+        body.alto-contraste .e8-c { color: #065f46 !important; }
+        body.alto-contraste .e8-nc { color: #991b1b !important; }
+        body.alto-contraste .e8-na { color: #3f3f46 !important; }
+        body.alto-contraste .e8-pend { color: #92400e !important; }
+        body.alto-contraste .e8-q { color: #18181b !important; }
+    </style>
+    <style>:root { --doc-accent: #a855f7; }</style>
+
+    <style>
+        .e1-hm td.hm { font-family: 'JetBrains Mono', monospace; font-weight: 700; text-align: center; color: #fafafa; }
+        .e1-hm td.hm-7 { background: rgba(168, 85, 247, 0.85); }
+        .e1-hm td.hm-6 { background: rgba(168, 85, 247, 0.62); }
+        .e1-hm td.hm-5 { background: rgba(168, 85, 247, 0.42); }
+        .e1-hm td.hm-4 { background: rgba(168, 85, 247, 0.26); }
+        .e1-hm td.hm-3 { background: rgba(168, 85, 247, 0.14); }
+        .e1-hm td.hm-2 { background: rgba(168, 85, 247, 0.06); color: #a1a1aa; }
+        .e1-legenda { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; color: #a1a1aa; font-size: 0.85rem; margin: -1.5rem 0 2.5rem; }
+        .e1-legenda span { display: inline-block; min-width: 2.2rem; text-align: center; padding: 0.2rem 0.4rem; border-radius: 4px; color: #fafafa; font-family: 'JetBrains Mono', monospace; }
+        .e1-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+        .e1-card { border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.25rem 1rem; text-align: center; background: rgba(9, 9, 11, 0.5); }
+        .e1-card img, .e1-card .e1-ini { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 0.75rem; display: block; border: 2px solid rgba(168, 85, 247, 0.5); }
+        .e1-card .e1-ini { display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; color: #d8b4fe; background: rgba(168, 85, 247, 0.12); }
+        .e1-card h4 { margin: 0 0 0.35rem; color: #fafafa; font-size: 1rem; }
+        .e1-card p { margin: 0; color: #a1a1aa; font-size: 0.88rem; line-height: 1.5; }
+        .e1-ativo { color: #4ade80 !important; font-weight: 600; }
+        .e1-inativo { color: #a1a1aa !important; }
+        .e1-sim { color: #4ade80; font-weight: 700; }
+        .e1-nao { color: #f87171; font-weight: 700; }
+        .e1-inc { color: #fbbf24; font-weight: 700; }
+        .e1-shot img { border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .table-standard td { vertical-align: top; }
+        .lv-lista { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .lv-item { border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(9, 9, 11, 0.6); }
+        .lv-item[open] { border-color: rgba(168, 85, 247, 0.5); }
+        .lv-item summary { cursor: pointer; padding: 1rem 1.25rem; display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 0.35rem 1rem; align-items: start; list-style: none; }
+        .lv-item summary::-webkit-details-marker { display: none; }
+        .lv-num::before { content: "▸ "; color: #a855f7; }
+        .lv-item[open] .lv-num::before { content: "▾ "; }
+        .lv-num { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #d8b4fe; }
+        .lv-q { color: #fafafa; line-height: 1.6; }
+        .lv-r { white-space: nowrap; }
+        .lv-ev { grid-column: 2 / 4; color: #a1a1aa; font-size: 0.92rem; line-height: 1.6; }
+        .lv-body { padding: 0 1.25rem 1.25rem 7.75rem; color: #e4e4e7; font-size: 0.95rem; line-height: 1.7; }
+        .lv-fotos { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+        .lv-foto { margin: 0; }
+        .lv-foto-livro { max-width: 620px; flex: 1 1 100%; }
+        .lv-foto-fagan { max-width: 300px; }
+        .lv-pdf { margin-top: 0.75rem; }
+        .lv-foto img { width: 100%; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; display: block; }
+        .lv-foto figcaption { color: #a1a1aa; font-size: 0.85rem; text-align: center; margin-top: 0.3rem; }
+        @media (max-width: 700px) { .lv-item summary { grid-template-columns: 1fr; } .lv-ev { grid-column: 1; } .lv-body { padding-left: 1.25rem; } }
+        body.alto-contraste .lv-item { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .lv-q, body.alto-contraste .lv-body, body.alto-contraste .lv-ev, body.alto-contraste .lv-num { color: #000000 !important; }
+
+        body.alto-contraste .e1-hm td.hm { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+        body.alto-contraste .e1-hm td.hm-7 { background: #6b21a8 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+        body.alto-contraste .e1-hm td.hm-6 { background: #a855f7 !important; }
+        body.alto-contraste .e1-hm td.hm-5 { background: #d8b4fe !important; }
+        body.alto-contraste .e1-hm td.hm-4 { background: #e9d5ff !important; }
+        body.alto-contraste .e1-hm td.hm-3, body.alto-contraste .e1-hm td.hm-2 { background: #ffffff !important; }
+        body.alto-contraste .e1-card { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .e1-card h4, body.alto-contraste .e1-card p { color: #000000 !important; }
+        body.alto-contraste .e1-card .e1-ini { color: #000000 !important; background: #e9d5ff !important; }
+        body.alto-contraste .e1-sim { color: #065f46 !important; }
+        body.alto-contraste .e1-nao { color: #991b1b !important; }
+        body.alto-contraste .e1-inc { color: #92400e !important; }
+        body.alto-contraste .e1-legenda span { color: #000000 !important; border: 1px solid #000000; }
+    </style>
+
+    <style>
+        .lvv-lista { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .lvv-item { border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(9, 9, 11, 0.6); }
+        .lvv-item[open] { border-color: rgba(168, 85, 247, 0.5); }
+        .lvv-item summary { cursor: pointer; padding: 1rem 1.25rem; display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 0.35rem 1rem; align-items: start; list-style: none; }
+        .lvv-item summary::-webkit-details-marker { display: none; }
+        .lvv-num::before { content: "▸ "; color: #a855f7; }
+        .lvv-item[open] .lvv-num::before { content: "▾ "; }
+        .lvv-num { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #d8b4fe; }
+        .lvv-q { color: #fafafa; line-height: 1.6; }
+        .lvv-r { white-space: nowrap; font-weight: 700; }
+        .lvv-c { color: #4ade80; } .lvv-n { color: #f87171; } .lvv-na { color: #a1a1aa; }
+        .lvv-ev { grid-column: 2 / 4; color: #a1a1aa; font-size: 0.92rem; line-height: 1.6; }
+        .lvv-ev a, .lvv-body a { color: #c084fc; }
+        body.alto-contraste .lvv-c { color: #065f46 !important; } body.alto-contraste .lvv-n { color: #991b1b !important; } body.alto-contraste .lvv-na, body.alto-contraste .lvv-ev { color: #000000 !important; }
+        .lvv-q ul { margin: 0.4rem 0 0 1.1rem; padding: 0; color: #e4e4e7; }
+        .lvv-body { padding: 0 1.25rem 1.25rem 7.75rem; color: #e4e4e7; font-size: 0.95rem; line-height: 1.7; }
+        .lvv-fotos { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+        .lvv-foto { margin: 0; max-width: 680px; flex: 1 1 100%; }
+        .lvv-foto img { width: 100%; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; display: block; background: #fff; }
+        .lvv-foto figcaption { color: #a1a1aa; font-size: 0.85rem; text-align: center; margin-top: 0.3rem; }
+        .lvv-grupo { color: #c084fc; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+        @media (max-width: 700px) { .lvv-item summary { grid-template-columns: 1fr; } .lvv-ev { grid-column: 1; } .lvv-body { padding-left: 1.25rem; } }
+        body.alto-contraste .lvv-item { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .lvv-q, body.alto-contraste .lvv-body, body.alto-contraste .lvv-num, body.alto-contraste .lvv-grupo { color: #000000 !important; }
+    </style>
+</head>
+<body class="landing-body">
+    
+    <!-- LAYOUT PRINCIPAL COM MENU LATERAL (SIDEBAR) -->
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <a href="index.html" style="text-decoration: none;">
+                        <span class="logo-text" style="color: #fff; text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 20px #a855f7; font-weight: 900; letter-spacing: 1px; font-style: italic;">NOFLX UNB</span>
+                    </a>
+                </div>
+                <button class="sidebar-toggle-close" id="sidebarCloseBtn" aria-label="Fechar Menu">✕</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Navegação</div>
+                <ul class="sidebar-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="entregas.html" class="sidebar-btn-outline">Entregas</a></li>
+                    <li><a href="atas.html">Atas</a></li>
+                    <li><a href="planejamento.html">Planejamento</a></li>
+                </ul>
+
+                <div class="sidebar-dashboard-box">
+                    <a href="dashboard.html" class="btn-dashboard">Dashboard ➔</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-accessibility">
+                    <button id="btnContraste" class="btn-contraste-icon" aria-label="Alternar Alto Contraste" title="Alternar Alto Contraste"></button>
+                </div>
+            </div>
+        </aside>
+
+        <button class="sidebar-mobile-toggle" id="sidebarOpenBtn" aria-label="Abrir Menu">☰</button>
+
+        <div class="main-wrapper">
+
+
+    <main style="display: flex; flex-direction: column; flex: 1;">
+        <div class="doc-layout">
+                <aside class="doc-stagenav" aria-label="Artefatos desta entrega">
+                    <a class="doc-stagenav-back" href="entregas.html">← Menu de Entregas</a>
+                    <p class="doc-stagenav-title">Entrega 2 · Perfil do Usuário, Personas e Análise de Tarefas</p>
+                    <ul>
+                        <li class="doc-stagenav-group">Documento do grupo</li>
+                        <li><a href="entrega2.html">Visão geral</a></li>
+                        <li><a href="entrega2_contribuicao.html">Tabela de Contribuição</a></li>
+                        <li><a href="entrega2_intro.html">1. Introdução</a></li>
+                        <li><a href="entrega2_base.html">2. Base de dados das personas</a></li>
+                        <li><a href="entrega2_achados.html">3. Achados da pesquisa com usuários</a></li>
+                        <li><a href="entrega2_perfis.html">4. Perfis de usuário</a></li>
+                        <li><a href="entrega2_elenco.html">5. Elenco de personas</a></li>
+                        <li><a href="entrega2_personas.html">6. Personas</a></li>
+                        <li><a href="entrega2_cenarios.html">7. Cenários</a></li>
+                        <li><a href="entrega2_tarefas.html">8. Análise de tarefas</a></li>
+                        <li><a href="entrega2_questoes.html">9. Questões em aberto</a></li>
+                        <li><a href="entrega2_referencias.html">10. Referências</a></li>
+                        <li><a href="entrega2_agradecimentos.html">Agradecimentos</a></li>
+                        <li><a href="entrega2_apendice-a.html">Apêndice A — Gravações das sessões de coleta de dados</a></li>
+                        <li><a href="entrega2_lv-coleta.html">Lista de verificação — Coleta de dados</a></li>
+                        <li><a href="entrega2_lv-perfil.html">Lista de verificação — Perfil do usuário</a></li>
+                        <li><a href="entrega2_lv-personas.html">Lista de verificação — Personas e elenco de personas</a></li>
+                        <li><a href="entrega2_lv-cenarios.html">Lista de verificação — Cenários</a></li>
+                        <li><a href="entrega2_lv-hta.html">Lista de verificação — HTA</a></li>
+                        <li><a href="entrega2_lv-ctt.html">Lista de verificação — CTT</a></li>
+                        <li><a href="entrega2_etica.html">Aspectos éticos da pesquisa com usuários</a></li>
+                        <li><a href="entrega2_atributos.html">Atributos dos perfis de usuário</a></li>
+                        <li class="doc-stagenav-group">Partes individuais</li>
+                        <li class="doc-stagenav-pessoa"><details open><summary>Victor Andreozzi de La Rocque Couto</summary>
+                            <ul>
+                                <li><a href="entrega2_v-visao-geral.html">1. Visão geral e planejamento</a></li>
+                                <li><a href="entrega2_v-coleta.html">2. Coleta por brainstorming e aspectos éticos</a></li>
+                                <li><a href="entrega2_v-perfil.html">3. Perfil de usuário</a></li>
+                                <li><a href="entrega2_v-persona.html">4. Persona Talita Farias</a></li>
+                                <li><a href="entrega2_v-cenario.html">5. Cenário da Avaliação de Disciplinas</a></li>
+                                <li><a href="entrega2_v-hta.html">6. HTA da Avaliação de Disciplinas</a></li>
+                                <li><a href="entrega2_v-ctt.html">7. CTT da Avaliação de Disciplinas</a></li>
+                                <li><a href="entrega2_v-verificacao.html">8. Verificação com as listas</a></li>
+                                <li><a href="entrega2_v-lv-perfil.html" class="active" aria-current="page">Lista de verificação: coleta de dados, aspectos éticos e perfil</a></li>
+                                <li><a href="entrega2_v-lv-personas.html">Lista de verificação: personas</a></li>
+                                <li><a href="entrega2_v-lv-cenarios.html">Lista de verificação: cenários</a></li>
+                                <li><a href="entrega2_v-lv-hta.html">Lista de verificação: HTA</a></li>
+                                <li><a href="entrega2_v-lv-ctt.html">Lista de verificação: CTT</a></li>
+                            </ul></details></li>
+                    </ul>
+                </aside>
+            <article class="doc-content">
+                <p class="doc-breadcrumb"><a href="entregas.html">Entregas</a> › <a href="entrega2.html">Entrega 2</a> › Parte individual de Victor Andreozzi de La Rocque Couto › Listas de verificação</p>
+            <h1 id="lvv-topo" class="doc-title doc-page-title">Lista de verificação: coleta de dados, aspectos éticos e perfil</h1>
+            <div class="header-info" style="border-left: 4px solid #a855f7;">
+                <p><strong>Autor da lista:</strong> Victor Andreozzi de La Rocque Couto · <strong>Página montada por:</strong> Victor Andreozzi de La Rocque Couto · <strong>Revisor:</strong> Felipe Lopes Pedroza</p>
+                <p><strong>Artefato(s) desta entrega verificados com a lista:</strong> <a href="entrega2_v-coleta.html">2. Coleta por brainstorming e aspectos éticos</a> · <a href="entrega2_v-perfil.html">3. Perfil de usuário</a></p>
+                <p><strong>Lista original:</strong> <a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf</a> · <strong>Itens:</strong> 42 · <strong>Outras listas desta entrega:</strong> <a href="entrega2_v-lv-personas.html">Lista de verificação: personas</a> · <a href="entrega2_v-lv-cenarios.html">Lista de verificação: cenários</a> · <a href="entrega2_v-lv-hta.html">Lista de verificação: HTA</a> · <a href="entrega2_v-lv-ctt.html">Lista de verificação: CTT</a></p>
+            </div>
+            <h3 class="doc-subsection" id="lvv-sobre">1. Sobre esta lista</h3>
+            <p class="doc-text">Esta página traz a lista de verificação do artefato <strong>Coleta de dados, princípios éticos e perfil de usuário</strong>, uma das listas individuais que o grupo usou para montar a <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">lista de verificação geral dos artefatos de IHC</a>. Os itens, as fontes e as fotos foram tirados do documento original, sem alteração do conteúdo. A lista foi aplicada aos artefatos de Victor desta entrega (<a href="entrega2_v-coleta.html">2. Coleta por brainstorming e aspectos éticos</a> · <a href="entrega2_v-perfil.html">3. Perfil de usuário</a>): cada item tem a resposta (Conforme, Não conforme ou Não se aplica) e a evidência no artefato. Clique em um item para ver a fonte e a foto do trecho de origem.</p>
+            <p class="doc-text"><strong>Resultado:</strong> 22 itens conformes, 9 não conformes e 11 que não se aplicam. Não conformes: <a href="#item-18">Item 18</a>, <a href="#item-35">Item 35</a>, <a href="#item-36">Item 36</a>, <a href="#item-37">Item 37</a>, <a href="#item-38">Item 38</a>, <a href="#item-39">Item 39</a>, <a href="#item-40">Item 40</a>, <a href="#item-41">Item 41</a>, <a href="#item-42">Item 42</a>.</p>
+            <h3 class="doc-subsection" id="lvv-itens">2. Itens da lista aplicados</h3>
+            <div class="lvv-lista">
+                <details class="lvv-item" id="item-1">
+                    <summary><span class="lvv-num">Item 1</span><span class="lvv-q">O artefato contempla a coleta de dados demográficos relevantes dos usuários (como idade, sexo e status socioeconômico)?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Idade (18 a 27 anos), cursos e campi dos estudantes (<a href="entrega2_v-perfil.html#tab-7">Tabela 7 do perfil</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-01.jpg" alt="Foto do trecho de origem do item 1" loading="lazy"><figcaption>Foto do item 1: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-2">
+                    <summary><span class="lvv-num">Item 2</span><span class="lvv-q">Foram levantadas as informações relativas ao cargo atual, tempo de empresa, responsabilidades e trabalhos anteriores dos usuários?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Ocupação adaptada ao estudante: papel, responsabilidades e experiência do 1º ao último semestre (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-02.jpg" alt="Foto do trecho de origem do item 2" loading="lazy"><figcaption>Foto do item 2: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-3">
+                    <summary><span class="lvv-num">Item 3</span><span class="lvv-q">O levantamento considera o porte e a área de atuação da organização/empresa em que os usuários operam?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Instituição no lugar de empresa: UnB, matrícula pelo SIGAA e mais de 3.300 usuários ativos no NoFluxo UnB (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-03.jpg" alt="Foto do trecho de origem do item 3" loading="lazy"><figcaption>Foto do item 3: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-4">
+                    <summary><span class="lvv-num">Item 4</span><span class="lvv-q">Foram investigados o grau de instrução, o nível de alfabetismo e a facilidade dos usuários para lidar com informações escritas e textos complexos?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Educação e leitura: ensino médio completo, leem bem e preferem textos curtos na matrícula (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-04.jpg" alt="Foto do trecho de origem do item 4" loading="lazy"><figcaption>Foto do item 4: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-5">
+                    <summary><span class="lvv-num">Item 5</span><span class="lvv-q">Foi mapeado o nível de alfabetismo computacional, tempo de experiência e quais sistemas ou hardwares os usuários já utilizam?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Experiência alta no celular e uso autônomo do site no modo visitante (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-05.jpg" alt="Foto do trecho de origem do item 5" loading="lazy"><figcaption>Foto do item 5: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-6">
+                    <summary><span class="lvv-num">Item 6</span><span class="lvv-q">O levantamento mapeia os hábitos de uso, preferências e descontentamentos com relação a produtos concorrentes e ferramentas do mesmo domínio?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Uso do SIGAA “a contragosto”, grupos de conversa e a comparação com um “Letterboxd das disciplinas” (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-06.jpg" alt="Foto do trecho de origem do item 6" loading="lazy"><figcaption>Foto do item 6: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-7">
+                    <summary><span class="lvv-num">Item 7</span><span class="lvv-q">O planejamento identifica a infraestrutura tecnológica acessível aos usuários (resolução de tela, velocidade de processamento, software)?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Celular como dispositivo principal e computador para planejar a matrícula (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-07.jpg" alt="Foto do trecho de origem do item 7" loading="lazy"><figcaption>Foto do item 7: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-8">
+                    <summary><span class="lvv-num">Item 8</span><span class="lvv-q">Foram coletados dados sobre a valorização do treinamento pelo usuário e seu estilo de aprendizado preferido (visual, auditivo etc.)?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Não querem treinamento e aprendem explorando (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-08.jpg" alt="Foto do trecho de origem do item 8" loading="lazy"><figcaption>Foto do item 8: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-9">
+                    <summary><span class="lvv-num">Item 9</span><span class="lvv-q">Foram mapeadas as atitudes do usuário quanto a assumir riscos, medo de tecnologia e preferência por novas experiências vs. caminhos testados?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Gostam de tecnologia, desconfiam de números sem explicação e querem anonimato (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-09.jpg" alt="Foto do trecho de origem do item 9" loading="lazy"><figcaption>Foto do item 9: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-10">
+                    <summary><span class="lvv-num">Item 10</span><span class="lvv-q">O projeto identifica o grau de conhecimento prévio do usuário sobre o assunto/domínio e se ele é ou deve se tornar especialista?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Conhecem as próprias disciplinas, mas não as que vão cursar; ingressantes conhecem pouco as regras (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-10.jpg" alt="Foto do trecho de origem do item 10" loading="lazy"><figcaption>Foto do item 10: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-11">
+                    <summary><span class="lvv-num">Item 11</span><span class="lvv-q">Estão claramente identificados os principais objetivos dos usuários e a forma como esses objetivos são atingidos atualmente?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Objetivos (grade viável e ajudar colegas) e como fazem hoje (perguntando a veteranos) (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-11.jpg" alt="Foto do trecho de origem do item 11" loading="lazy"><figcaption>Foto do item 11: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-12">
+                    <summary><span class="lvv-num">Item 12</span><span class="lvv-q">O levantamento distingue tarefas primárias de secundárias e identifica a frequência, tempo de realização e experiência prévia dos usuários nelas?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Tarefa primária e secundária com a frequência no perfil; tempo e experiência na ficha da persona (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>; <a href="entrega2_v-persona.html#tab-11">Tabela 11 da persona</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-12.jpg" alt="Foto do trecho de origem do item 12" loading="lazy"><figcaption>Foto do item 12: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-13">
+                    <summary><span class="lvv-num">Item 13</span><span class="lvv-q">Foram mapeadas as possíveis consequências negativas e a gravidade dos erros que o usuário pode cometer?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Gravidade média: uma avaliação errada distorce a média dos colegas (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 137.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-13.jpg" alt="Foto do trecho de origem do item 13" loading="lazy"><figcaption>Foto do item 13: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-14">
+                    <summary><span class="lvv-num">Item 14</span><span class="lvv-q">Foram investigados os aspectos motivacionais dos usuários (cumprimento de carga horária, interação social no trabalho, ambição de promoção)?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Motivação coletiva, sem recompensa (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 138.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-14.jpg" alt="Foto do trecho de origem do item 14" loading="lazy"><figcaption>Foto do item 14: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-15">
+                    <summary><span class="lvv-num">Item 15</span><span class="lvv-q">O projeto mapeia os idiomas conhecidos pelos usuários e os jargões profissionais/vocabulários próprios do seu grupo social ou atividade?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Português e o jargão acadêmico da UnB (fluxo, grade, trancar, IRA, optativa, ementa) (<a href="entrega2_v-perfil.html#tab-7">Tabela 7</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 138.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-15.jpg" alt="Foto do trecho de origem do item 15" loading="lazy"><figcaption>Foto do item 15: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-16">
+                    <summary><span class="lvv-num">Item 16</span><span class="lvv-q">O planejamento diferencia os usuários primários (frequentes) dos usuários secundários (ocasionais) do sistema?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Os perfis são separados pela tarefa na funcionalidade (grupo A consulta, grupo B avalia) e o administrador fica à parte (<a href="entrega2_v-perfil.html#tab-9">Tabela 9</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 138.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-16.jpg" alt="Foto do trecho de origem do item 16" loading="lazy"><figcaption>Foto do item 16: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-17">
+                    <summary><span class="lvv-num">Item 17</span><span class="lvv-q">Foram mapeados os stakeholders que não usam o produto diretamente, mas são afetados pelos seus resultados e pelo seu uso?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Professores e coordenações aparecem como interessados que leem as avaliações (<a href="entrega2_v-perfil.html#v2-grupos-funcionalidade">seção 4 do perfil</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 138.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-17.jpg" alt="Foto do trecho de origem do item 17" loading="lazy"><figcaption>Foto do item 17: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-18">
+                    <summary><span class="lvv-num">Item 18</span><span class="lvv-q">O planejamento do levantamento define claramente quem utilizará o sistema, quem será afetado, quem decide os objetivos e quem definiu os processos?</span><span class="lvv-r lvv-n">Não conforme</span><span class="lvv-ev"><strong>Evidência:</strong> O perfil diz quem usa (estudantes) e quem é afetado (professores e coordenações), mas não quem decide os objetivos nem quem definiu os processos (<a href="entrega2_v-perfil.html#v2-grupos-funcionalidade">seção 4</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 138.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-18.jpg" alt="Foto do trecho de origem do item 18" loading="lazy"><figcaption>Foto do item 18: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-19">
+                    <summary><span class="lvv-num">Item 19</span><span class="lvv-q">Caso seja um sistema existente, foram consultados usuários satisfeitos, insatisfeitos, equipes de suporte, treinamento e manutenção?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> O NoFluxo UnB é mantido pela própria equipe, sem equipes separadas de suporte, treinamento ou manutenção; os usuários foram ouvidos no brainstorming</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 138.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-19.jpg" alt="Foto do trecho de origem do item 19" loading="lazy"><figcaption>Foto do item 19: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-20">
+                    <summary><span class="lvv-num">Item 20</span><span class="lvv-q">A equipe buscou dados com os grupos de suporte ao usuário e profissionais responsáveis por manuais e treinamento?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> Não há grupo de suporte nem de manuais no NoFluxo UnB além da própria equipe</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Páginas 139–140.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-20-1.jpg" alt="Foto do trecho de origem do item 20" loading="lazy"><figcaption>Foto 1 do item 20: trecho de origem</figcaption></figure><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-20-2.jpg" alt="Foto do trecho de origem do item 20" loading="lazy"><figcaption>Foto 2 do item 20: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-21">
+                    <summary><span class="lvv-num">Item 21</span><span class="lvv-q">A participação dos indivíduos é obtida mediante consentimento livre e esclarecido, garantindo a proteção a grupos vulneráveis ou legalmente incapazes?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> TCLE assinado antes da sessão, com consentimentos separados; os participantes são estudantes, caso admitido pelo livro (<a href="entrega2_v-coleta.html#tab-6">Tabela 6 da coleta</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 140.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-21.jpg" alt="Foto do trecho de origem do item 21" loading="lazy"><figcaption>Foto do item 21: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-22">
+                    <summary><span class="lvv-num">Item 22</span><span class="lvv-q">O estudo pondera os riscos e benefícios envolvidos, visando o máximo de benefícios e a minimização de danos físicos, psíquicos, morais ou sociais?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Riscos mínimos e benefício coletivo descritos (beneficência) (<a href="entrega2_v-coleta.html#tab-6">Tabela 6</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 140.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-22.jpg" alt="Foto do trecho de origem do item 22" loading="lazy"><figcaption>Foto do item 22: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-23">
+                    <summary><span class="lvv-num">Item 23</span><span class="lvv-q">O projeto garante evitar danos previsíveis (imediatos ou tardios) e atenta para a relevância social e equidade da participação?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Ninguém foi obrigado a falar, e o convite incluiu estudantes em situações diferentes (não maleficência e justiça) (<a href="entrega2_v-coleta.html#tab-6">Tabela 6</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 140.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-23.jpg" alt="Foto do trecho de origem do item 23" loading="lazy"><figcaption>Foto do item 23: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-24">
+                    <summary><span class="lvv-num">Item 24</span><span class="lvv-q">O avaliador assegura que nomes, imagens e jargões identificáveis dos participantes serão omitidos ou substituídos por nomes fictícios em relatórios públicos?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Participantes identificados só como P01 a P10, sem os nomes ditos na gravação (<a href="entrega2_v-coleta.html#tab-6">Tabela 6</a>; <a href="entrega2_v-coleta.html#v2-correcoes">correções</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 141.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-24.jpg" alt="Foto do trecho de origem do item 24" loading="lazy"><figcaption>Foto do item 24: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-25">
+                    <summary><span class="lvv-num">Item 25</span><span class="lvv-q">É explicitado ao participante que ele tem total liberdade para se recusar a participar ou interromper sua participação a qualquer momento sem sanções?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Direito de sair a qualquer momento, sem prejuízo (TCLE, seção 8) (<a href="entrega2_v-coleta.html#tab-6">Tabela 6</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 142.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-25.jpg" alt="Foto do trecho de origem do item 25" loading="lazy"><figcaption>Foto do item 25: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-26">
+                    <summary><span class="lvv-num">Item 26</span><span class="lvv-q">O roteiro da entrevista utiliza perguntas abertas para exploração profunda de opiniões e reserva perguntas fechadas apenas para filtros e confirmações?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> A técnica desta parte é o brainstorming; não houve roteiro de entrevista</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Páginas 144–145.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-26.jpg" alt="Foto do trecho de origem do item 26" loading="lazy"><figcaption>Foto do item 26: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-27">
+                    <summary><span class="lvv-num">Item 27</span><span class="lvv-q">A sessão de entrevista está estruturada com as etapas de apresentação, aquecimento, parte principal, desaquecimento e conclusão?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> A técnica desta parte é o brainstorming; não houve sessão de entrevista</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Páginas 145–146.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-27.jpg" alt="Foto do trecho de origem do item 27" loading="lazy"><figcaption>Foto do item 27: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-28">
+                    <summary><span class="lvv-num">Item 28</span><span class="lvv-q">As perguntas do roteiro evitam induzir respostas desejadas, expressar julgamentos ou influenciar o entrevistado?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> A técnica desta parte é o brainstorming; não houve roteiro de entrevista</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 146.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-28.jpg" alt="Foto do trecho de origem do item 28" loading="lazy"><figcaption>Foto do item 28: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-29">
+                    <summary><span class="lvv-num">Item 29</span><span class="lvv-q">As perguntas do roteiro evitam jargões técnicos desconhecidos pelo usuário e desdobram perguntas compostas em questões mais simples?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> A técnica desta parte é o brainstorming; não houve roteiro de entrevista</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 147.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-29.jpg" alt="Foto do trecho de origem do item 29" loading="lazy"><figcaption>Foto do item 29: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-30">
+                    <summary><span class="lvv-num">Item 30</span><span class="lvv-q">Os entrevistadores foram devidamente treinados quanto ao roteiro para conduzir a conversa de maneira fluida e aprofundar tópicos quando necessário?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> A técnica desta parte é o brainstorming; não houve entrevistadores</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 148.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-30.jpg" alt="Foto do trecho de origem do item 30" loading="lazy"><figcaption>Foto do item 30: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-31">
+                    <summary><span class="lvv-num">Item 31</span><span class="lvv-q">As perguntas e instruções do questionário foram redigidas de maneira extremamente clara, visto que não haverá oportunidade para sanar dúvidas no preenchimento?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> Não houve questionário</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 149.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-31.jpg" alt="Foto do trecho de origem do item 31" loading="lazy"><figcaption>Foto do item 31: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-32">
+                    <summary><span class="lvv-num">Item 32</span><span class="lvv-q">As perguntas fechadas do questionário disponibilizam alternativas neutras ou abertas (como "não sei", "não quero responder"ou "outros") para não forçar respostas incorretas?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> Não houve questionário</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 149.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-32.jpg" alt="Foto do trecho de origem do item 32" loading="lazy"><figcaption>Foto do item 32: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-33">
+                    <summary><span class="lvv-num">Item 33</span><span class="lvv-q">Ao utilizar escalas de Likert ou Diferencial Semântico, o número de pontos (geralmente ímpar) e os adjetivos âncoras foram definidos adequadamente?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> Não houve escala de Likert no brainstorming</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 150.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-33.jpg" alt="Foto do trecho de origem do item 33" loading="lazy"><figcaption>Foto do item 33: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-34">
+                    <summary><span class="lvv-num">Item 34</span><span class="lvv-q">Nas perguntas com opções de faixas de valores (ex: idade ou renda), garantiu-se que os limites de cada faixa não apresentem sobreposição de dados?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> Não houve perguntas com faixas de valores</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 150.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-34.jpg" alt="Foto do trecho de origem do item 34" loading="lazy"><figcaption>Foto do item 34: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-35">
+                    <summary><span class="lvv-num">Item 35</span><span class="lvv-q">A sessão inicia com uma pergunta orientadora bem estruturada referindose a um "sistema ideal"para motivar o levantamento livre de informações, tarefas ou características?</span><span class="lvv-r lvv-n">Não conforme</span><span class="lvv-ev"><strong>Evidência:</strong> A pergunta inicial partiu do sistema atual (“O que vocês estão sentindo falta?”), e não de um sistema ideal; o desvio está registrado (<a href="entrega2_v-coleta.html#tab-4">Tabela 4 da coleta</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 153.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-35.jpg" alt="Foto do trecho de origem do item 35" loading="lazy"><figcaption>Foto do item 35: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-36">
+                    <summary><span class="lvv-num">Item 36</span><span class="lvv-q">Ficou explicitado aos participantes que todas as ideias são válidas e que é proibido censurar ou criticar contribuições de terceiros?</span><span class="lvv-r lvv-n">Não conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Não há registro de que a regra “todas as ideias são válidas, sem crítica” tenha sido dita aos participantes (<a href="entrega2_v-coleta.html#tab-4">Tabela 4</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 153.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-36.jpg" alt="Foto do trecho de origem do item 36" loading="lazy"><figcaption>Foto do item 36: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-37">
+                    <summary><span class="lvv-num">Item 37</span><span class="lvv-q">A sessão garante que o foco permaneça nas necessidades e desejos do usuário, interrompendo tentativas de construir/projetar soluções de interface prematuras?</span><span class="lvv-r lvv-n">Não conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Não há registro de interrupções para evitar soluções de interface; a pergunta tratou do que falta no site (<a href="entrega2_v-coleta.html#tab-4">Tabela 4</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 153.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-37.jpg" alt="Foto do trecho de origem do item 37" loading="lazy"><figcaption>Foto do item 37: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-38">
+                    <summary><span class="lvv-num">Item 38</span><span class="lvv-q">Há um moderador designado cuja atuação busca motivar o grupo, esclarecer ideias e manter o foco sem impor opiniões pessoais?</span><span class="lvv-r lvv-n">Não conforme</span><span class="lvv-ev"><strong>Evidência:</strong> A sessão foi conduzida pelos três integrantes, sem um moderador único designado (<a href="entrega2_v-coleta.html#tab-4">Tabela 4, linha Papéis</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 153.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-38.jpg" alt="Foto do trecho de origem do item 38" loading="lazy"><figcaption>Foto do item 38: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-39">
+                    <summary><span class="lvv-num">Item 39</span><span class="lvv-q">O escriba/secretário registra apenas as ideias devidamente compreendidas e parafraseadas pelo moderador, numerando os itens?</span><span class="lvv-r lvv-n">Não conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Não houve escriba: cada participante escreveu até cinco itens numa folha (<a href="entrega2_v-coleta.html#tab-4">Tabela 4, linha Levantamento</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Páginas 153-154.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-39.jpg" alt="Foto do trecho de origem do item 39" loading="lazy"><figcaption>Foto do item 39: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-40">
+                    <summary><span class="lvv-num">Item 40</span><span class="lvv-q">Ao final da geração de ideias, cada participante realiza uma votação individual e de peso igual para selecionar os itens essenciais do produto?</span><span class="lvv-r lvv-n">Não conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Não houve votação; as ideias foram priorizadas pela recorrência na sessão (<a href="entrega2_v-coleta.html#tab-4">Tabela 4, linha Priorização</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 154.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-40.jpg" alt="Foto do trecho de origem do item 40" loading="lazy"><figcaption>Foto do item 40: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-41">
+                    <summary><span class="lvv-num">Item 41</span><span class="lvv-q">O relatório consolida os resultados em uma tabela ordenada das maiores para as menores prioridades percentuais escolhidas pelos usuários?</span><span class="lvv-r lvv-n">Não conforme</span><span class="lvv-ev"><strong>Evidência:</strong> A tabela está ordenada pelo número de menções, e não por porcentagens de votos dos usuários (<a href="entrega2_v-coleta.html#tab-5">Tabela 5</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 155.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-41.jpg" alt="Foto do trecho de origem do item 41" loading="lazy"><figcaption>Foto do item 41: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-42">
+                    <summary><span class="lvv-num">Item 42</span><span class="lvv-q">Foi realizada uma sessão-piloto da atividade para validar a pergunta inicial, os materiais e o alinhamento de tempo do moderador/escriba?</span><span class="lvv-r lvv-n">Não conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Não há registro de sessão-piloto do brainstorming (<a href="entrega2_v-coleta.html#tab-4">Tabela 4</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Capítulo 6 - Coleta de Dados sobre o Domínio e os Usuários - Livro Interação Humano-Computador e Experiência do Usuário (Barbosa et al., 2021). Página 155.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/perfil/item-42.jpg" alt="Foto do trecho de origem do item 42" loading="lazy"><figcaption>Foto do item 42: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPerfilUsuario.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+            </div>
+            <h3 class="doc-subsection" id="lvv-referencias">3. Referências</h3>
+            <ul class="doc-list" style="list-style: none; padding-left: 0;">
+                <li>BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. <em>Interação Humano-Computador</em>. Rio de Janeiro: Elsevier, 2010.</li>
+                <li>BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da; SILVEIRA, Milene Selbach; GASPARINI, Isabela; DARIN, Ticianne; BARBOSA, Gabriel Diniz Junqueira. <em>Interação Humano-Computador e Experiência do Usuário</em>. 1. ed. Rio de Janeiro: Autopublicação, 2021.</li>
+                <li>GRUPO 02. <em>Lista de verificação geral dos artefatos de IHC: inspeção de artefatos pelo método de Fagan</em>. Universidade de Brasília, 2026.</li>
+            </ul>
+<div class="doc-history">
+<section class="section-container" style="max-width: 1000px; margin: 3rem auto 0; padding: 0 1rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; font-weight: 400; text-align: left;">Histórico de versão</h2>
+            <div style="overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; background: #000000;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Versão</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Data</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Descrição</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Autor(es)</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Revisor(es)</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Declaração de ferramenta de IA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.0</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">28/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Criação da página com a lista de verificação de coleta de dados, princípios éticos e perfil de usuário (42 itens, com fonte e foto de cada item, tirados do documento original), aplicada aos artefatos de Victor da Entrega 2: 22 conformes, 9 não conformes e 11 que não se aplicam</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): extração dos itens, das fontes e das fotos dos PDFs das listas, aplicação dos itens aos artefatos com a evidência de cada resposta e montagem da página; as respostas são revisadas pelo autor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+                </div>
+            </article>
+                <nav class="doc-toc" aria-label="Índice desta página">
+                    <p class="doc-toc-title">Índice</p>
+                    <ul id="docTocList"></ul>
+                </nav>
+        </div>
+    </main>
+
+    <footer class="footer-institutional">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="color: #fafafa; margin-bottom: 1rem;">IHC - Grupo 2</h3>
+            <p style="color: #a1a1aa; line-height: 1.6; margin-bottom: 2rem;">
+                Desenvolvido para acompanhar a documentação e o versionamento dos artefatos produzidos ao longo da disciplina.
+            </p>
+            <div style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: #71717a; font-size: 0.85rem;">
+                Universidade de Brasília (UnB) &copy; 2026<br>Equipe: darkymeubem, delvale412, felipelp2910, joaopedrosilveira, rafaelbdmelo, tiago.nepo21, wandawright
+            </div>
+        </div>
+    </footer>
+        </div> <!-- fim main-wrapper -->
+    </div> <!-- fim app-layout -->
+
+    <script src="js/components/highContrastBtn.js"></script>
+    <script src="js/components/botaoTamanhoFonte.js"></script>
+    <script src="js/components/docToc.js"></script>
+    <script src="js/components/youHere.js"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de verificação: relato do protótipo de papel | Entrega 6 | IHC Grupo 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .landing-body {
+            background: #000000;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(216, 180, 254, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #fafafa;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; align-items: center; }
+        .navbar-links a { color: #a1a1aa; text-decoration: none; transition: color 0.3s; }
+        .navbar-links a:hover { color: #a855f7; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #a855f7 0%, #d8b4fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .section-container { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+
+        .footer-institutional { padding: 4rem 2rem; text-align: center; background: #000000; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto; }
+
+        .doc-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(9, 9, 11, 0.4); font-size: 0.9rem; margin-bottom: 3rem; border-radius: 8px; }
+        .doc-nav a { color: #a1a1aa; font-weight: 500; text-decoration: none; transition: color 0.3s; }
+        .doc-nav a:hover { color: #a855f7; }
+        
+        .header-info { background: rgba(9, 9, 11, 0.6); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 2.5rem; color: #a1a1aa; font-size: 0.95rem; line-height: 1.8; }
+        .header-info strong { color: #fafafa; }
+        .header-info a { color: #a855f7; text-decoration: none; }
+        .header-info a:hover { text-decoration: underline; }
+
+        h1.doc-title { font-size: 2.5rem; border-bottom: 1px solid rgba(168, 85, 247, 0.3); padding-bottom: 1rem; margin-bottom: 2rem; color: #fafafa; }
+        h2.doc-section { font-size: 1.75rem; color: #a855f7; margin-top: 3rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem; margin-bottom: 1.5rem; font-weight: 600; }
+        
+        p.doc-text, ul.doc-list li { font-size: 1rem; color: #e4e4e7; line-height: 1.8; margin-bottom: 1.25rem; }
+        ul.doc-list { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+
+        .table-wrapper { overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: #000000; margin-bottom: 2.5rem; }
+        .table-standard { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        .table-standard th { padding: 1.25rem 1rem; font-weight: 700; color: #fafafa; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .table-standard td { padding: 1.25rem 1rem; color: #a1a1aa; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .table-standard tr:last-child td { border-bottom: none; }
+        .table-header-highlight { background: rgba(168, 85, 247, 0.1); color: #d8b4fe !important; text-align: center; }
+    
+        .doc-subsection { font-size: 1.25rem; color: #fafafa; margin-top: 2rem; margin-bottom: 1rem; font-weight: 600; }
+        .doc-h4 { font-size: 1.05rem; color: #d8b4fe; margin: 1.75rem 0 0.75rem; font-weight: 600; }
+        .doc-source { font-size: 0.85rem; color: #a1a1aa; text-align: center; margin: -1.75rem 0 2.5rem; }
+        .table-standard caption { caption-side: top; text-align: left; padding: 1rem; color: #a1a1aa; font-style: italic; font-size: 0.9rem; }
+        .table-standard td.td-strong { color: #fafafa; }
+        .table-hta { font-size: 0.85rem; min-width: 720px; }
+        @media (max-width: 600px) { .table-hta td, .table-hta th { padding: 0.75rem 0.6rem; } }
+        .table-standard caption { position: sticky; left: 0; max-width: calc(100vw - 4rem); white-space: normal; }
+        .table-hta td { vertical-align: top; }
+        .table-hta tr.tr-main td { color: #e4e4e7; background: rgba(168, 85, 247, 0.05); }
+        .table-standard a { color: #d8b4fe; }
+
+        .persona-card { border: 1px solid rgba(255,255,255,0.08); border-left: 4px solid #a855f7; border-radius: 8px; padding: 0.5rem 1.5rem 1rem; margin-bottom: 2rem; background: rgba(9, 9, 11, 0.4); }
+        .persona-tag { font-weight: 400; color: #a1a1aa; font-size: 1rem; }
+        .persona-quote { font-style: italic; color: #d8b4fe; margin: 0 0 1rem; padding-left: 1rem; border-left: 2px solid rgba(168, 85, 247, 0.4); }
+        .persona-list dt { font-weight: 700; color: #fafafa; margin-top: 0.75rem; }
+        .persona-list dd { color: #e4e4e7; line-height: 1.7; margin: 0.25rem 0 0; }
+        .scenario-req { border-left: 3px solid #a855f7; padding-left: 1rem; }
+
+        .doc-figure { margin: 0 0 2.5rem; }
+        .doc-figure figcaption { text-align: center; font-weight: 700; color: #fafafa; margin-bottom: 1rem; }
+        .doc-figure .doc-source { margin: 1rem 0 0; }
+        .hta-tree { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; overflow-x: auto; padding: 1rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; }
+        .hta-node { border: 1px solid #52525b; border-radius: 8px; padding: 0.6rem 0.8rem; background: #18181b; text-align: center; }
+        .hta-root { max-width: 560px; background: rgba(168, 85, 247, 0.12); border-color: #a855f7; }
+        .hta-title { display: block; font-weight: 700; color: #fafafa; font-size: 0.85rem; }
+        .hta-plan { display: block; font-style: italic; color: #a1a1aa; font-size: 0.72rem; margin-top: 0.35rem; }
+        .hta-children { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+        .hta-branch { flex: 1 1 170px; max-width: 230px; display: flex; flex-direction: column; gap: 0.5rem; }
+        .hta-ops { list-style: none; padding: 0 0 0 0.75rem; margin: 0; border-left: 2px solid #52525b; display: flex; flex-direction: column; gap: 0.4rem; }
+        .hta-ops li { border: 1px solid #3f3f46; border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.78rem; color: #e4e4e7; background: #09090b; }
+        .ctt-tree, .ctt-tree ul { list-style: disc; padding-left: 1.5rem; }
+        .ctt-tree li { color: #e4e4e7; line-height: 1.8; }
+        .ctt-op { color: #d8b4fe; font-family: 'JetBrains Mono', monospace; }
+        .note-box { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; color: #e4e4e7; line-height: 1.7; }
+
+        body.alto-contraste .persona-card,
+        body.alto-contraste .hta-tree { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-node,
+        body.alto-contraste .hta-ops li { background: #f1f3f5 !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-root { background: #e9d5ff !important; }
+        body.alto-contraste .persona-card { border-left-color: #6b21a8 !important; }
+        body.alto-contraste .persona-quote { border-left-color: #000000 !important; }
+        body.alto-contraste .hta-ops { border-left-color: #000000 !important; }
+        body.alto-contraste .persona-quote,
+        body.alto-contraste .doc-h4,
+        body.alto-contraste .ctt-op { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+        body.alto-contraste .table-hta tr.tr-main td { background: #f1f3f5 !important; }
+        body.alto-contraste .note-box { background: #fff7e6 !important; border-color: #000000 !important; }
+    </style>
+    <style>:root { --doc-accent: #a855f7; }</style>
+
+    <style>
+        .lvv-lista { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .lvv-item { border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(9, 9, 11, 0.6); }
+        .lvv-item[open] { border-color: rgba(168, 85, 247, 0.5); }
+        .lvv-item summary { cursor: pointer; padding: 1rem 1.25rem; display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 0.35rem 1rem; align-items: start; list-style: none; }
+        .lvv-item summary::-webkit-details-marker { display: none; }
+        .lvv-num::before { content: "▸ "; color: #a855f7; }
+        .lvv-item[open] .lvv-num::before { content: "▾ "; }
+        .lvv-num { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #d8b4fe; }
+        .lvv-q { color: #fafafa; line-height: 1.6; }
+        .lvv-r { white-space: nowrap; font-weight: 700; }
+        .lvv-c { color: #4ade80; } .lvv-n { color: #f87171; } .lvv-na { color: #a1a1aa; }
+        .lvv-ev { grid-column: 2 / 4; color: #a1a1aa; font-size: 0.92rem; line-height: 1.6; }
+        .lvv-ev a, .lvv-body a { color: #c084fc; }
+        body.alto-contraste .lvv-c { color: #065f46 !important; } body.alto-contraste .lvv-n { color: #991b1b !important; } body.alto-contraste .lvv-na, body.alto-contraste .lvv-ev { color: #000000 !important; }
+        .lvv-q ul { margin: 0.4rem 0 0 1.1rem; padding: 0; color: #e4e4e7; }
+        .lvv-body { padding: 0 1.25rem 1.25rem 7.75rem; color: #e4e4e7; font-size: 0.95rem; line-height: 1.7; }
+        .lvv-fotos { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+        .lvv-foto { margin: 0; max-width: 680px; flex: 1 1 100%; }
+        .lvv-foto img { width: 100%; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; display: block; background: #fff; }
+        .lvv-foto figcaption { color: #a1a1aa; font-size: 0.85rem; text-align: center; margin-top: 0.3rem; }
+        .lvv-grupo { color: #c084fc; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+        @media (max-width: 700px) { .lvv-item summary { grid-template-columns: 1fr; } .lvv-ev { grid-column: 1; } .lvv-body { padding-left: 1.25rem; } }
+        body.alto-contraste .lvv-item { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .lvv-q, body.alto-contraste .lvv-body, body.alto-contraste .lvv-num, body.alto-contraste .lvv-grupo { color: #000000 !important; }
+    </style>
+</head>
+<body class="landing-body">
+    
+    <!-- LAYOUT PRINCIPAL COM MENU LATERAL (SIDEBAR) -->
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <a href="index.html" style="text-decoration: none;">
+                        <span class="logo-text" style="color: #fff; text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 20px #a855f7; font-weight: 900; letter-spacing: 1px; font-style: italic;">NOFLX UNB</span>
+                    </a>
+                </div>
+                <button class="sidebar-toggle-close" id="sidebarCloseBtn" aria-label="Fechar Menu">✕</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Navegação</div>
+                <ul class="sidebar-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="entregas.html" class="sidebar-btn-outline">Entregas</a></li>
+                    <li><a href="atas.html">Atas</a></li>
+                    <li><a href="planejamento.html">Planejamento</a></li>
+                </ul>
+
+                <div class="sidebar-dashboard-box">
+                    <a href="dashboard.html" class="btn-dashboard">Dashboard ➔</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-accessibility">
+                    <button id="btnContraste" class="btn-contraste-icon" aria-label="Alternar Alto Contraste" title="Alternar Alto Contraste"></button>
+                </div>
+            </div>
+        </aside>
+
+        <button class="sidebar-mobile-toggle" id="sidebarOpenBtn" aria-label="Abrir Menu">☰</button>
+
+        <div class="main-wrapper">
+
+
+    <main style="display: flex; flex-direction: column; flex: 1;">
+        <div class="doc-layout">
+                <aside class="doc-stagenav" aria-label="Artefatos desta entrega">
+                    <a class="doc-stagenav-back" href="entregas.html">← Menu de Entregas</a>
+                    <p class="doc-stagenav-title">Entrega 6 · Relato dos Resultados da Avaliação do Protótipo de Baixa Fidelidade e Planejamento da Avaliação do Protótipo de Alta Fidelidade</p>
+                    <ul>
+                        <li class="doc-stagenav-group">Visão geral</li>
+                        <li><a href="entrega6.html">Visão geral</a></li>
+                        <li class="doc-stagenav-group">Entrega geral do grupo</li>
+                        <li><a href="entrega6_geral.html">Entrega geral do grupo</a></li>
+                        <li class="doc-stagenav-pessoa"><details><summary>Parte 1: Street View, Matheus do Vale Lameira</summary>
+                            <ul>
+                                <li><a href="entrega6_geral-p1-visao-geral.html">Visão geral e do storyboard ao protótipo de papel</a></li>
+                                <li><a href="entrega6_geral-p1-prototipo-papel.html">Protótipo de papel de baixa fidelidade</a></li>
+                                <li><a href="entrega6_geral-p1-relato-prototipo-papel.html">Relato dos resultados da avaliação do protótipo de papel</a></li>
+                                <li><a href="entrega6_geral-p1-alta-fidelidade.html">Planejamento da avaliação do protótipo de alta fidelidade</a></li>
+                                <li><a href="entrega6_geral-p1-relato-alta-fidelidade.html">Planejamento do relato dos resultados do protótipo de alta fidelidade</a></li>
+                                <li><a href="entrega6_geral-p1-anexos-a-c.html">Anexos A a C: termos, questionário e instruções</a></li>
+                                <li><a href="entrega6_geral-p1-anexos-d-f.html">Anexos D a F: formulários, roteiro e ficha de calibração</a></li>
+                            </ul></details></li>
+                        <li class="doc-stagenav-pessoa"><details><summary>Parte 2: Gerenciador de Faltas, Felipe Lopes Pedroza</summary>
+                            <ul>
+                                <li><a href="entrega6_geral-p2-visao-geral.html">Visão geral e do storyboard ao protótipo de papel</a></li>
+                                <li><a href="entrega6_geral-p2-prototipo-papel.html">Protótipo de papel de baixa fidelidade</a></li>
+                                <li><a href="entrega6_geral-p2-relato-prototipo-papel.html">Relato dos resultados da avaliação do protótipo de papel</a></li>
+                                <li><a href="entrega6_geral-p2-alta-fidelidade.html">Planejamento da avaliação do protótipo de alta fidelidade</a></li>
+                                <li><a href="entrega6_geral-p2-relato-alta-fidelidade.html">Planejamento do relato dos resultados do protótipo de alta fidelidade</a></li>
+                                <li><a href="entrega6_geral-p2-anexos-a-c.html">Anexos A a C: termos, questionário e instruções</a></li>
+                                <li><a href="entrega6_geral-p2-anexos-d-f.html">Anexos D a F: formulários, roteiro e ficha de calibração</a></li>
+                            </ul></details></li>
+                        <li class="doc-stagenav-group">Relatos e planejamentos individuais</li>
+                        <li class="doc-stagenav-pessoa"><details><summary>Felipe Lopes Pedroza</summary>
+                            <ul>
+                                <!-- artefatos de Felipe (entrega6_relato-f-*.html) -->
+                            </ul></details></li>
+                        <li class="doc-stagenav-pessoa"><details><summary>Matheus do Vale Lameira</summary>
+                            <ul>
+                                <li><a href="entrega6_relato-m-visao-geral.html">Visão geral e do storyboard ao protótipo de papel</a></li>
+                                <li><a href="entrega6_relato-m-prototipo-papel.html">Protótipo de papel de baixa fidelidade</a></li>
+                                <li><a href="entrega6_relato-m-relato-prototipo-papel.html">Relato dos resultados da avaliação do protótipo de papel</a></li>
+                                <li><a href="entrega6_relato-m-alta-fidelidade.html">Planejamento da avaliação do protótipo de alta fidelidade</a></li>
+                                <li><a href="entrega6_relato-m-relato-alta-fidelidade.html">Planejamento do relato dos resultados do protótipo de alta fidelidade</a></li>
+                                <li><a href="entrega6_relato-m-anexos-a-c.html">Anexos A a C: termos, questionário e instruções</a></li>
+                                <li><a href="entrega6_relato-m-anexos-d-f.html">Anexos D a F: formulários, roteiro e ficha de calibração</a></li>
+                            </ul></details></li>
+                        <li class="doc-stagenav-pessoa"><details open><summary>Victor Andreozzi de La Rocque Couto</summary>
+                            <ul>
+                                <li><a href="entrega6_relato-v-prototipo-papel.html">Relato dos resultados da avaliação do protótipo de papel</a></li>
+                                <li><a href="entrega6_relato-v-alta-fidelidade.html">Planejamento da avaliação do protótipo de alta fidelidade</a></li>
+                                <li><a href="entrega6_relato-v-relato-alta-fidelidade.html">Planejamento do relato dos resultados do protótipo de alta fidelidade</a></li>
+                                <li><a href="entrega6_v-lv-relato-papel.html" class="active" aria-current="page">Lista de verificação: relato do protótipo de papel</a></li>
+                                <li><a href="entrega6_v-lv-decide.html">Lista de verificação: planejamento da avaliação da alta fidelidade (DECIDE)</a></li>
+                                <li><a href="entrega6_v-lv-relato-af.html">Lista de verificação: planejamento do relato da alta fidelidade</a></li>
+                            </ul></details></li>
+                        <li class="doc-stagenav-group">Lista de verificação e inspeção</li>
+                        <li><a href="entrega6_lv-visao.html">Lista de verificação da Entrega 6</a></li>
+                        <li><a href="entrega6_lv-prototipo-papel.html">Lista: protótipo de papel</a></li>
+                        <li><a href="entrega6_lv-relato-prototipo-papel.html">Lista: relato dos resultados do protótipo de papel</a></li>
+                        <li><a href="entrega6_lv-alta-fidelidade.html">Lista: planejamento da avaliação do protótipo de alta fidelidade</a></li>
+                        <li><a href="entrega6_lv-relato-alta-fidelidade.html">Lista: planejamento do relato do protótipo de alta fidelidade</a></li>
+                    </ul>
+                </aside>
+            <article class="doc-content">
+                <p class="doc-breadcrumb"><a href="entregas.html">Entregas</a> › <a href="entrega6.html">Entrega 6</a> › Parte individual de Victor Andreozzi de La Rocque Couto › Listas de verificação</p>
+            <h1 id="lvv-topo" class="doc-title doc-page-title">Lista de verificação: relato do protótipo de papel</h1>
+            <div class="header-info" style="border-left: 4px solid #a855f7;">
+                <p><strong>Autor da lista:</strong> Grupo 02 (lista de verificação geral dos artefatos de IHC, itens de Felipe Lopes Pedroza) · <strong>Página montada por:</strong> Victor Andreozzi de La Rocque Couto · <strong>Revisor:</strong> Felipe Lopes Pedroza</p>
+                <p><strong>Artefato(s) desta entrega verificados com a lista:</strong> <a href="entrega6_relato-v-prototipo-papel.html">Relato dos resultados da avaliação do protótipo de papel</a></p>
+                <p><strong>Lista original:</strong> <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=105" target="_blank" rel="noopener">Lista de verificação geral, seção 4.9</a> · <strong>Itens:</strong> 7 · <strong>Outras listas desta entrega:</strong> <a href="entrega6_v-lv-decide.html">Lista de verificação: planejamento da avaliação da alta fidelidade (DECIDE)</a> · <a href="entrega6_v-lv-relato-af.html">Lista de verificação: planejamento do relato da alta fidelidade</a></p>
+            </div>
+            <h3 class="doc-subsection" id="lvv-sobre">1. Sobre esta lista</h3>
+            <p class="doc-text">Esta página traz a lista de verificação do artefato <strong>Relato dos resultados da avaliação (seção 4.9 da lista geral)</strong>, da seção 4.9 (Relato dos resultados da avaliação) da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">lista de verificação geral dos artefatos de IHC</a>, com os itens que Felipe Lopes Pedroza trouxe da lista da Entrega 6. Os itens, as fontes e as fotos foram tirados do documento original, sem alteração do conteúdo. A lista foi aplicada aos artefatos de Victor desta entrega (<a href="entrega6_relato-v-prototipo-papel.html">Relato dos resultados da avaliação do protótipo de papel</a>): cada item tem a resposta (Conforme, Não conforme ou Não se aplica) e a evidência no artefato. Clique em um item para ver a fonte e a foto do trecho de origem.</p>
+            <p class="doc-text"><strong>Resultado:</strong> 4 itens conformes, 0 não conformes e 3 que não se aplicam.</p>
+            <h3 class="doc-subsection" id="lvv-itens">2. Itens da lista aplicados</h3>
+            <div class="lvv-lista">
+                <details class="lvv-item" id="item-99">
+                    <summary><span class="lvv-num">Item 99</span><span class="lvv-q">Os dados de cada participante são interpretados individualmente e depois consolidados, buscando recorrências para distinguir o que é do grupo do que é de um participante só?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> A sessão teve um só participante (P01), então não há consolidação entre participantes</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Página: 279, Capítulo 11. Planejamento da Avaliação de IHC (Seção 11.7.5 Consolidação e Relato dos Resultados). Livro: SIMONE DINIZ JUNQUEIRA BARBOSA, BRUNO SANTANA DA SILVA, MILENE SELBACH SILVEIRA, ISABELA GASPARINI, TICIANNE DARIN, GABRIEL DINIZ JUNQUEIRA BARBOSA, Interação Humano- Computador e Experiência do Usuário, 1ª ed., Rio de Janeiro, 2021.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/relato/item-099.jpg" alt="Foto do trecho de origem do item 99" loading="lazy"><figcaption>Foto do item 99: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=105" target="_blank" rel="noopener">Ver o item na lista geral (PDF)</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-100">
+                    <summary><span class="lvv-num">Item 100</span><span class="lvv-q">O relato da avaliação do protótipo de papel comunica os objetivos, uma breve descrição do método, o número e o perfil dos avaliadores e dos participantes e as tarefas executadas?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Objetivo, metodologia, avaliador e participante e a tarefa executada (<a href="entrega6_relato-v-prototipo-papel.html#v6-pp-objetivo">seções 1.1 a 1.3</a>; <a href="entrega6_relato-v-prototipo-papel.html#v6-pp-resultados">Tabela 4</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Página: 361, Capítulo 10. Métodos de Avaliação de IHC. Livro: SIMONE DINIZ JUNQUEIRA BARBOSA, BRUNO SANTANA DA SILVA, Interação Humano-Computador, 1ª ed., Editora Campus/Elsevier, 2010.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/relato/item-100.jpg" alt="Foto do trecho de origem do item 100" loading="lazy"><figcaption>Foto do item 100: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=106" target="_blank" rel="noopener">Ver o item na lista geral (PDF)</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-101">
+                    <summary><span class="lvv-num">Item 101</span><span class="lvv-q">O relato traz a lista de problemas de usabilidade corrigidos durante os ciclos de avaliação e reprojeto, com o local, os fatores de usabilidade prejudicados, a descrição, a correção feita e se o problema voltou a ocorrer?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> Não houve ciclo de avaliação e reprojeto, porque houve uma só sessão; o relato registra e justifica o desvio (<a href="entrega6_relato-v-prototipo-papel.html#v6-pp-resultados">seção 1.4</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Página: 361, Capítulo 10. Métodos de Avaliação de IHC. Livro: SIMONE DINIZ JUNQUEIRA BARBOSA, BRUNO SANTANA DA SILVA, Interação Humano-Computador, 1ª ed., Editora Campus/Elsevier, 2010.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/relato/item-101.jpg" alt="Foto do trecho de origem do item 101" loading="lazy"><figcaption>Foto do item 101: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=107" target="_blank" rel="noopener">Ver o item na lista geral (PDF)</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-102">
+                    <summary><span class="lvv-num">Item 102</span><span class="lvv-q">O relato traz a lista dos problemas ainda não corrigidos, com o local, os fatores prejudicados, a descrição, a prioridade e sugestões de correção, além das partes que podem ser mais bem elaboradas?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Problemas não corrigidos com local, fatores, descrição, severidade, frequência, prioridade e sugestão (<a href="entrega6_relato-v-prototipo-papel.html#v6-pp-resultados">Tabela 7</a>; <a href="entrega6_relato-v-prototipo-papel.html#v6-pp-redesenho">seção 1.6</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Página: 362, Capítulo 10. Métodos de Avaliação de IHC. Livro: SIMONE DINIZ JUNQUEIRA BARBOSA, BRUNO SANTANA DA SILVA, Interação Humano-Computador, 1ª ed., Editora Campus/Elsevier, 2010.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/relato/item-102.jpg" alt="Foto do trecho de origem do item 102" loading="lazy"><figcaption>Foto do item 102: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=108" target="_blank" rel="noopener">Ver o item na lista geral (PDF)</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-103">
+                    <summary><span class="lvv-num">Item 103</span><span class="lvv-q">O planejamento do relato prevê os objetivos e o escopo, o método empregado, o número e o perfil de usuários e avaliadores, o sumário dos dados, a interpretação e a análise, a lista de problemas e o planejamento do reprojeto?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> O relato traz objetivo, método, participante, resultados, problemas e redesenho (<a href="entrega6_relato-v-prototipo-papel.html#v6-pp-relato">seção 1</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Página: 279, Capítulo 11. Planejamento da Avaliação de IHC (Seção 11.7.5 Consolidação e Relato dos Resultados). Livro: SIMONE DINIZ JUNQUEIRA BARBOSA, BRUNO SANTANA DA SILVA, MILENE SELBACH SILVEIRA, ISABELA GASPARINI, TICIANNE DARIN, GABRIEL DINIZ JUNQUEIRA BARBOSA, Interação Humano- Computador e Experiência do Usuário, 1ª ed., Rio de Janeiro, 2021.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/relato/item-103.jpg" alt="Foto do trecho de origem do item 103" loading="lazy"><figcaption>Foto do item 103: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=109" target="_blank" rel="noopener">Ver o item na lista geral (PDF)</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-104">
+                    <summary><span class="lvv-num">Item 104</span><span class="lvv-q">O planejamento do relato prevê responder às questões que motivaram o estudo, ou justificar por que alguma resposta não foi encontrada, além da interpretação e da análise, da lista de problemas e do planejamento do reprojeto?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Cada pergunta da avaliação tem a resposta e a evidência, ou a justificativa de por que não foi respondida (<a href="entrega6_relato-v-prototipo-papel.html#v6-pp-resultados">Tabela 6</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Página: 312, Capítulo 9. Planejamento da Avaliação de IHC. Livro: SIMONE DINIZ JUNQUEIRA BARBOSA, BRUNO SANTANA DA SILVA, Interação Humano-Computador, 1ª ed., Editora Campus/Elsevier, 2010.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/relato/item-104.jpg" alt="Foto do trecho de origem do item 104" loading="lazy"><figcaption>Foto do item 104: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=110" target="_blank" rel="noopener">Ver o item na lista geral (PDF)</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-105">
+                    <summary><span class="lvv-num">Item 105</span><span class="lvv-q">No teste de usabilidade, o relato prevê tabelas e gráficos que sumarizam as medições e a lista de problemas, com local, descrição e justificativa, fatores de usabilidade prejudicados e sugestões de solução?</span><span class="lvv-r lvv-na">Não se aplica</span><span class="lvv-ev"><strong>Evidência:</strong> O item trata do relato de um teste de usabilidade</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> Página: 343, Capítulo 10. Métodos de Avaliação de IHC. Livro: SIMONE DINIZ JUNQUEIRA BARBOSA, BRUNO SANTANA DA SILVA, Interação Humano-Computador, 1ª ed., Editora Campus/Elsevier, 2010.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/relato/item-105.jpg" alt="Foto do trecho de origem do item 105" loading="lazy"><figcaption>Foto do item 105: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=111" target="_blank" rel="noopener">Ver o item na lista geral (PDF)</a></p></div>
+                </details>
+            </div>
+            <h3 class="doc-subsection" id="lvv-referencias">3. Referências</h3>
+            <ul class="doc-list" style="list-style: none; padding-left: 0;">
+                <li>BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. <em>Interação Humano-Computador</em>. Rio de Janeiro: Elsevier, 2010.</li>
+                <li>GRUPO 02. <em>Lista de verificação geral dos artefatos de IHC: inspeção de artefatos pelo método de Fagan</em>. Universidade de Brasília, 2026.</li>
+            </ul>
+<div class="doc-history">
+<section class="section-container" style="max-width: 1000px; margin: 3rem auto 0; padding: 0 1rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; font-weight: 400; text-align: left;">Histórico de versão</h2>
+            <div style="overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; background: #000000;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Versão</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Data</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Descrição</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Autor(es)</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Revisor(es)</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Declaração de ferramenta de IA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.0</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Criação da página com a lista de verificação de relato dos resultados da avaliação (seção 4.9 da lista geral) (7 itens, com fonte e foto de cada item, tirados do documento original), aplicada aos artefatos de Victor da Entrega 6: 4 conformes, 0 não conformes e 3 que não se aplicam</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): extração dos itens, das fontes e das fotos dos PDFs das listas, aplicação dos itens aos artefatos com a evidência de cada resposta e montagem da página; as respostas são revisadas pelo autor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+                </div>
+            </article>
+                <nav class="doc-toc" aria-label="Índice desta página">
+                    <p class="doc-toc-title">Índice</p>
+                    <ul id="docTocList"></ul>
+                </nav>
+        </div>
+    </main>
+
+    <footer class="footer-institutional">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="color: #fafafa; margin-bottom: 1rem;">IHC - Grupo 2</h3>
+            <p style="color: #a1a1aa; line-height: 1.6; margin-bottom: 2rem;">
+                Desenvolvido para acompanhar a documentação e o versionamento dos artefatos produzidos ao longo da disciplina.
+            </p>
+            <div style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: #71717a; font-size: 0.85rem;">
+                Universidade de Brasília (UnB) &copy; 2026<br>Equipe: darkymeubem, delvale412, felipelp2910, joaopedrosilveira, rafaelbdmelo, tiago.nepo21, wandawright
+            </div>
+        </div>
+    </footer>
+        </div> <!-- fim main-wrapper -->
+    </div> <!-- fim app-layout -->
+
+    <script src="js/components/highContrastBtn.js"></script>
+    <script src="js/components/botaoTamanhoFonte.js"></script>
+    <script src="js/components/docToc.js"></script>
+    <script src="js/components/youHere.js"></script>
+</body>
+</html>

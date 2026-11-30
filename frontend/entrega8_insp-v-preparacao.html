@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. Preparação (lista de verificação aplicada) | Entrega 8 | IHC Grupo 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .landing-body {
+            background: #000000;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(216, 180, 254, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #fafafa;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; align-items: center; }
+        .navbar-links a { color: #a1a1aa; text-decoration: none; transition: color 0.3s; }
+        .navbar-links a:hover { color: #a855f7; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #a855f7 0%, #d8b4fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .section-container { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+
+        .footer-institutional { padding: 4rem 2rem; text-align: center; background: #000000; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto; }
+
+        .doc-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(9, 9, 11, 0.4); font-size: 0.9rem; margin-bottom: 3rem; border-radius: 8px; }
+        .doc-nav a { color: #a1a1aa; font-weight: 500; text-decoration: none; transition: color 0.3s; }
+        .doc-nav a:hover { color: #a855f7; }
+        
+        .header-info { background: rgba(9, 9, 11, 0.6); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 2.5rem; color: #a1a1aa; font-size: 0.95rem; line-height: 1.8; }
+        .header-info strong { color: #fafafa; }
+        .header-info a { color: #a855f7; text-decoration: none; }
+        .header-info a:hover { text-decoration: underline; }
+
+        h1.doc-title { font-size: 2.5rem; border-bottom: 1px solid rgba(168, 85, 247, 0.3); padding-bottom: 1rem; margin-bottom: 2rem; color: #fafafa; }
+        h2.doc-section { font-size: 1.75rem; color: #a855f7; margin-top: 3rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem; margin-bottom: 1.5rem; font-weight: 600; }
+        
+        p.doc-text, ul.doc-list li { font-size: 1rem; color: #e4e4e7; line-height: 1.8; margin-bottom: 1.25rem; }
+        ul.doc-list { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+
+        .table-wrapper { overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: #000000; margin-bottom: 2.5rem; }
+        .table-standard { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        .table-standard th { padding: 1.25rem 1rem; font-weight: 700; color: #fafafa; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .table-standard td { padding: 1.25rem 1rem; color: #a1a1aa; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .table-standard tr:last-child td { border-bottom: none; }
+        .table-header-highlight { background: rgba(168, 85, 247, 0.1); color: #d8b4fe !important; text-align: center; }
+    
+        .doc-subsection { font-size: 1.25rem; color: #fafafa; margin-top: 2rem; margin-bottom: 1rem; font-weight: 600; }
+        .doc-h4 { font-size: 1.05rem; color: #d8b4fe; margin: 1.75rem 0 0.75rem; font-weight: 600; }
+        .doc-source { font-size: 0.85rem; color: #a1a1aa; text-align: center; margin: -1.75rem 0 2.5rem; }
+        .table-standard caption { caption-side: top; text-align: left; padding: 1rem; color: #a1a1aa; font-style: italic; font-size: 0.9rem; }
+        .table-standard td.td-strong { color: #fafafa; }
+        .table-hta { font-size: 0.85rem; min-width: 720px; }
+        @media (max-width: 600px) { .table-hta td, .table-hta th { padding: 0.75rem 0.6rem; } }
+        .table-standard caption { position: sticky; left: 0; max-width: calc(100vw - 4rem); white-space: normal; }
+        .table-hta td { vertical-align: top; }
+        .table-hta tr.tr-main td { color: #e4e4e7; background: rgba(168, 85, 247, 0.05); }
+        .table-standard a { color: #d8b4fe; }
+
+        .persona-card { border: 1px solid rgba(255,255,255,0.08); border-left: 4px solid #a855f7; border-radius: 8px; padding: 0.5rem 1.5rem 1rem; margin-bottom: 2rem; background: rgba(9, 9, 11, 0.4); }
+        .persona-tag { font-weight: 400; color: #a1a1aa; font-size: 1rem; }
+        .persona-quote { font-style: italic; color: #d8b4fe; margin: 0 0 1rem; padding-left: 1rem; border-left: 2px solid rgba(168, 85, 247, 0.4); }
+        .persona-list dt { font-weight: 700; color: #fafafa; margin-top: 0.75rem; }
+        .persona-list dd { color: #e4e4e7; line-height: 1.7; margin: 0.25rem 0 0; }
+        .scenario-req { border-left: 3px solid #a855f7; padding-left: 1rem; }
+
+        .doc-figure { margin: 0 0 2.5rem; }
+        .doc-figure figcaption { text-align: center; font-weight: 700; color: #fafafa; margin-bottom: 1rem; }
+        .doc-figure .doc-source { margin: 1rem 0 0; }
+        .hta-tree { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; overflow-x: auto; padding: 1rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; }
+        .hta-node { border: 1px solid #52525b; border-radius: 8px; padding: 0.6rem 0.8rem; background: #18181b; text-align: center; }
+        .hta-root { max-width: 560px; background: rgba(168, 85, 247, 0.12); border-color: #a855f7; }
+        .hta-title { display: block; font-weight: 700; color: #fafafa; font-size: 0.85rem; }
+        .hta-plan { display: block; font-style: italic; color: #a1a1aa; font-size: 0.72rem; margin-top: 0.35rem; }
+        .hta-children { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+        .hta-branch { flex: 1 1 170px; max-width: 230px; display: flex; flex-direction: column; gap: 0.5rem; }
+        .hta-ops { list-style: none; padding: 0 0 0 0.75rem; margin: 0; border-left: 2px solid #52525b; display: flex; flex-direction: column; gap: 0.4rem; }
+        .hta-ops li { border: 1px solid #3f3f46; border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.78rem; color: #e4e4e7; background: #09090b; }
+        .ctt-tree, .ctt-tree ul { list-style: disc; padding-left: 1.5rem; }
+        .ctt-tree li { color: #e4e4e7; line-height: 1.8; }
+        .ctt-op { color: #d8b4fe; font-family: 'JetBrains Mono', monospace; }
+        .note-box { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; color: #e4e4e7; line-height: 1.7; }
+
+        body.alto-contraste .persona-card,
+        body.alto-contraste .hta-tree { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-node,
+        body.alto-contraste .hta-ops li { background: #f1f3f5 !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-root { background: #e9d5ff !important; }
+        body.alto-contraste .persona-card { border-left-color: #6b21a8 !important; }
+        body.alto-contraste .persona-quote { border-left-color: #000000 !important; }
+        body.alto-contraste .hta-ops { border-left-color: #000000 !important; }
+        body.alto-contraste .persona-quote,
+        body.alto-contraste .doc-h4,
+        body.alto-contraste .ctt-op { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+        body.alto-contraste .table-hta tr.tr-main td { background: #f1f3f5 !important; }
+        body.alto-contraste .note-box { background: #fff7e6 !important; border-color: #000000 !important; }
+        .e8-res { font-weight: 700; white-space: nowrap; }
+        .e8-c { color: #4ade80; }
+        .e8-nc { color: #f87171; }
+        .e8-na { color: #a1a1aa; }
+        .e8-pend { color: #fbbf24; font-weight: 600; }
+        .e8-q { color: #d4d4d8; }
+        body.alto-contraste .e8-c { color: #065f46 !important; }
+        body.alto-contraste .e8-nc { color: #991b1b !important; }
+        body.alto-contraste .e8-na { color: #3f3f46 !important; }
+        body.alto-contraste .e8-pend { color: #92400e !important; }
+        body.alto-contraste .e8-q { color: #18181b !important; }
+    </style>
+    <style>:root { --doc-accent: #a855f7; }</style>
+</head>
+<body class="landing-body">
+    
+    <!-- LAYOUT PRINCIPAL COM MENU LATERAL (SIDEBAR) -->
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <a href="index.html" style="text-decoration: none;">
+                        <span class="logo-text" style="color: #fff; text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 20px #a855f7; font-weight: 900; letter-spacing: 1px; font-style: italic;">NOFLX UNB</span>
+                    </a>
+                </div>
+                <button class="sidebar-toggle-close" id="sidebarCloseBtn" aria-label="Fechar Menu">✕</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Navegação</div>
+                <ul class="sidebar-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="entregas.html" class="sidebar-btn-outline">Entregas</a></li>
+                    <li><a href="atas.html">Atas</a></li>
+                    <li><a href="planejamento.html">Planejamento</a></li>
+                </ul>
+
+                <div class="sidebar-dashboard-box">
+                    <a href="dashboard.html" class="btn-dashboard">Dashboard ➔</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-accessibility">
+                    <button id="btnContraste" class="btn-contraste-icon" aria-label="Alternar Alto Contraste" title="Alternar Alto Contraste"></button>
+                </div>
+            </div>
+        </aside>
+
+        <button class="sidebar-mobile-toggle" id="sidebarOpenBtn" aria-label="Abrir Menu">☰</button>
+
+        <div class="main-wrapper">
+
+
+    <main style="display: flex; flex-direction: column; flex: 1;">
+        <div class="doc-layout">
+                <aside class="doc-stagenav" aria-label="Artefatos desta entrega">
+                    <a class="doc-stagenav-back" href="entregas.html">← Menu de Entregas</a>
+                    <p class="doc-stagenav-title">Inspeção da Etapa 8, Grupo 2</p>
+                    <ul>
+                        <li><a href="inspecao8.html">Visão geral</a></li>
+                        <li><a href="inspecao8.html#metodo">Método de Fagan</a></li>
+                        <li><a href="inspecao8.html#graficos">Gráficos do resultado</a></li>
+                        <li><a href="inspecao8.html#discrepancias">Discrepâncias registradas</a></li>
+                        <li><a href="inspecao8.html#lista-respondida">Lista de verificação respondida</a></li>
+                        <li class="doc-stagenav-group">Partes individuais</li>
+                        <li class="doc-stagenav-pessoa"><details open><summary>Victor Andreozzi de La Rocque Couto</summary>
+                            <ul>
+                                <li><a href="entrega8_insp-v-planejamento.html">1. Planejamento da inspeção</a></li>
+                                <li><a href="entrega8_insp-v-visao-geral.html">2. Visão geral (apresentação do autor)</a></li>
+                                <li><a href="entrega8_insp-v-preparacao.html" class="active" aria-current="page">3. Preparação (lista de verificação aplicada)</a></li>
+                                <li><a href="entrega8_insp-v-inspecao.html">4. Reunião de inspeção</a></li>
+                                <li><a href="entrega8_insp-v-correcao.html">5 e 6. Correção e acompanhamento</a></li>
+                            </ul></details></li>
+                        <li><a href="inspecao7.html">Inspeção anterior: Etapa 7</a></li>
+                    </ul>
+                </aside>
+            <article class="doc-content">
+                <p class="doc-breadcrumb"><a href="entregas.html">Entregas</a> › Entrega 8 › Inspeção de Victor Andreozzi de La Rocque Couto</p>
+            <h1 id="e8-topo" class="doc-title doc-page-title">3. Preparação (lista de verificação aplicada)</h1>
+            <div class="header-info" style="border-left: 4px solid #a855f7;">
+                <p><strong>Autor:</strong> Victor Andreozzi de La Rocque Couto, matrícula 221029285 · <strong>Revisor:</strong> Felipe Lopes Pedroza</p>
+                <p><strong>Método:</strong> inspeção de Fagan, etapa desta página: 3. Preparação (lista de verificação aplicada) · <strong>Lista usada:</strong> <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a> (60 itens aplicados)</p>
+                <p><strong>Outras etapas:</strong> <a href="entrega8_insp-v-planejamento.html">1. Planejamento da inspeção</a> · <a href="entrega8_insp-v-visao-geral.html">2. Visão geral (apresentação do autor)</a> · <a href="entrega8_insp-v-inspecao.html">4. Reunião de inspeção</a> · <a href="entrega8_insp-v-correcao.html">5 e 6. Correção e acompanhamento</a></p>
+            </div>
+            <p class="doc-text"><em>A inspeção publicada no <a href="inspecao8.html">documento do grupo</a> é a preparação do inspetor, feita em 22/11/2026. A visão geral foi feita no mesmo dia, em reunião pelo Google Meet, sem gravação (<a href="entrega8_insp-v-visao-geral.html#e8v-registro">registro</a>). A reunião de inspeção foi feita em 22/11/2026, dia da entrega da Etapa 8 ao professor e da gravação do vídeo da apresentação da Entrega 8 (<a href="entrega8_insp-v-inspecao.html#e8i-dados">registro</a>). A página de <a href="entrega8_insp-v-correcao.html">correção e acompanhamento</a> traz as correções que Victor fez nos próprios artefatos depois da inspeção de Felipe e as recomendações para Matheus.</em></p>
+
+            <h3 class="doc-subsection" id="e8r-forma">1. Como a preparação foi feita</h3>
+            <p class="doc-text">Na preparação, o inspetor estuda cada artefato sozinho e anota as discrepâncias, usando a lista de verificação indicada no planejamento (Kalinowski e Spínola, p. 71; Doolan, p. 176). Victor Andreozzi de La Rocque Couto gravou a aplicação da lista: leu cada um dos 60 itens, abriu as páginas publicadas do artefato e respondeu Conforme, Não conforme ou Não se aplica. As respostas foram registradas na hora em uma página de registro, e a evidência de cada uma é o que o inspetor disse na gravação. Cada Não conforme virou uma discrepância, com código DI e tipo de defeito (pelo critério de Fagan do item). Os números dos itens levam à página do item no PDF da lista, com a pergunta completa, a fonte e a foto; a coluna Vídeo traz o momento aproximado em que o item começa a ser respondido.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 1: Dados da preparação</caption>
+                    <thead><tr><th>Campo</th><th>Registro</th></tr></thead>
+                    <tbody>
+                        <tr><td>Inspetor</td><td>Victor Andreozzi de La Rocque Couto</td></tr>
+                        <tr><td>Data e horário</td><td>22/11/2026, 18h08 às 19h12</td></tr>
+                        <tr><td>Duração da gravação</td><td>1 h 04 min 46 s</td></tr>
+                        <tr><td>Vídeo</td><td><a href="https://youtu.be/OKkkerNJeeU" target="_blank" rel="noopener">Parte 1</a> e <a href="https://youtu.be/qW_pgISveuA" target="_blank" rel="noopener">Parte 2</a></td></tr>
+                        <tr><td>Artefatos e itens</td><td>13 artefatos, 60 itens</td></tr>
+                        <tr><td>Documento da inspeção</td><td><a href="docs/Grupo2InspecaoArtefatosMatheusPorVictor.pdf" target="_blank" rel="noopener">Inspeção dos artefatos de Matheus por Victor (PDF)</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026).</p>
+
+            <h3 class="doc-subsection" id="e8r-sintese">2. Síntese</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 2: Respostas por artefato e discrepâncias registradas</caption>
+                    <thead><tr><th>Artefato</th><th>Título</th><th>Entrega</th><th>Conforme</th><th>Não conforme</th><th>Não se aplica</th><th>Discrepâncias</th></tr></thead>
+                    <tbody>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-01">AR-01</a></td><td>Ferramentas do Projeto (planejamento do projeto)</td><td>Entrega 1</td><td>1</td><td>1</td><td>0</td><td><a class="code-ref" href="#di-01">DI-01</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-02">AR-02</a></td><td>Perfil 9 (Administrador)</td><td>Entrega 2</td><td>4</td><td>0</td><td>0</td><td>—</td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-03">AR-03</a></td><td>Persona Helena Duarte e a sua entrada no elenco</td><td>Entrega 2</td><td>5</td><td>0</td><td>0</td><td>—</td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-04">AR-04</a></td><td>Cenário 8 (Helena: “Nova matriz, novo semestre”)</td><td>Entrega 2</td><td>4</td><td>0</td><td>0</td><td>—</td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-05">AR-05</a></td><td>HTA da TAR-03, da TAR-04 e da TAR-11</td><td>Entrega 2</td><td>3</td><td>2</td><td>0</td><td><a class="code-ref" href="#di-02">DI-02</a>, <a class="code-ref" href="#di-03">DI-03</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-06">AR-06</a></td><td>Planejamento do relato dos resultados do storyboard e da HTA e CTT (5 páginas)</td><td>Entrega 4</td><td>4</td><td>0</td><td>0</td><td>—</td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-07">AR-07</a></td><td>Storyboards do Simulador de IRA e do Street View</td><td>Entrega 5</td><td>7</td><td>0</td><td>0</td><td>—</td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-08">AR-08</a></td><td>HTA e CTT do Simulador de IRA e do Street View</td><td>Entrega 5</td><td>4</td><td>1</td><td>0</td><td><a class="code-ref" href="#di-04">DI-04</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-09">AR-09</a></td><td>Planejamento e relato da avaliação do storyboard e da análise de tarefas</td><td>Entrega 5</td><td>5</td><td>0</td><td>0</td><td>—</td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-10">AR-10</a></td><td>Planejamento da avaliação do protótipo de papel e do seu relato</td><td>Entrega 5</td><td>5</td><td>0</td><td>0</td><td>—</td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-11">AR-11</a></td><td>Protótipo de papel do Street View e relato da sua avaliação</td><td>Entrega 6</td><td>3</td><td>2</td><td>0</td><td><a class="code-ref" href="#di-05">DI-05</a>, <a class="code-ref" href="#di-06">DI-06</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-12">AR-12</a></td><td>Planejamento da avaliação do protótipo de alta fidelidade e do seu relato</td><td>Entrega 6</td><td>4</td><td>0</td><td>0</td><td>—</td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-13">AR-13</a></td><td>Protótipo de alta fidelidade do Street View, planejamento ajustado e relato dos resultados</td><td>Entrega 7</td><td>5</td><td>0</td><td>0</td><td>—</td></tr>
+                        <tr><td><strong>Total</strong></td><td></td><td></td><td><strong>54</strong></td><td><strong>6</strong></td><td><strong>0</strong></td><td><strong>6 discrepâncias</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026).</p>
+            <p class="doc-text">As seis discrepâncias são do tipo omissão: faltam no artefato elementos que o item exige. Duas estão na HTA da Entrega 2, uma na HTA da Entrega 5, duas no relato da Entrega 6 e uma no planejamento da Entrega 1.</p>
+            <p class="doc-text">Observação do inspetor que não é discrepância: no <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=80" target="_blank" rel="noopener">Item 74</a> (<a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-06">AR-06</a>), respondido como Conforme, a informação está em dois lugares do menu lateral (o documento do Gerenciador de Faltas e a página individual), o que torna a leitura confusa.</p>
+
+            <h3 class="doc-subsection" id="e8r-itens">3. Lista aplicada a cada artefato</h3>
+
+            <h4 class="doc-h4" id="e8r-ar-01">3.1 AR-01: Ferramentas do Projeto (planejamento do projeto) (Entrega 1)</h4>
+            <p class="doc-text">Páginas: <a href="entrega1_ferramentas.html">4. Ferramentas do Projeto</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 3: Lista aplicada a AR-01</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=87" target="_blank" rel="noopener">Item 81</a></td><td><span class="e8-q">O planejamento escolhe o método adequado ao prazo, ao orçamento, aos equipamentos e à experiência dos avaliadores e define as questões práticas: recrutamento, equipamentos, prazos, orçamento e mão de obra (C e I do DECIDE)?</span></td><td><span class="e8-res e8-nc">Não conforme</span></td><td>O cronograma separa o desenvolvimento da revisão por quase uma semana, o que o inspetor considerou viável. Faltou especificar as questões práticas da avaliação, como quem são os avaliadores. Páginas vistas: Ferramentas, Processo de Design e Cronograma.</td><td><a class="code-ref" href="#di-01">DI-01</a></td></tr>
+                        <tr><td>2</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=100" target="_blank" rel="noopener">Item 94</a></td><td><span class="e8-q">O planejamento aloca o pessoal, os recursos e os equipamentos de registro de dados (câmeras, gravadores) de acordo com os métodos escolhidos?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>A tabela traz cada ferramenta com a sua finalidade, e os métodos estão descritos no documento.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-02">3.2 AR-02: Perfil 9 (Administrador) (Entrega 2)</h4>
+            <p class="doc-text">Páginas: <a href="entrega2_perfis.html">Perfis de usuário</a> · <a href="entrega2_atributos.html">Atributos dos perfis</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 4: Lista aplicada a AR-02</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>3</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=10" target="_blank" rel="noopener">Item 1</a></td><td><span class="e8-q">O perfil de usuário especifica o cargo ou a ocupação dos usuários e o papel que desempenham na organização, com a experiência no cargo e as responsabilidades?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Os perfis descrevem a situação do estudante, o seu contexto em relação à plataforma e o que os diferencia; a tabela de atributos completa com experiência, atitude e tarefa primária. O inspetor tomou “estudante” como a ocupação dos usuários.</td><td>—</td></tr>
+                        <tr><td>4</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=11" target="_blank" rel="noopener">Item 2</a></td><td><span class="e8-q">O perfil de usuário registra os idiomas que os usuários conhecem e os jargões ou o vocabulário próprio da sua profissão, atividade ou grupo social?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Os termos são de fácil entendimento para qualquer pessoa da faculdade, sem jargão de uma área só; nenhum termo específico de Engenharia de Software foi encontrado.</td><td>—</td></tr>
+                        <tr><td>5</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=12" target="_blank" rel="noopener">Item 3</a></td><td><span class="e8-q">O perfil de usuário indica o quanto o usuário valoriza treinamento, o seu estilo de aprendizado preferido e o tempo que pode investir para aprender a usar o produto?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>A experiência e a atitude diante do aprendizado aparecem na tabela de atributos e variam conforme o perfil.</td><td>—</td></tr>
+                        <tr><td>6</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=14" target="_blank" rel="noopener">Item 5</a></td><td><span class="e8-q">Os participantes escolhidos para a coleta de dados são fontes confiáveis, relevantes e representativas dos usuários e do seu trabalho?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As sessões foram feitas só com estudantes de graduação da UnB, e o inspetor participou da condução.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-03">3.3 AR-03: Persona Helena Duarte e a sua entrada no elenco (Entrega 2)</h4>
+            <p class="doc-text">Páginas: <a href="entrega2_personas.html">Personas</a> · <a href="entrega2_elenco.html">Elenco de personas</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 5: Lista aplicada a AR-03</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>7</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=21" target="_blank" rel="noopener">Item 13</a></td><td><span class="e8-q">A persona possui dados demográficos definidos, como idade, sexo e status socioeconômico?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As fichas trazem idade, curso, campus, semestre e onde a persona mora (ficha lida: Larissa, 21 anos, Engenharia de Software na FCTE, 5º semestre, Taguatinga).</td><td>—</td></tr>
+                        <tr><td>8</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=22" target="_blank" rel="noopener">Item 14</a></td><td><span class="e8-q">A persona detalha o nível educacional, o grau de instrução, a área de formação, os cursos realizados e o alfabetismo (o quão bem lê e a disposição para ler textos)?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O nível educacional aparece pelo curso de graduação e pelo semestre em cada ficha.</td><td>—</td></tr>
+                        <tr><td>9</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=23" target="_blank" rel="noopener">Item 15</a></td><td><span class="e8-q">A persona descreve a experiência com computadores, com o alfabetismo computacional, a habilidade, os anos de experiência e os sistemas e equipamentos que conhece e usa?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As fichas permitem ver a familiaridade de cada persona com os sistemas da UnB (ficha lida: Caio, calouro); todas têm o mínimo de alfabetismo computacional.</td><td>—</td></tr>
+                        <tr><td>10</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=25" target="_blank" rel="noopener">Item 17</a></td><td><span class="e8-q">A persona detalha a tecnologia disponível para o usuário, com o equipamento (tamanho e resolução da tela, processamento) e os programas e ferramentas de acesso?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As fichas citam o dispositivo usado (Larissa faz quase tudo pelo celular), com uma situação diferente para cada persona.</td><td>—</td></tr>
+                        <tr><td>11</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=29" target="_blank" rel="noopener">Item 21</a></td><td><span class="e8-q">A persona descreve as tarefas que precisam ser apoiadas, quais são primárias e quais são secundárias, com a frequência, o tempo de realização e a experiência em tarefas semelhantes?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O elenco de personas resume as necessidades de cada uma e a sua classificação (primária, secundária ou suplementar).</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-04">3.4 AR-04: Cenário 8 (Helena: “Nova matriz, novo semestre”) (Entrega 2)</h4>
+            <p class="doc-text">Páginas: <a href="entrega2_cenarios.html">Cenários</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 6: Lista aplicada a AR-04</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>12</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=30" target="_blank" rel="noopener">Item 22</a></td><td><span class="e8-q">Cada cenário está escrito como uma narrativa concreta e rica em detalhes de contexto, isto é, uma história sobre pessoas realizando uma atividade, e não como uma lista abstrata de funcionalidades ou de requisitos?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O cenário lido (Cenário 1, Larissa, “Depois da reprovação”) traz dia, hora, lugar e o que a pessoa fazia antes de abrir o NoFluxo: é uma história concreta, e não uma lista de requisitos.</td><td>—</td></tr>
+                        <tr><td>13</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=31" target="_blank" rel="noopener">Item 23</a></td><td><span class="e8-q">O tipo de cada cenário está identificado e é coerente com a etapa do projeto: cenário de problema, de atividade, de informação ou de interação?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Cada cenário corresponde ao que o seu título anuncia (cenário lido: Cenário 4, Yasmin, “Adiantar sem travar”) e termina com os requisitos revelados.</td><td>—</td></tr>
+                        <tr><td>14</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=33" target="_blank" rel="noopener">Item 25</a></td><td><span class="e8-q">Em cada cenário é possível identificar um ator principal e um objetivo principal, e a história tem um enredo com uma sequência de ações e eventos (o que os usuários fazem, o que acontece com eles e que mudanças ocorrem no ambiente)?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O Cenário 1 tem atriz (Larissa), objetivo e enredo com sequência de ações e eventos: sai a nota de Cálculo 2, ela abre o fluxograma e replaneja o curso.</td><td>—</td></tr>
+                        <tr><td>15</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=35" target="_blank" rel="noopener">Item 27</a></td><td><span class="e8-q">A descrição de cada ator inclui as características pessoais relevantes para o cenário e, quando o projeto tem personas, os atores são as próprias personas, com o mesmo nome?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Os atores são as próprias personas, com o mesmo nome (Larissa e Bruna foram citadas).</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-05">3.5 AR-05: HTA da TAR-03, da TAR-04 e da TAR-11 (Entrega 2)</h4>
+            <p class="doc-text">Páginas: <a href="entrega2_tarefas.html">Análise de tarefas</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 7: Lista aplicada a AR-05</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>16</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=39" target="_blank" rel="noopener">Item 32</a></td><td><span class="e8-q">A HTA define o objetivo de alto nível (o estado final desejado pelo usuário) e o decompõe em subobjetivos mutuamente exclusivos e exaustivos, sem sobreposição?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Na TAR-03, o objetivo é consultar o significado de um termo acadêmico, decomposto em identificar o termo, consultar a ajuda contextual, perguntar à Darcy e aplicar a explicação.</td><td>—</td></tr>
+                        <tr><td>17</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=40" target="_blank" rel="noopener">Item 33</a></td><td><span class="e8-q">A HTA especifica os planos que definem a ordem dos subobjetivos, indicando se há sequência fixa, regra de seleção dependente das circunstâncias ou execução em paralelo?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O diagrama e a tabela indicam a ordem dos subobjetivos pelos números e pelos planos, com sequência fixa.</td><td>—</td></tr>
+                        <tr><td>18</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=41" target="_blank" rel="noopener">Item 34</a></td><td><span class="e8-q">As operações do nível mais baixo da hierarquia estão especificadas com as circunstâncias de ativação (entradas), as ações a desempenhar e as condições de satisfação do estado final (feedback)?</span></td><td><span class="e8-res e8-nc">Não conforme</span></td><td>A tabela não traz as entradas, o feedback nem as condições de satisfação do estado final das operações.</td><td><a class="code-ref" href="#di-02">DI-02</a></td></tr>
+                        <tr><td>19</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=42" target="_blank" rel="noopener">Item 35</a></td><td><span class="e8-q">A HTA é apresentada como diagrama hierárquico e como tabela equivalente, com colunas para objetivos ou operações, plano, entradas, ações e feedback?</span></td><td><span class="e8-res e8-nc">Não conforme</span></td><td>O diagrama hierárquico existe, mas a tabela só tem objetivos e operações, planos, problemas identificados e recomendações: faltam as colunas de entradas e de feedback. Os problemas identificados não foram aceitos como feedback.</td><td><a class="code-ref" href="#di-03">DI-03</a></td></tr>
+                        <tr><td>20</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=45" target="_blank" rel="noopener">Item 38</a></td><td><span class="e8-q">A HTA indica que a decomposição das tarefas e os planos foram validados com as partes interessadas (usuários representativos e especialistas)?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As tarefas se originam dos achados da pesquisa e das personas (na TAR-04, Larissa e Diego), tirados das entrevistas com pessoas que usariam a plataforma.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-06">3.6 AR-06: Planejamento do relato dos resultados do storyboard e da HTA e CTT (5 páginas) (Entrega 4)</h4>
+            <p class="doc-text">Páginas: <a href="entrega4_planejamento-relato-matheus.html">Visão geral, objetivos e estrutura</a> · <a href="entrega4_relato-m-sessao-severidade.html">Ficha da sessão e severidade</a> · <a href="entrega4_relato-m-resultados.html">Modelos de resultados</a> · <a href="entrega4_relato-m-hipoteses-comunicacao.html">Hipóteses e comunicação</a> · <a href="entrega4_relato-m-problemas-reprojeto.html">Problemas, reprojeto e rastreabilidade</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 8: Lista aplicada a AR-06</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>21</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=80" target="_blank" rel="noopener">Item 74</a></td><td><span class="e8-q">O planejamento determina os objetivos gerais da avaliação (por que e para quem são importantes) e explora, para cada objetivo, as perguntas a responder, considerando o perfil dos usuários-alvo (D e E do DECIDE)?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Os objetivos estão na página individual e o DECIDE completo está no documento do Gerenciador de Faltas. O inspetor quase não marcou Conforme: a informação está em dois lugares do menu lateral, o que confunde.</td><td>—</td></tr>
+                        <tr><td>22</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=81" target="_blank" rel="noopener">Item 75</a></td><td><span class="e8-q">Cada objetivo da avaliação está associado a pelo menos um dos aspectos que podem ser avaliados: apropriação de tecnologia pelos usuários, ideias e alternativas de design, conformidade com um padrão ou problemas na interação e na interface?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Os objetivos estão associados ao que se avalia (por exemplo, verificar se o storyboard representa bem o problema real dos alunos).</td><td>—</td></tr>
+                        <tr><td>23</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=82" target="_blank" rel="noopener">Item 76</a></td><td><span class="e8-q">Os objetivos da avaliação indicam qual interessado (usuários, designers, cliente, desenvolvedores, marketing) os motivou, por requisições, reclamações ou comportamentos?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As necessidades que motivaram os objetivos vêm das entrevistas, e isso está explicado no documento.</td><td>—</td></tr>
+                        <tr><td>24</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=92" target="_blank" rel="noopener">Item 86</a></td><td><span class="e8-q">O planejamento define o escopo da avaliação: quais partes da interface, caminhos de interação, tarefas e perfis de usuário serão avaliados, de acordo com os objetivos e as perguntas?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O planejamento indica os artefatos selecionados para a avaliação.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-07">3.7 AR-07: Storyboards do Simulador de IRA e do Street View (Entrega 5)</h4>
+            <p class="doc-text">Páginas: <a href="entrega5_relato-m-storyboard.html">Storyboard: enredo</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 9: Lista aplicada a AR-07</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>25</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=57" target="_blank" rel="noopener">Item 50</a></td><td><span class="e8-q">O storyboard representa visualmente uma história por meio de quadros estáticos, compostos por desenhos, colagens, fotografias ou outra técnica disponível, e não apenas por texto?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As histórias estão em quadros desenhados, com bom acabamento.</td><td>—</td></tr>
+                        <tr><td>26</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=60" target="_blank" rel="noopener">Item 53</a></td><td><span class="e8-q">Foi elaborado um roteiro por escrito que descreve a história a ser representada no storyboard?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O roteiro está escrito na página do enredo, junto do storyboard.</td><td>—</td></tr>
+                        <tr><td>27</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=62" target="_blank" rel="noopener">Item 56</a></td><td><span class="e8-q">Os quadros representam visualmente o que se deseja comunicar, de modo que quem os observa entenda a ideia, a solução ou o serviço apresentado?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As falas e as telas dos quadros das duas histórias deixam claras a situação e a solução.</td><td>—</td></tr>
+                        <tr><td>28</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=64" target="_blank" rel="noopener">Item 58</a></td><td><span class="e8-q">Os quadros estão numerados em sequência e cada quadro traz uma legenda curta que descreve a ação mostrada?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>A tabela do enredo descreve os quadros em sequência, com ação, evento, avaliação e pensamento.</td><td>—</td></tr>
+                        <tr><td>29</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=66" target="_blank" rel="noopener">Item 60</a></td><td><span class="e8-q">A história contada pelo storyboard é um cenário, isto é, uma história sobre pessoas executando uma atividade, escrita de forma que os interessados (incluindo os usuários) a entendam e contribuam com as decisões de design?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>A história mostra pessoas executando uma atividade e é compreensível para os interessados.</td><td>—</td></tr>
+                        <tr><td>30</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=67" target="_blank" rel="noopener">Item 61</a></td><td><span class="e8-q">Os personagens do storyboard são personas do projeto (usuários arquétipos com nome, habilidades, motivações e objetivos), identificadas pelo nome e não pela expressão genérica “o usuário”?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Os personagens são personas do projeto, citadas pelo nome (Larissa e Caio).</td><td>—</td></tr>
+                        <tr><td>31</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=71" target="_blank" rel="noopener">Item 65</a></td><td><span class="e8-q">Fica claro se o storyboard é um protótipo horizontal (muitas funções, com poucos detalhes) ou vertical (muitos detalhes, para poucas funções)?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O inspetor considerou claro o nível de detalhe do storyboard.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-08">3.8 AR-08: HTA e CTT do Simulador de IRA e do Street View (Entrega 5)</h4>
+            <p class="doc-text">Páginas: <a href="entrega5_relato-m-analise-tarefas.html">Análise de tarefas: HTA e CTT</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 10: Lista aplicada a AR-08</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>32</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=43" target="_blank" rel="noopener">Item 36</a></td><td><span class="e8-q">Quando a tarefa envolve mais de um agente (diferentes papéis de usuário ou usuário e sistema), a HTA separa as ações de cada agente em colunas distintas?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>A atividade está separada em colunas distintas.</td><td>—</td></tr>
+                        <tr><td>33</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=44" target="_blank" rel="noopener">Item 37</a></td><td><span class="e8-q">A HTA identifica problemas ou dificuldades de desempenho em cada subobjetivo ou operação (gargalos, etapas confusas, pontos propensos a erro) e apresenta recomendações de design para evitá-los?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As tabelas trazem problemas e recomendações e, ao contrário da Entrega 2, também entradas (input) e feedback.</td><td>—</td></tr>
+                        <tr><td>34</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=46" target="_blank" rel="noopener">Item 39</a></td><td><span class="e8-q">A HTA examina e antecipa erros humanos nas operações com base na classificação de Reason (desempenho baseado em habilidades, em regras ou em conhecimento)?</span></td><td><span class="e8-res e8-nc">Não conforme</span></td><td>Não foi encontrada a classificação de Reason, e os caminhos descritos são concluídos sem erro; a antecipação de erros humanos ficou incompleta.</td><td><a class="code-ref" href="#di-04">DI-04</a></td></tr>
+                        <tr><td>35</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=47" target="_blank" rel="noopener">Item 40</a></td><td><span class="e8-q">Cada tarefa do modelo CTT está classificada em um dos quatro tipos: tarefa do usuário (realizada fora do sistema), tarefa do sistema (processamento sem interação com o usuário), tarefa interativa (diálogo usuário-sistema) ou tarefa abstrata (composição de tarefas que auxilia a decomposição)?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>A representação da CTT identifica os tipos de tarefa (abstrata, do sistema e interativa).</td><td>—</td></tr>
+                        <tr><td>36</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=49" target="_blank" rel="noopener">Item 42</a></td><td><span class="e8-q">A relação de ativação (T1 &gt;&gt; T2) foi usada corretamente para indicar que a segunda tarefa só pode iniciar após a primeira terminar?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O operador >> foi empregado corretamente.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-09">3.9 AR-09: Planejamento e relato da avaliação do storyboard e da análise de tarefas (Entrega 5)</h4>
+            <p class="doc-text">Páginas: <a href="entrega5_relato-m-planejamento-avaliacao.html">Planejamento da avaliação do storyboard e da análise de tarefas</a> · <a href="entrega5_relato-m-resultados.html">Relato dos resultados do storyboard e da análise de tarefas</a> · <a href="entrega5_relato-m-anexos-a-c.html">Anexos A a C</a> · <a href="entrega5_relato-m-anexos-d-g.html">Anexos D a G</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 11: Lista aplicada a AR-09</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>37</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=18" target="_blank" rel="noopener">Item 10</a></td><td><span class="e8-q">O roteiro e a conduta do entrevistador evitam influenciar as respostas com a formulação das perguntas, expressões faciais, gestos ou entonação de voz?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As perguntas do roteiro, no anexo, não induzem a resposta do usuário.</td><td>—</td></tr>
+                        <tr><td>38</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=99" target="_blank" rel="noopener">Item 93</a></td><td><span class="e8-q">O planejamento prevê o agendamento da data, do horário e do local com cada participante?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O planejamento traz o cronograma, com quando e com qual participante.</td><td>—</td></tr>
+                        <tr><td>39</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=101" target="_blank" rel="noopener">Item 95</a></td><td><span class="e8-q">O planejamento da avaliação tem um cronograma?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O cronograma está na página.</td><td>—</td></tr>
+                        <tr><td>40</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=102" target="_blank" rel="noopener">Item 96</a></td><td><span class="e8-q">O planejamento decide como lidar com as questões éticas e prevê avaliar e interpretar os dados considerando a confiabilidade e as validades interna, externa e ecológica do estudo (D e E do DECIDE)?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>As questões éticas estão tratadas no planejamento.</td><td>—</td></tr>
+                        <tr><td>41</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=104" target="_blank" rel="noopener">Item 98</a></td><td><span class="e8-q">O planejamento prevê que o participante pode pedir pausa sempre que quiser e que, se não conseguir concluir uma tarefa ou se sentir constrangido, pode passar para a próxima ou abandonar as restantes?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O termo de consentimento (TCLE) garante esse direito ao participante.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-10">3.10 AR-10: Planejamento da avaliação do protótipo de papel e do seu relato (Entrega 5)</h4>
+            <p class="doc-text">Páginas: <a href="entrega5_relato-m-prototipo-papel.html">Planejamento da avaliação do protótipo de papel</a> · <a href="entrega5_relato-m-relato-prototipo.html">Planejamento do relato do protótipo de papel</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 12: Lista aplicada a AR-10</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>42</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=15" target="_blank" rel="noopener">Item 6</a></td><td><span class="e8-q">A seleção de participantes evita conhecidos, amigos, alunos ou subordinados do avaliador, para que essa relação não influencie nem contamine os dados?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Segundo o inspetor, a maior parte dos participantes não é do círculo do avaliador.</td><td>—</td></tr>
+                        <tr><td>43</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=77" target="_blank" rel="noopener">Item 71</a></td><td><span class="e8-q">A equipe tem pelo menos dois avaliadores, com o papel de cada um definido: um atua como o “computador”, manipulando os papéis e simulando a reação do sistema, e o outro observa e anota a experiência de uso?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Os papéis estão especificados: há quem simula o computador e manipula os papéis.</td><td>—</td></tr>
+                        <tr><td>44</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=78" target="_blank" rel="noopener">Item 72</a></td><td><span class="e8-q">Foram especificados os métodos de coleta de dados das sessões, como gravação de áudio e vídeo, anotações das ações e dos erros, protocolo de pensar em voz alta e questionários ou entrevistas antes e depois do teste?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>A coleta prevê gravação em vídeo das sessões.</td><td>—</td></tr>
+                        <tr><td>45</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=109" target="_blank" rel="noopener">Item 103</a></td><td><span class="e8-q">O planejamento do relato prevê os objetivos e o escopo, o método empregado, o número e o perfil de usuários e avaliadores, o sumário dos dados, a interpretação e a análise, a lista de problemas e o planejamento do reprojeto?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O planejamento reúne as perguntas, o método e os demais elementos que o item pede.</td><td>—</td></tr>
+                        <tr><td>46</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=110" target="_blank" rel="noopener">Item 104</a></td><td><span class="e8-q">O planejamento do relato prevê responder às questões que motivaram o estudo, ou justificar por que alguma resposta não foi encontrada, além da interpretação e da análise, da lista de problemas e do planejamento do reprojeto?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O planejamento apresenta as perguntas que o estudo tenta responder.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-11">3.11 AR-11: Protótipo de papel do Street View e relato da sua avaliação (Entrega 6)</h4>
+            <p class="doc-text">Páginas: <a href="entrega6_relato-m-visao-geral.html">Visão geral</a> · <a href="entrega6_relato-m-prototipo-papel.html">Protótipo de papel</a> · <a href="entrega6_relato-m-relato-prototipo-papel.html">Relato do protótipo de papel</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 13: Lista aplicada a AR-11</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>47</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=15" target="_blank" rel="noopener">Item 7</a></td><td><span class="e8-q">O plano de coleta de dados garante a confidencialidade dos dados brutos e o anonimato dos participantes nos relatórios, com o uso de códigos ou nomes fictícios?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>A confidencialidade é garantida pelo TCLE, e o número de participantes e de avaliadores está bem definido.</td><td>—</td></tr>
+                        <tr><td>48</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=72" target="_blank" rel="noopener">Item 66</a></td><td><span class="e8-q">O protótipo de baixa fidelidade é um rascunho ou esboço da interface, sem muita preocupação com os detalhes gráficos, e pode ser feito à mão?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O protótipo é um esboço simples, sem elaboração gráfica.</td><td>—</td></tr>
+                        <tr><td>49</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=74" target="_blank" rel="noopener">Item 68</a></td><td><span class="e8-q">Além das telas estáticas, o protótipo inclui pedaços de papel com as partes da interface que mudam durante a interação, como menus, dicas, itens de lista, resultados de busca e diálogos?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O inspetor se recorda das peças usadas no dia da gravação da sessão.</td><td>—</td></tr>
+                        <tr><td>50</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=107" target="_blank" rel="noopener">Item 101</a></td><td><span class="e8-q">O relato traz a lista de problemas de usabilidade corrigidos durante os ciclos de avaliação e reprojeto, com o local, os fatores de usabilidade prejudicados, a descrição, a correção feita e se o problema voltou a ocorrer?</span></td><td><span class="e8-res e8-nc">Não conforme</span></td><td>A lista de problemas corrigidos não traz o local nem as demais informações pedidas pelo item.</td><td><a class="code-ref" href="#di-05">DI-05</a></td></tr>
+                        <tr><td>51</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=108" target="_blank" rel="noopener">Item 102</a></td><td><span class="e8-q">O relato traz a lista dos problemas ainda não corrigidos, com o local, os fatores prejudicados, a descrição, a prioridade e sugestões de correção, além das partes que podem ser mais bem elaboradas?</span></td><td><span class="e8-res e8-nc">Não conforme</span></td><td>O relato trata dos problemas ainda não corrigidos, mas sem o local e as demais informações pedidas pelo item.</td><td><a class="code-ref" href="#di-06">DI-06</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-12">3.12 AR-12: Planejamento da avaliação do protótipo de alta fidelidade e do seu relato (Entrega 6)</h4>
+            <p class="doc-text">Páginas: <a href="entrega6_relato-m-alta-fidelidade.html">Planejamento da avaliação do protótipo de alta fidelidade</a> · <a href="entrega6_relato-m-relato-alta-fidelidade.html">Planejamento do relato do protótipo de alta fidelidade</a> · <a href="entrega6_relato-m-anexos-a-c.html">Anexos A a C</a> · <a href="entrega6_relato-m-anexos-d-f.html">Anexos D a F</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 14: Lista aplicada a AR-12</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>52</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=88" target="_blank" rel="noopener">Item 82</a></td><td><span class="e8-q">O método de avaliação está identificado como de investigação (questionários, entrevistas, grupos de foco, estudos de campo), de inspeção (o avaliador examina a solução para antever problemas) ou de observação de uso?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O método está identificado na página, junto dos objetivos.</td><td>—</td></tr>
+                        <tr><td>53</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=90" target="_blank" rel="noopener">Item 84</a></td><td><span class="e8-q">O planejamento identifica em que momento do processo de design a avaliação ocorre: durante a elaboração da solução (avaliação formativa) ou depois de a solução estar pronta (avaliação somativa)?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O momento da avaliação aparece na descrição das atividades (preparação e coleta de dados).</td><td>—</td></tr>
+                        <tr><td>54</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=91" target="_blank" rel="noopener">Item 85</a></td><td><span class="e8-q">O planejamento define os dados a coletar de acordo com os objetivos (satisfação, pontos fortes e fracos, tarefas concluídas, tempo, erros e consultas a material de apoio)?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O planejamento define os objetivos, as metas a responder e a coleta de dados.</td><td>—</td></tr>
+                        <tr><td>55</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=95" target="_blank" rel="noopener">Item 89</a></td><td><span class="e8-q">O planejamento prevê o material de apoio: termo de consentimento livre e esclarecido, questionário pré-teste, roteiro de entrevista pós-teste, instruções e cenários das tarefas e roteiro de acompanhamento da observação?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O TCLE, o questionário pré-teste e os demais materiais estão nos anexos.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h4 class="doc-h4" id="e8r-ar-13">3.13 AR-13: Protótipo de alta fidelidade do Street View, planejamento ajustado e relato dos resultados (Entrega 7)</h4>
+            <p class="doc-text">Páginas: <a href="entrega7_relato-m-prototipo-alta-fidelidade.html">Visão geral e protótipo de alta fidelidade</a> · <a href="entrega7_relato-m-planejamento-alta-fidelidade.html">Planejamento da avaliação de alta fidelidade</a> · <a href="entrega7_relato-m-relato-alta-fidelidade.html">Relato dos resultados de alta fidelidade</a> · <a href="entrega7_relato-m-anexos-d-f.html">Anexos D a F</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 15: Lista aplicada a AR-13</caption>
+                    <thead><tr><th>Nº</th><th>Item</th><th>Pergunta</th><th>Resposta</th><th>Evidência</th><th>Discrepância</th></tr></thead>
+                    <tbody>
+                        <tr><td>56</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=93" target="_blank" rel="noopener">Item 87</a></td><td><span class="e8-q">O perfil dos participantes representa o público-alvo, considerando idade, sexo, formação, conhecimento do domínio e experiência nas tarefas e em sistemas semelhantes?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Os participantes são estudantes da universidade, de cursos diferentes, com curso, semestre e idade informados.</td><td>—</td></tr>
+                        <tr><td>57</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=94" target="_blank" rel="noopener">Item 88</a></td><td><span class="e8-q">O número de participantes está definido e justificado (por exemplo, de cinco a 12 usuários, ou cinco usuários para encontrar a maioria dos problemas da interface)?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O documento explica por que foram dois participantes: cita a faixa de 5 a 12 usuários do livro e a estimativa de Nielsen, e declara que o objetivo da rodada não é estatístico.</td><td>—</td></tr>
+                        <tr><td>58</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=97" target="_blank" rel="noopener">Item 91</a></td><td><span class="e8-q">Está previsto um teste-piloto, conduzido como uma sessão normal, para verificar se a linguagem e os materiais são claros, se o sistema e os equipamentos funcionam e se o tempo das tarefas é adequado?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O teste-piloto está registrado, com vídeo, na ficha do Anexo F.</td><td>—</td></tr>
+                        <tr><td>59</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=105" target="_blank" rel="noopener">Item 99</a></td><td><span class="e8-q">Os dados de cada participante são interpretados individualmente e depois consolidados, buscando recorrências para distinguir o que é do grupo do que é de um participante só?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>Os dados estão separados por participante.</td><td>—</td></tr>
+                        <tr><td>60</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=111" target="_blank" rel="noopener">Item 105</a></td><td><span class="e8-q">No teste de usabilidade, o relato prevê tabelas e gráficos que sumarizam as medições e a lista de problemas, com local, descrição e justificativa, fatores de usabilidade prejudicados e sugestões de solução?</span></td><td><span class="e8-res e8-c">Conforme</span></td><td>O relato traz várias tabelas com os dados do pré-teste, as tarefas executadas e o sumário dos resultados.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das páginas de Matheus do Vale Lameira e da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h3 class="doc-subsection" id="e8r-discrepancias">4. Discrepâncias registradas</h3>
+            <p class="doc-text">A Tabela 16 reúne as discrepâncias anotadas na preparação. Elas são supostos defeitos: na <a href="entrega8_insp-v-inspecao.html">reunião de inspeção</a>, o moderador decide se cada uma é defeito ou falso positivo (Kalinowski e Spínola, p. 69).</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 16: Discrepâncias registradas na preparação</caption>
+                    <thead><tr><th>Código</th><th>Artefato</th><th>Item</th><th>Local</th><th>Descrição</th><th>Tipo</th></tr></thead>
+                    <tbody>
+                        <tr id="di-01"><td><strong>DI-01</strong></td><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-01">AR-01</a></td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=87" target="_blank" rel="noopener">Item 81</a></td><td><a href="entrega1_ferramentas.html">4. Ferramentas do Projeto</a>, Tabela 4</td><td>O planejamento não especifica as questões práticas da avaliação (C e I do DECIDE), por exemplo quem são os avaliadores.</td><td>Omissão</td></tr>
+                        <tr id="di-02"><td><strong>DI-02</strong></td><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-05">AR-05</a></td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=41" target="_blank" rel="noopener">Item 34</a></td><td><a href="entrega2_tarefas.html">8. Análise de tarefas</a>, Tabelas 13, 14 e 21</td><td>As operações da HTA não trazem as entradas, o feedback nem as condições de satisfação do estado final.</td><td>Omissão</td></tr>
+                        <tr id="di-03"><td><strong>DI-03</strong></td><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-05">AR-05</a></td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=42" target="_blank" rel="noopener">Item 35</a></td><td><a href="entrega2_tarefas.html">8. Análise de tarefas</a>, Tabelas 13, 14 e 21</td><td>A tabela da HTA não tem as colunas de entradas e de feedback; só objetivos e operações, planos, problemas e recomendações.</td><td>Omissão</td></tr>
+                        <tr id="di-04"><td><strong>DI-04</strong></td><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-08">AR-08</a></td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=46" target="_blank" rel="noopener">Item 39</a></td><td><a href="entrega5_relato-m-analise-tarefas.html">Análise de tarefas: HTA e CTT</a>, HTA (3.1 e 3.3)</td><td>A HTA não examina os erros humanos das operações pela classificação de Reason.</td><td>Omissão</td></tr>
+                        <tr id="di-05"><td><strong>DI-05</strong></td><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-11">AR-11</a></td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=107" target="_blank" rel="noopener">Item 101</a></td><td><a href="entrega6_relato-m-relato-prototipo-papel.html">Relato dos resultados da avaliação do protótipo de papel</a>, Seção 3.5, Tabela 13</td><td>A lista de problemas corrigidos não traz o local nem as demais informações do item: a tabela só tem a linha “nenhum problema relevante”, com local, fatores, correção e reincidência em “—”.</td><td>Omissão</td></tr>
+                        <tr id="di-06"><td><strong>DI-06</strong></td><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-11">AR-11</a></td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=108" target="_blank" rel="noopener">Item 102</a></td><td><a href="entrega6_relato-m-relato-prototipo-papel.html">Relato dos resultados da avaliação do protótipo de papel</a>, Seção 3.6, Tabela 14</td><td>A lista de problemas não corrigidos não traz o local nem as demais informações do item: a tabela só tem a linha “nenhum problema relevante”, com local, fatores, prioridade e sugestão em “—”.</td><td>Omissão</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026). Tipos: taxonomia de Kalinowski e Spínola (p. 69), conforme a seção 2 da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>.</p>
+
+            <h3 class="doc-subsection" id="e8r-ia">5. Declaração sobre o uso de IA Generativa</h3>
+            <p class="doc-text">A ferramenta de IA Generativa Claude (Anthropic) foi usada para montar a página de registro e as tabelas e para resumir, a partir da transcrição, o que o inspetor disse em cada item. As respostas são do inspetor, Victor Andreozzi de La Rocque Couto.</p>
+
+            <h3 class="doc-subsection" id="e8r-referencias">6. Referências</h3>
+            <ul class="doc-list" style="list-style: none; padding-left: 0;">
+                <li>BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. <em>Interação Humano-Computador</em>. Rio de Janeiro: Elsevier / Campus, 2010.</li>
+                <li>BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da; SILVEIRA, Milene Selbach; GASPARINI, Isabela; DARIN, Ticianne; BARBOSA, Gabriel Diniz Junqueira. <em>Interação Humano-Computador e Experiência do Usuário</em>. 1. ed. Rio de Janeiro: Autopublicação, 2021.</li>
+                <li>DOOLAN, E. P. Experience with Fagan’s Inspection Method. <em>Software: Practice and Experience</em>, v. 22, n. 2, p. 173–182, 1992.</li>
+                <li>FAGAN, M. E. Design and Code Inspections to Reduce Errors in Program Development. <em>IBM Systems Journal</em>, v. 15, n. 3, p. 182–211, 1976 (citado por Kalinowski e Spínola).</li>
+                <li>KALINOWSKI, Marcos; SPÍNOLA, Rodrigo Oliveira. Introdução à Inspeção de Software. <em>Engenharia de Software Magazine</em>, ed. 01, p. 68–74.</li>
+                <li>SERRANO, Milene; SERRANO, Maurício. <em>Requisitos – Aula 23: verificação e validação</em>. Material da disciplina, Universidade de Brasília, 2026.</li>
+                <li>GRUPO 02. <em>Lista de verificação geral dos artefatos de IHC: inspeção de artefatos pelo método de Fagan</em>. Universidade de Brasília, 2026.</li>
+            </ul>
+
+<div class="doc-history">
+<section class="section-container" style="max-width: 1000px; margin: 3rem auto 0; padding: 0 1rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; font-weight: 400; text-align: left;">Histórico de versão</h2>
+            <div style="overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; background: #000000;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Versão</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Data</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Descrição</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Autor(es)</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Revisor(es)</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Declaração de ferramenta de IA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.0</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">22/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Aplicação de 60 itens da lista de verificação geral aos artefatos AR-01 a AR-13 (54 conformes e 6 não conformes), com a gravação, e registro das discrepâncias DI-01 a DI-06</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">A definir (validação do moderador, Felipe Lopes Pedroza, pendente)</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): divisão dos itens por entrega, página de registro das respostas e redação das tabelas a partir das respostas e da transcrição do inspetor; as respostas são do inspetor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.1</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">27/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Atualização para a versão publicada da inspeção: revisor (Felipe Lopes Pedroza), vídeos da inspeção em duas partes, retirada das marcações de tempo do vídeo anterior e registro das etapas não realizadas nesta entrega</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): atualização das páginas para a versão publicada da inspeção; o conteúdo e as respostas são do inspetor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.2</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">28/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Inclusão, no menu lateral, do link para o documento do grupo da Entrega 8; mudança só no menu</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): inclusão do link no menu lateral; sem alteração do conteúdo</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.3</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Nota das etapas atualizada: visão geral realizada em 22/11/2026, pelo Google Meet, sem gravação</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): atualização do registro a partir das informações do autor; sem alteração das respostas da inspeção</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.4</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Nota das etapas: reunião de inspeção feita em 22/11/2026, dia da entrega da Etapa 8 e da gravação do vídeo da apresentação</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): atualização do registro a partir das informações do autor; sem alteração das respostas da inspeção</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.5</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Menu lateral atualizado com a versão mais recente do documento do grupo (abas de Matheus em inspecao8.html)</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): atualização do menu lateral; sem alteração do conteúdo desta página</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+                </div>
+                <nav class="doc-prevnext" aria-label="Navegação entre artefatos">
+                    <a class="prev" href="entrega8_insp-v-visao-geral.html"><span>← Anterior</span>2. Visão geral (apresentação do autor)</a>
+                    <a class="next" href="entrega8_insp-v-inspecao.html"><span>Próximo →</span>4. Reunião de inspeção</a>
+                </nav>
+            </article>
+                <nav class="doc-toc" aria-label="Índice desta página">
+                    <p class="doc-toc-title">Índice</p>
+                    <ul id="docTocList"></ul>
+                </nav>
+        </div>
+    </main>
+
+    <footer class="footer-institutional">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="color: #fafafa; margin-bottom: 1rem;">IHC - Grupo 2</h3>
+            <p style="color: #a1a1aa; line-height: 1.6; margin-bottom: 2rem;">
+                Desenvolvido para acompanhar a documentação e o versionamento dos artefatos produzidos ao longo da disciplina.
+            </p>
+            <div style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: #71717a; font-size: 0.85rem;">
+                Universidade de Brasília (UnB) &copy; 2026<br>Equipe: darkymeubem, delvale412, felipelp2910, joaopedrosilveira, rafaelbdmelo, tiago.nepo21, wandawright
+            </div>
+        </div>
+    </footer>
+        </div> <!-- fim main-wrapper -->
+    </div> <!-- fim app-layout -->
+
+    <script src="js/components/highContrastBtn.js"></script>
+    <script src="js/components/botaoTamanhoFonte.js"></script>
+    <script src="js/components/docToc.js"></script>
+    <script src="js/components/youHere.js"></script>
+</body>
+</html>

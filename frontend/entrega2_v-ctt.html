@@ -265,6 +265,11 @@
                                 <li><a href="entrega2_v-hta.html">6. HTA da Avaliação de Disciplinas</a></li>
                                 <li><a href="entrega2_v-ctt.html" class="active" aria-current="page">7. CTT da Avaliação de Disciplinas</a></li>
                                 <li><a href="entrega2_v-verificacao.html">8. Verificação com as listas</a></li>
+                                <li><a href="entrega2_v-lv-perfil.html">Lista de verificação: coleta de dados, aspectos éticos e perfil</a></li>
+                                <li><a href="entrega2_v-lv-personas.html">Lista de verificação: personas</a></li>
+                                <li><a href="entrega2_v-lv-cenarios.html">Lista de verificação: cenários</a></li>
+                                <li><a href="entrega2_v-lv-hta.html">Lista de verificação: HTA</a></li>
+                                <li><a href="entrega2_v-lv-ctt.html">Lista de verificação: CTT</a></li>
                             </ul></details></li>
                     </ul>
                 </aside>
@@ -278,7 +283,8 @@
             </div>
             <h3 class="doc-subsection" id="v2-intro">1. Introdução</h3>
             <p class="doc-text">O modelo de árvores de tarefas concorrentes (ConcurTaskTrees, CTT) tem quatro tipos de tarefa: do usuário, do sistema, interativas e abstratas, e lê a hierarquia como “para considerar T1 realizada, as tarefas filhas devem ter sido realizadas” (Barbosa e Silva (2010, p. 203). Além da hierarquia, o CTT representa as relações entre tarefas irmãs com oito operadores (p. 203–204), mostrados nas <a href="#fig-16">Figura 16</a> e <a href="#fig-17">Figura 17</a>.</p>
-            <p class="doc-text">Esta CTT modela a mesma tarefa da HTA de <a href="entrega2_v-hta.html">6. HTA da Avaliação de Disciplinas</a>, o que cumpre o pedido do plano de ensino de especificar a atividade do integrante com ao menos duas técnicas. Ela parte da CTT da <a href="entrega5_relato-v-analise-tarefas.html">Entrega 5</a> e corrige a <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf#page=3" target="_blank" rel="noopener">DI-05</a> da <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf" target="_blank" rel="noopener">inspeção de Felipe</a>: “Enviar Avaliação” e “Processar Envio” agora são irmãs de “Preencher Avaliação”, e o nó das notas foi decomposto em duas tarefas ligadas por <code>|||</code>.</p>
+            <p class="doc-text">Esta CTT modela a mesma tarefa da HTA de <a href="entrega2_v-hta.html">6. HTA da Avaliação de Disciplinas</a>, o que cumpre o pedido do plano de ensino de especificar a atividade do integrante com ao menos duas técnicas. Ela parte da CTT da <a href="entrega5_relato-v-analise-tarefas.html">Entrega 5</a> e corrige a <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf#page=3" target="_blank" rel="noopener">DI-05</a> da <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf" target="_blank" rel="noopener">inspeção de Felipe</a>: o envio saiu de dentro do preenchimento, e o nó das notas foi decomposto em duas tarefas ligadas por <code>|||</code>.</p>
+            <p class="doc-text">Na revisão de 28/11/2026 foram corrigidos quatro pontos: a dica “O que é cobrança?” passou a suspender a escolha da nota de cobrança, e não os dados opcionais; o descarte passou a desativar só a parte feita no formulário (“Avaliar no Formulário”), porque antes de abrir o formulário não há rascunho; “Revisar e Enviar” ganhou a escolha entre enviar e “Voltar e Editar”, que já estava na HTA; e “Consultar Avaliações” passou a ser marcada como opcional no diagrama. Na conferência com o código do protótipo, mais dois pontos: a busca e os filtros se somam, então deixaram de ser uma escolha (<code>[]</code>) e passaram a ser concorrentes (<code>|||</code>) dentro de “Refinar a Lista”, opcional; e o descarte passou a ser pedido pelo botão do formulário ou ao sair da página na revisão, que não tem o botão, com a confirmação só se houver rascunho.</p>
             <figure class="doc-figure lv-foto" id="fig-16">
                 <figcaption>Figura 16: Os quatro tipos de tarefa e a hierarquia no CTT</figcaption>
                 <img src="img/entrega2/v-livro-p203-ctt-tipos.jpg" alt="Página 203 do livro de Barbosa e Silva, com os tipos de tarefa do CTT e as relações de ativação, ativação com passagem de informação e escolha" loading="lazy" style="max-width:560px;width:100%;margin:0 auto;">
@@ -290,25 +296,32 @@
                 <p class="doc-source">Fonte: BARBOSA, S. D. J.; SILVA, B. S. <em>Interação Humano-Computador</em>. Rio de Janeiro: Elsevier, 2010. Página: 204, Capítulo 6. Organização do Espaço de Problema, seção 6.4.3.</p>
             </figure>
             <h3 class="doc-subsection" id="v2-diagrama">2. Diagramas</h3>
-            <p class="doc-text">A árvore foi dividida em três figuras para caber na página. A <a href="#fig-18">Figura 18</a> mostra os dois níveis de cima; as tarefas abstratas marcadas com o número de uma figura são detalhadas na <a href="#fig-19">Figura 19</a> (localizar, consultar e descartar) e na <a href="#fig-20">Figura 20</a> (preencher). A legenda dos tipos de tarefa e dos operadores está no rodapé de cada figura.</p>
+            <p class="doc-text">A árvore foi dividida em quatro figuras para caber na página. A <a href="#fig-18">Figura 18</a> mostra os níveis de cima; as tarefas abstratas marcadas com o número de uma figura são detalhadas na <a href="#fig-19">Figura 19</a> (localizar, consultar e descartar), na <a href="#fig-20">Figura 20</a> (preencher) e na <a href="#fig-21">Figura 21</a> (revisar e enviar). A legenda dos tipos de tarefa e dos operadores está no rodapé de cada figura.</p>
             <figure class="doc-figure" id="fig-18">
                 <figcaption>Figura 18: CTT da Avaliação de Disciplinas: níveis de cima</figcaption>
                 <div style="overflow-x:auto;background:#ffffff;border-radius:6px;padding:0.5rem;">
-                    <a href="img/entrega2/v-ctt-avaliacao-topo.svg" target="_blank" rel="noopener"><img src="img/entrega2/v-ctt-avaliacao-topo.svg" alt="Diagrama CTT: Avaliar Disciplina, abstrata, tem Realizar Avaliação desativada por Descartar Avaliação. Realizar Avaliação tem, em ordem: Localizar Disciplina, ativação com passagem de informação, Consultar Avaliações, concorrência e comunicação, Preencher Avaliação, ativação, Revisar Avaliação, ativação, Enviar Avaliação, ativação com passagem de informação, Processar Envio, do sistema, ativação com passagem de informação, Mostrar Confirmação, do sistema." loading="lazy" style="min-width:1206px;width:100%;display:block;"></a>
+                    <a href="img/entrega2/v-ctt-avaliacao-topo.svg" target="_blank" rel="noopener"><img src="img/entrega2/v-ctt-avaliacao-topo.svg" alt="Diagrama CTT: Avaliar Disciplina, abstrata, tem Localizar Disciplina, ativação com passagem de informação, Consultar Avaliações, opcional, concorrência e comunicação, Avaliar no Formulário. Avaliar no Formulário tem Realizar Avaliação desativada por Descartar Avaliação. Realizar Avaliação tem Preencher Avaliação, ativação, Revisar e Enviar." loading="lazy" style="min-width:1140px;width:100%;display:block;"></a>
                 </div>
                 <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026). Clique na figura para abri-la em tamanho original.</p>
             </figure>
             <figure class="doc-figure" id="fig-19">
                 <figcaption>Figura 19: CTT: Localizar Disciplina, Consultar Avaliações e Descartar Avaliação</figcaption>
                 <div style="overflow-x:auto;background:#ffffff;border-radius:6px;padding:0.5rem;">
-                    <a href="img/entrega2/v-ctt-avaliacao-subtarefas.svg" target="_blank" rel="noopener"><img src="img/entrega2/v-ctt-avaliacao-subtarefas.svg" alt="Diagrama CTT: Localizar Disciplina tem Abrir Avaliações, ativação, Escolher Forma de Busca, ativação com passagem de informação, Selecionar Disciplina. Escolher Forma de Busca tem Buscar por Código ou Nome, escolha, Filtrar por Departamento ou Professor, escolha, Rolar a Lista. Consultar Avaliações tem Ver Médias e Ler Comentários em concorrência. Descartar Avaliação tem Clicar em Descartar, ativação, Confirmar Descarte." loading="lazy" style="min-width:1350px;width:100%;display:block;"></a>
+                    <a href="img/entrega2/v-ctt-avaliacao-subtarefas.svg" target="_blank" rel="noopener"><img src="img/entrega2/v-ctt-avaliacao-subtarefas.svg" alt="Diagrama CTT: Localizar Disciplina tem Abrir Avaliações, ativação, Refinar a Lista, opcional, ativação com passagem de informação, Rolar e Selecionar a Disciplina. Refinar a Lista tem Buscar por Código ou Nome e Filtrar por Departamento ou Professor em concorrência. Consultar Avaliações, opcional, tem Ver Médias e Ler Comentários em concorrência. Descartar Avaliação tem Pedir o Descarte, ativação, Confirmar Descarte, se houver rascunho." loading="lazy" style="min-width:1350px;width:100%;display:block;"></a>
                 </div>
                 <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026). Clique na figura para abri-la em tamanho original.</p>
             </figure>
             <figure class="doc-figure" id="fig-20">
                 <figcaption>Figura 20: CTT: Preencher Avaliação</figcaption>
                 <div style="overflow-x:auto;background:#ffffff;border-radius:6px;padding:0.5rem;">
-                    <a href="img/entrega2/v-ctt-avaliacao-preencher.svg" target="_blank" rel="noopener"><img src="img/entrega2/v-ctt-avaliacao-preencher.svg" alt="Diagrama CTT: Preencher Avaliação tem Atribuir Notas, concorrência, Informar Dados Opcionais, suspensão e retomada, Ver Dica O que é cobrança. Atribuir Notas tem Lembrar a Experiência na Disciplina, tarefa do usuário, ativação, Escolher Notas. Escolher Notas tem Atribuir Dificuldade e Atribuir Cobrança em concorrência. Informar Dados Opcionais tem Informar Semestre e Professor e Redigir Comentário, independentes." loading="lazy" style="min-width:1140px;width:100%;display:block;"></a>
+                    <a href="img/entrega2/v-ctt-avaliacao-preencher.svg" target="_blank" rel="noopener"><img src="img/entrega2/v-ctt-avaliacao-preencher.svg" alt="Diagrama CTT: Preencher Avaliação tem Atribuir Notas e Informar Dados Opcionais em concorrência. Atribuir Notas tem Lembrar a Experiência na Disciplina, tarefa do usuário, ativação, Escolher Notas. Escolher Notas tem Atribuir Dificuldade e Atribuir Cobrança em concorrência. Atribuir Cobrança tem Escolher a Nota de Cobrança, suspensão e retomada, Ver Dica O que é cobrança. Informar Dados Opcionais tem Informar Semestre e Professor e Redigir Comentário, independentes." loading="lazy" style="min-width:1140px;width:100%;display:block;"></a>
+                </div>
+                <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026). Clique na figura para abri-la em tamanho original.</p>
+            </figure>
+            <figure class="doc-figure" id="fig-21">
+                <figcaption>Figura 21: CTT: Revisar e Enviar</figcaption>
+                <div style="overflow-x:auto;background:#ffffff;border-radius:6px;padding:0.5rem;">
+                    <a href="img/entrega2/v-ctt-avaliacao-revisar.svg" target="_blank" rel="noopener"><img src="img/entrega2/v-ctt-avaliacao-revisar.svg" alt="Diagrama CTT: Revisar e Enviar tem Abrir o Resumo, ativação, Conferir o Resumo, tarefa do usuário, ativação, Decidir o Envio. Decidir o Envio tem Enviar Avaliação, escolha, Voltar e Editar. Enviar Avaliação tem Confirmar Envio, ativação com passagem de informação, Processar Envio, do sistema, ativação com passagem de informação, Mostrar Resultado, do sistema." loading="lazy" style="min-width:1140px;width:100%;display:block;"></a>
                 </div>
                 <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026). Clique na figura para abri-la em tamanho original.</p>
             </figure>
@@ -318,31 +331,42 @@
                     <caption><span id="tab-17"></span>Tabela 17: Tarefas da CTT, tipo e operador com a tarefa seguinte</caption>
                     <thead><tr><th>Tarefa</th><th>Tipo</th><th>Operador com a seguinte</th><th>Justificativa</th></tr></thead>
                     <tbody>
-                        <tr><td>Avaliar Disciplina</td><td>Abstrata</td><td>—</td><td>Objetivo geral, o mesmo do objetivo 0 da HTA</td></tr>
-                        <tr><td>Realizar Avaliação</td><td>Abstrata</td><td><code>[&gt;</code> Descartar Avaliação</td><td>O descarte interrompe a avaliação inteira, e não só o preenchimento (correção do problema <a href="entrega5_relato-v-tarefas.html#b-01">B-01</a>)</td></tr>
+                        <tr><td>Avaliar Disciplina</td><td>Abstrata</td><td>—</td><td>Objetivo geral, o mesmo do objetivo 0 da HTA (<a href="#fig-18">Figura 18</a>)</td></tr>
                         <tr><td>Localizar Disciplina</td><td>Abstrata</td><td><code>[]&gt;&gt;</code></td><td>A disciplina escolhida é passada para a consulta e para o formulário</td></tr>
                         <tr><td>Abrir Avaliações</td><td>Interação</td><td><code>&gt;&gt;</code></td><td>A busca só fica disponível depois de abrir a lista</td></tr>
-                        <tr><td>Escolher Forma de Busca</td><td>Abstrata</td><td><code>[]&gt;&gt;</code></td><td>A forma escolhida produz a lista de onde sai a disciplina</td></tr>
-                        <tr><td>Buscar, Filtrar ou Rolar a Lista</td><td>Interação</td><td><code>[]</code></td><td>São alternativas: ao começar uma, as outras deixam de ser necessárias</td></tr>
-                        <tr><td>Selecionar Disciplina</td><td>Interação</td><td>—</td><td>Última tarefa de Localizar Disciplina</td></tr>
-                        <tr><td>Consultar Avaliações</td><td>Abstrata (opcional)</td><td><code>|[]|</code></td><td>Pode acontecer junto com o preenchimento, e as médias informam as notas (correção do problema <a href="entrega5_relato-v-tarefas.html#b-03">B-03</a>)</td></tr>
+                        <tr><td>Refinar a Lista (opcional)</td><td>Abstrata</td><td><code>[]&gt;&gt;</code></td><td>A lista reduzida pela busca e pelos filtros é a lista de onde sai a disciplina; sem refinar, o estudante rola a lista inteira</td></tr>
+                        <tr><td>Buscar por Código ou Nome e Filtrar por Departamento ou Professor</td><td>Interação</td><td><code>|||</code></td><td>Opcionais, em qualquer ordem, e se somam: a lista mostra o que atende à busca e aos filtros ao mesmo tempo</td></tr>
+                        <tr><td>Rolar e Selecionar a Disciplina</td><td>Interação</td><td>—</td><td>Rolar até a disciplina e clicar em “Avaliar”; última tarefa de Localizar Disciplina</td></tr>
+                        <tr><td>Consultar Avaliações (opcional)</td><td>Abstrata</td><td><code>|[]|</code></td><td>Pode acontecer antes ou durante o uso do formulário, e as médias informam as notas (correção do problema <a href="entrega5_relato-v-tarefas.html#b-03">B-03</a>)</td></tr>
                         <tr><td>Ver Médias e Ler Comentários</td><td>Interação</td><td><code>|||</code></td><td>Podem ser feitas em qualquer ordem</td></tr>
-                        <tr><td>Preencher Avaliação</td><td>Abstrata</td><td><code>&gt;&gt;</code></td><td>A revisão só começa com as notas preenchidas</td></tr>
-                        <tr><td>Atribuir Notas</td><td>Abstrata</td><td><code>|||</code></td><td>Notas e dados opcionais podem ser preenchidos em qualquer ordem</td></tr>
+                        <tr><td>Avaliar no Formulário</td><td>Abstrata</td><td>—</td><td>Tudo o que acontece com o formulário aberto, objetivos 3 e 4 da HTA</td></tr>
+                        <tr><td>Realizar Avaliação</td><td>Abstrata</td><td><code>[&gt;</code> Descartar Avaliação</td><td>O descarte interrompe o preenchimento e a revisão, e não só o preenchimento (correção do problema <a href="entrega5_relato-v-tarefas.html#b-01">B-01</a>); antes de abrir o formulário não há rascunho a descartar</td></tr>
+                        <tr><td>Preencher Avaliação</td><td>Abstrata</td><td><code>&gt;&gt;</code></td><td>A revisão só começa quando o estudante acha que terminou de preencher (<a href="#fig-20">Figura 20</a>)</td></tr>
+                        <tr><td>Atribuir Notas</td><td>Abstrata</td><td><code>|||</code></td><td>Notas e dados opcionais podem ser preenchidos em qualquer ordem, como no plano 3 da HTA</td></tr>
                         <tr><td>Lembrar a Experiência na Disciplina</td><td>Usuário</td><td><code>&gt;&gt;</code></td><td>Decisão feita fora do sistema, antes de escolher as notas</td></tr>
-                        <tr><td>Atribuir Dificuldade e Atribuir Cobrança</td><td>Interação</td><td><code>|||</code></td><td>Decomposição do nó das notas (correção da <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf#page=3" target="_blank" rel="noopener">DI-05</a>); qualquer ordem</td></tr>
-                        <tr><td>Informar Dados Opcionais</td><td>Abstrata</td><td><code>|&gt;</code> Ver Dica</td><td>O preenchimento pode ser suspenso para ler a dica e é retomado de onde parou</td></tr>
+                        <tr><td>Atribuir Dificuldade</td><td>Interação</td><td><code>|||</code></td><td>Decomposição do nó das notas (correção da <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf#page=3" target="_blank" rel="noopener">DI-05</a>); qualquer ordem</td></tr>
+                        <tr><td>Atribuir Cobrança</td><td>Abstrata</td><td>—</td><td>Escolher a nota de cobrança, com a dica ao alcance</td></tr>
+                        <tr><td>Escolher a Nota de Cobrança</td><td>Interação</td><td><code>|&gt;</code> Ver Dica</td><td>A escolha pode ser suspensa para ler a dica e é retomada de onde parou (correção do problema <a href="entrega5_relato-v-tarefas.html#b-06">B-06</a>)</td></tr>
+                        <tr><td>Ver Dica “O que é cobrança?”</td><td>Interação</td><td>—</td><td>Explica a nota de cobrança, sem perder o que já foi preenchido</td></tr>
+                        <tr><td>Informar Dados Opcionais</td><td>Abstrata</td><td>—</td><td>Semestre, professor e comentário, todos opcionais</td></tr>
                         <tr><td>Informar Semestre e Professor e Redigir Comentário</td><td>Interação</td><td><code>|=|</code></td><td>Qualquer ordem, mas um campo é terminado antes de começar o outro</td></tr>
-                        <tr><td>Ver Dica “O que é cobrança?”</td><td>Interação</td><td>—</td><td>Interrompe o preenchimento sem perder os dados</td></tr>
-                        <tr><td>Revisar Avaliação</td><td>Interação</td><td><code>&gt;&gt;</code></td><td>O envio só fica disponível depois da revisão (correção do problema <a href="entrega5_relato-v-tarefas.html#b-02">B-02</a>)</td></tr>
-                        <tr><td>Enviar Avaliação</td><td>Interação</td><td><code>[]&gt;&gt;</code></td><td>Irmã de Preencher Avaliação (correção da <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf#page=3" target="_blank" rel="noopener">DI-05</a>); passa os dados ao sistema</td></tr>
-                        <tr><td>Processar Envio</td><td>Sistema</td><td><code>[]&gt;&gt;</code></td><td>Grava a avaliação anônima e recalcula as médias; o resultado vai para a confirmação</td></tr>
-                        <tr><td>Mostrar Confirmação</td><td>Sistema</td><td>—</td><td>“Avaliação concluída!” ou a mensagem de erro com “Tentar novamente”</td></tr>
-                        <tr><td>Descartar Avaliação</td><td>Abstrata</td><td>—</td><td>Clicar em Descartar <code>&gt;&gt;</code> Confirmar Descarte</td></tr>
+                        <tr><td>Revisar e Enviar</td><td>Abstrata</td><td>—</td><td>Envio em duas etapas, revisar e confirmar (correção do problema <a href="entrega5_relato-v-tarefas.html#b-02">B-02</a>); fica fora de Preencher Avaliação (correção da <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf#page=3" target="_blank" rel="noopener">DI-05</a>) (<a href="#fig-21">Figura 21</a>)</td></tr>
+                        <tr><td>Abrir o Resumo</td><td>Interação</td><td><code>&gt;&gt;</code></td><td>Clicar em “Revisar e enviar”; se faltar uma nota, o sistema avisa junto à escala</td></tr>
+                        <tr><td>Conferir o Resumo</td><td>Usuário</td><td><code>&gt;&gt;</code></td><td>O estudante confere as notas, o semestre, o professor e o comentário</td></tr>
+                        <tr><td>Decidir o Envio</td><td>Abstrata</td><td>—</td><td>Enviar ou voltar para editar</td></tr>
+                        <tr><td>Enviar Avaliação</td><td>Abstrata</td><td><code>[]</code> Voltar e Editar</td><td>São alternativas: ao confirmar, a volta deixa de existir</td></tr>
+                        <tr><td>Confirmar Envio</td><td>Interação</td><td><code>[]&gt;&gt;</code></td><td>Clicar em “Confirmar envio”; os dados vão para o sistema</td></tr>
+                        <tr><td>Processar Envio</td><td>Sistema</td><td><code>[]&gt;&gt;</code></td><td>Grava a avaliação anônima e recalcula as médias; o resultado vai para a mensagem</td></tr>
+                        <tr><td>Mostrar Resultado</td><td>Sistema</td><td>—</td><td>“Avaliação concluída!” ou “Não foi possível enviar sua avaliação.” com “Tentar novamente”</td></tr>
+                        <tr><td>Voltar e Editar</td><td>Interação</td><td>—</td><td>Volta ao formulário com os dados preservados</td></tr>
+                        <tr><td>Descartar Avaliação</td><td>Abstrata</td><td>—</td><td>Desiste da avaliação com o formulário aberto</td></tr>
+                        <tr><td>Pedir o Descarte</td><td>Interação</td><td><code>&gt;&gt;</code></td><td>No formulário, clicar em “Descartar”; na revisão, que não tem o botão, sair da página pelo menu ou pelo Voltar do navegador</td></tr>
+                        <tr><td>Confirmar Descarte (se houver rascunho)</td><td>Interação</td><td>—</td><td>O diálogo “Descartar avaliação?” só aparece se algo foi preenchido; com o formulário vazio, ele fecha direto</td></tr>
                     </tbody>
                 </table>
             </div>
             <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026).</p>
+            <p class="doc-text">Duas voltas da tarefa não cabem nos oito operadores do livro, que não têm repetição: depois de “Voltar e Editar”, o estudante volta a Preencher Avaliação, e, se o envio falhar, “Tentar novamente” repete Enviar Avaliação. O livro aponta essa limitação, ao dizer que falta ao CTT representar a prevenção e o tratamento de erros (Barbosa e Silva, 2010, p. 205). As duas voltas estão no plano 4 da <a href="entrega2_v-hta.html#tab-13">Tabela 13</a> da HTA.</p>
             <h3 class="doc-subsection" id="v2-operadores">4. Operadores usados</h3>
             <p class="doc-text">A <a href="#tab-18">Tabela 18</a> mostra onde cada um dos oito operadores do livro aparece na árvore.</p>
             <div class="table-wrapper">
@@ -350,14 +374,14 @@
                     <caption><span id="tab-18"></span>Tabela 18: Operadores do CTT e onde são usados</caption>
                     <thead><tr><th>Operador</th><th>Significado (p. 203–204)</th><th>Onde aparece</th><th>Item da lista</th></tr></thead>
                     <tbody>
-                        <tr><td><code>T1 &gt;&gt; T2</code></td><td>T2 só começa depois que T1 termina</td><td>Abrir Avaliações e Escolher Forma de Busca; Preencher e Revisar; Revisar e Enviar; Clicar em Descartar e Confirmar Descarte</td><td><a href="entrega2_v-verificacao.html#item-42">Item 42</a></td></tr>
-                        <tr><td><code>T1 []&gt;&gt; T2</code></td><td>Ativação com passagem de informação</td><td>Localizar e Consultar; Enviar, Processar Envio e Mostrar Confirmação</td><td><a href="entrega2_v-verificacao.html#item-43">Item 43</a></td></tr>
-                        <tr><td><code>T1 [] T2</code></td><td>Escolha</td><td>Buscar, Filtrar ou Rolar a Lista</td><td><a href="entrega2_v-verificacao.html#item-44">Item 44</a></td></tr>
-                        <tr><td><code>T1 ||| T2</code></td><td>Concorrência</td><td>Ver Médias e Ler Comentários; Atribuir Dificuldade e Atribuir Cobrança; Atribuir Notas e Informar Dados Opcionais</td><td><a href="entrega2_v-verificacao.html#item-45">Item 45</a></td></tr>
-                        <tr><td><code>T1 |[]| T2</code></td><td>Concorrência com troca de informação</td><td>Consultar Avaliações e Preencher Avaliação</td><td><a href="entrega2_v-verificacao.html#item-46">Item 46</a></td></tr>
+                        <tr><td><code>T1 &gt;&gt; T2</code></td><td>T2 só começa depois que T1 termina</td><td>Abrir Avaliações e Refinar a Lista; Preencher Avaliação e Revisar e Enviar; Abrir o Resumo, Conferir o Resumo e Decidir o Envio; Lembrar a Experiência e Escolher Notas; Pedir o Descarte e Confirmar Descarte</td><td><a href="entrega2_v-verificacao.html#item-42">Item 42</a></td></tr>
+                        <tr><td><code>T1 []&gt;&gt; T2</code></td><td>Ativação com passagem de informação</td><td>Localizar Disciplina e o restante da tarefa; Refinar a Lista e Rolar e Selecionar a Disciplina; Confirmar Envio, Processar Envio e Mostrar Resultado</td><td><a href="entrega2_v-verificacao.html#item-43">Item 43</a></td></tr>
+                        <tr><td><code>T1 [] T2</code></td><td>Escolha</td><td>Enviar Avaliação e Voltar e Editar</td><td><a href="entrega2_v-verificacao.html#item-44">Item 44</a></td></tr>
+                        <tr><td><code>T1 ||| T2</code></td><td>Concorrência</td><td>Buscar e Filtrar; Ver Médias e Ler Comentários; Atribuir Dificuldade e Atribuir Cobrança; Atribuir Notas e Informar Dados Opcionais</td><td><a href="entrega2_v-verificacao.html#item-45">Item 45</a></td></tr>
+                        <tr><td><code>T1 |[]| T2</code></td><td>Concorrência com troca de informação</td><td>Consultar Avaliações e Avaliar no Formulário</td><td><a href="entrega2_v-verificacao.html#item-46">Item 46</a></td></tr>
                         <tr><td><code>T1 |=| T2</code></td><td>Independência</td><td>Informar Semestre e Professor e Redigir Comentário</td><td><a href="entrega2_v-verificacao.html#item-47">Item 47</a></td></tr>
                         <tr><td><code>T1 [&gt; T2</code></td><td>Desativação</td><td>Realizar Avaliação e Descartar Avaliação</td><td><a href="entrega2_v-verificacao.html#item-48">Item 48</a></td></tr>
-                        <tr><td><code>T1 |&gt; T2</code></td><td>Suspensão e retomada</td><td>Informar Dados Opcionais e Ver Dica “O que é cobrança?”</td><td><a href="entrega2_v-verificacao.html#item-49">Item 49</a></td></tr>
+                        <tr><td><code>T1 |&gt; T2</code></td><td>Suspensão e retomada</td><td>Escolher a Nota de Cobrança e Ver Dica “O que é cobrança?”</td><td><a href="entrega2_v-verificacao.html#item-49">Item 49</a></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -392,6 +416,30 @@
                             <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
                             <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
                             <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): leitura da transcrição automática do vídeo da sessão, contagem das menções, organização das páginas e das tabelas a partir dos artefatos de Victor na Entrega 2 e na Entrega 5 e captura das páginas do livro; a escolha da técnica, as decisões de projeto e as conclusões são do autor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.1</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">28/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Revisão da CTT: dica de cobrança suspende a escolha da nota de cobrança; descarte só com o formulário aberto (Avaliar no Formulário); Revisar e Enviar com a escolha entre enviar e Voltar e Editar (nova Figura 21); Consultar Avaliações marcada como opcional; limitação das voltas registrada (p. 205)</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): revisão da HTA e da CTT contra o livro, redesenho dos diagramas e organização das correções; as decisões e a revisão final são do autor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.2</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">28/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Conferência com o protótipo: busca e filtros concorrentes (|||) em Refinar a Lista, opcional, no lugar da escolha; descarte pedido pelo botão do formulário ou ao sair da página na revisão, com a confirmação só se houver rascunho (Figura 19 e Tabelas 17 e 18)</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): conferência da HTA e da CTT com o código do protótipo de alta fidelidade e redesenho dos diagramas; as decisões e a revisão final são do autor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.3</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">28/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Inclusão, no menu lateral, das listas de verificação da parte individual de Victor Andreozzi de La Rocque Couto; mudança só no menu</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): inclusão dos links no menu lateral; sem alteração do conteúdo desta página</td>
                         </tr>
                     </tbody>
                 </table>

@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Participação de Matheus do Vale Lameira por etapa: documentos criados e revisados, com hiperlinks.">
+    <title>Participação por etapa: Victor Andreozzi de La Rocque Couto | IHC Grupo 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .landing-body {
+            background: #000000;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #fafafa;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; align-items: center; }
+        .navbar-links a { color: #a1a1aa; text-decoration: none; transition: color 0.3s; }
+        .navbar-links a:hover { color: #a855f7; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+        .text-gradient-purple {
+            background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .section-container { max-width: 1080px; margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+        .footer-institutional { padding: 4rem 2rem; text-align: center; background: #000000; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto; }
+
+        /* Estilos do Documento */
+        .doc-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(9, 9, 11, 0.6);
+            backdrop-filter: blur(12px);
+            font-size: 0.88rem;
+            margin-bottom: 3rem;
+            border-radius: 12px;
+            position: sticky;
+            top: 1rem;
+            z-index: 50;
+        }
+        .doc-nav a { color: #a1a1aa; font-weight: 500; text-decoration: none; transition: all 0.2s; padding: 0.35rem 0.75rem; border-radius: 6px; }
+        .doc-nav a:hover { color: #fafafa; background: rgba(255,255,255,0.05); }
+        .doc-nav a.highlight-back { color: #34d399; font-weight: 600; }
+        
+        .header-info {
+            background: rgba(9, 9, 11, 0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        @media (max-width: 768px) {
+            .header-info { grid-template-columns: 1fr; }
+        }
+        .header-info-content { color: #a1a1aa; font-size: 0.95rem; line-height: 1.8; }
+        .header-info-content strong { color: #fafafa; }
+        .header-info-content a { color: #10b981; text-decoration: none; }
+        .header-info-content a:hover { text-decoration: underline; }
+
+        .btn-download-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: #ffffff !important;
+            padding: 0.85rem 1.4rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .btn-download-pdf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+            color: #ffffff !important;
+        }
+
+        h1.doc-title { font-size: 2.5rem; border-bottom: 1px solid rgba(16, 185, 129, 0.3); padding-bottom: 1rem; margin-bottom: 2rem; color: #fafafa; letter-spacing: -0.5px; }
+        h2.doc-section { font-size: 1.75rem; color: #10b981; margin-top: 3.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.75rem; margin-bottom: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        h3.doc-subsection { font-size: 1.25rem; color: #fafafa; margin-top: 2rem; margin-bottom: 1rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+        
+        p.doc-text, ul.doc-list li, ol.doc-list li { font-size: 1rem; color: #e4e4e7; line-height: 1.8; margin-bottom: 1.25rem; }
+        ul.doc-list, ol.doc-list { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+
+        /* Dashboard de Métricas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .stat-card {
+            background: rgba(9, 9, 11, 0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #10b981, #34d399);
+        }
+
+        .stat-header { display: flex; justify-content: space-between; align-items: center; }
+        .stat-group-name { font-size: 1.1rem; font-weight: 700; color: #ffffff; }
+        .stat-target { font-size: 0.8rem; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+        }
+        .progress-segment { height: 100%; transition: width 0.6s ease; }
+        .segment-conforme { background-color: #10b981; }
+        .segment-nao-se-aplica { background-color: #3b82f6; }
+        .segment-nao-conforme { background-color: #ef4444; }
+
+        .stat-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            font-size: 0.8rem;
+            color: #d4d4d8;
+        }
+        .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+        .legend-indicator { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+        /* Tabelas padronizadas */
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: #09090b;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+        .table-standard { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        .table-standard caption { text-align: left; padding: 1.25rem 1rem; color: #a1a1aa; font-style: italic; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .table-standard th { padding: 1.25rem 1rem; font-weight: 700; color: #fafafa; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); }
+        .table-standard td { padding: 1.1rem 1rem; color: #a1a1aa; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+        .table-standard tr:hover td { background: rgba(255,255,255,0.015); }
+        .table-standard tr:last-child td { border-bottom: none; }
+
+        /* Badges de Status */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-conforme {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .badge-nao-se-aplica {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .badge-nao-conforme {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-incompleto { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .segment-incompleto { background-color: #f59e0b; }
+        body.alto-contraste .badge-incompleto { background: #fff7e6 !important; color: #000000 !important; border-color: #000000 !important; }
+
+        .note-box {
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 4px solid #10b981;
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+            color: #d1fae5;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .note-box strong { color: #ffffff; }
+
+        body.alto-contraste .landing-body { background: #ffffff !important; color: #000000 !important; }
+        body.alto-contraste .doc-nav { background: #f4f4f5 !important; border-color: #000000 !important; }
+        body.alto-contraste .doc-nav a { color: #000000 !important; }
+
+        /* Gráficos da inspeção */
+        .chart-card { background: rgba(9, 9, 11, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.5rem; margin: 0 0 2.5rem; }
+        .chart-card figcaption { font-weight: 700; color: #fafafa; margin-bottom: 0.35rem; line-height: 1.5; }
+        .chart-sub { color: #a1a1aa; font-size: 0.88rem; margin: 0 0 1.25rem; line-height: 1.6; }
+        .chart-source { color: #a1a1aa; font-size: 0.85rem; margin: 1.25rem 0 0; }
+        .chart-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 1.25rem; padding: 0; list-style: none; font-size: 0.85rem; color: #d4d4d8; }
+        .chart-legend li { display: flex; align-items: center; gap: 0.45rem; margin: 0; }
+        .chart-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+        .c-conforme { background-color: #10b981; }
+        .c-incompleto { background-color: #f59e0b; }
+        .c-nao-conforme { background-color: #ef4444; }
+        .c-nao-se-aplica { background-color: #3b82f6; }
+
+        .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.9rem; }
+        .bar-row:last-of-type { margin-bottom: 0; }
+        .bar-label { flex: 0 0 170px; color: #e4e4e7; font-size: 0.92rem; font-weight: 600; line-height: 1.4; }
+        .bar-label small { display: block; color: #a1a1aa; font-weight: 400; font-size: 0.8rem; }
+        .bar-track { flex: 1 1 200px; height: 22px; background: rgba(255,255,255,0.05); border-radius: 0 4px 4px 0; border-left: 1px solid rgba(255,255,255,0.25); }
+        .bar-fill { height: 100%; border-radius: 0 4px 4px 0; min-width: 0; }
+        .bar-value { flex: 0 0 96px; color: #fafafa; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+        .bar-value small { color: #a1a1aa; font-size: 0.8rem; }
+
+        .stack-track { flex: 1 1 200px; height: 30px; border-left: 1px solid rgba(255,255,255,0.25); }
+        .stack-bar { display: flex; gap: 2px; height: 100%; }
+        .stack-seg { display: flex; align-items: center; justify-content: center; color: #09090b; font-weight: 700; font-size: 0.88rem; min-width: 0; }
+        .stack-seg:last-child { border-radius: 0 4px 4px 0; }
+
+        .item-group { color: #a1a1aa; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; margin: 1.25rem 0 0.6rem; }
+        .item-group:first-of-type { margin-top: 0; }
+        .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 0.6rem; }
+        .item-tile { display: block; border: 1px solid rgba(255,255,255,0.1); border-left-width: 5px; border-radius: 6px; padding: 0.55rem 0.7rem; background: rgba(255,255,255,0.02); text-decoration: none; transition: background 0.2s; }
+        .item-tile:hover, .item-tile:focus-visible { background: rgba(255,255,255,0.07); }
+        .item-tile strong { display: block; color: #fafafa; font-size: 0.95rem; }
+        .item-tile span { color: #d4d4d8; font-size: 0.8rem; white-space: nowrap; }
+        .t-conforme { border-left-color: #10b981; }
+        .t-incompleto { border-left-color: #f59e0b; }
+        .t-nao-conforme { border-left-color: #ef4444; }
+
+        .doc-content p a, .doc-content li a { color: #34d399; text-underline-offset: 2px; }
+        tr:target td { background: rgba(16, 185, 129, 0.08); }
+
+        body.alto-contraste .chart-card { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .bar-track { background: #e5e7eb !important; border-left-color: #000000 !important; }
+        body.alto-contraste .stack-track { border-left-color: #000000 !important; }
+        body.alto-contraste .item-tile { background: #ffffff !important; border-top-color: #000000 !important; border-right-color: #000000 !important; border-bottom-color: #000000 !important; }
+        body.alto-contraste .item-tile strong { color: #000000 !important; }
+        body.alto-contraste .note-box { background: #ecfdf5 !important; }
+    </style>
+    <style>:root { --doc-accent: #10b981; }</style>
+</head>
+<body class="landing-body">
+    
+    <!-- LAYOUT PRINCIPAL COM MENU LATERAL (SIDEBAR) -->
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <a href="index.html" style="text-decoration: none;">
+                        <span class="logo-text" style="color: #fff; text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 20px #a855f7; font-weight: 900; letter-spacing: 1px; font-style: italic;">NOFLX UNB</span>
+                    </a>
+                </div>
+                <button class="sidebar-toggle-close" id="sidebarCloseBtn" aria-label="Fechar Menu">✕</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Navegação</div>
+                <ul class="sidebar-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="entregas.html" class="sidebar-btn-outline">Entregas</a></li>
+                    <li><a href="atas.html">Atas</a></li>
+                    <li><a href="planejamento.html">Planejamento</a></li>
+                </ul>
+
+                <div class="sidebar-dashboard-box">
+                    <a href="dashboard.html" class="btn-dashboard">Dashboard ➔</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-accessibility">
+                    <button id="btnContraste" class="btn-contraste-icon" aria-label="Alternar Alto Contraste" title="Alternar Alto Contraste"></button>
+                </div>
+            </div>
+        </aside>
+
+        <button class="sidebar-mobile-toggle" id="sidebarOpenBtn" aria-label="Abrir Menu">☰</button>
+
+        <div class="main-wrapper">
+
+    <main style="display: flex; flex-direction: column; flex: 1;">
+        <div class="doc-layout">
+                <aside class="doc-stagenav" aria-label="Etapas">
+                    <a class="doc-stagenav-back" href="entregas.html">← Menu de Entregas</a>
+                    <p class="doc-stagenav-title">Participação por etapa</p>
+                    <ul>
+                        <li><a href="participacao-victor.html" class="active" aria-current="page">Victor Andreozzi de La Rocque Couto</a></li>
+                        <li><a href="#modelo-ihc">Aba IHC</a></li>
+                        <li><a href="#modelo-exemplo-ihc">Aba Exemplo IHC</a></li>
+                        <li><a href="#modelo-exemplo-req">Aba Exemplo REQ</a></li>
+                        <li><a href="#resumo">Resumo por etapa</a></li>
+                        <li><a href="#repositorio">Repositório</a></li>
+                        <li><a href="participacao-matheus.html">Matheus do Vale Lameira</a></li>
+                    </ul>
+                </aside>
+            <article class="doc-content">
+            <div class="header-info">
+                <div class="header-info-content">
+                    <p><strong>Integrante:</strong> Victor Andreozzi de La Rocque Couto, matrícula 221029285 · <strong>Revisor:</strong> Felipe Lopes Pedroza</p>
+                    <p><strong>Grupo:</strong> 02, NoFluxoUnB | <strong>Disciplina:</strong> Interação Humano-Computador, 2026.2</p>
+                    <p><strong>Professor:</strong> Prof. Dr. André Barros de Sales</p>
+                    <p><strong>Modelo seguido:</strong> <a href="https://docs.google.com/spreadsheets/d/1ffFUf-Bq6wfhiNHA2QBVmuRpzA7DXaKcYr7YtXpczLk/edit?usp=sharing" target="_blank" rel="noopener">planilha Afinamento de Participações</a>, aba IHC (Tabela 1 do plano de ensino)</p>
+                </div>
+            </div>
+
+            <h1 class="doc-title">Participação de Victor Andreozzi de La Rocque Couto por etapa<span class="text-gradient">.</span></h1>
+            <p class="doc-text">A aba IHC da <a href="https://docs.google.com/spreadsheets/d/1ffFUf-Bq6wfhiNHA2QBVmuRpzA7DXaKcYr7YtXpczLk/edit?usp=sharing" target="_blank" rel="noopener">planilha Afinamento de Participações</a> do professor, com os mesmos itens e linhas de total, preenchida com as entregas e contribuições de Victor. Cada artefato tem hiperlink e a evidência de autoria ou revisão (histórico de versão, commit ou gravação). Documentos feitos com outros integrantes estão marcados como “em grupo”. As abas Exemplo IHC e Exemplo REQ da planilha também estão preenchidas, nas seções 2 e 3; a aba Exemplo REQ é da disciplina de Requisitos e usa equivalentes de IHC.</p>
+            <ul class="doc-list">
+                <li><a href="#modelo-ihc">1. Aba IHC</a></li>
+                <li><a href="#modelo-exemplo-ihc">2. Aba Exemplo IHC</a></li>
+                <li><a href="#modelo-exemplo-req">3. Aba Exemplo REQ</a></li>
+                <li><a href="#resumo">4. Resumo por etapa</a></li>
+                <li><a href="#repositorio">5. Contribuição no repositório</a></li>
+            </ul>
+
+            <h2 class="doc-section" id="modelo-ihc">1. Aba IHC</h2>
+            <p class="doc-text"><strong>A</strong>, autor ou coautor; <strong>R</strong>, revisor registrado no histórico de versão; <strong>P</strong>, participação em técnica de elicitação (5 Brainstorming, 6 Entrevista, 10 Grupo Focal) ou em gravação. O total conta as linhas com A e as linhas com R. As partes individuais revistas de 27 a 30/11/2026 aparecem junto do documento original da etapa.</p>
+            <h3 class="doc-subsection" id="modelo-ihc-etapa-1">Etapa 1</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 1: aba IHC, Etapa 1, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Página inicial</td><td>A</td><td><a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/aafdf00" target="_blank" rel="noopener">Commit: botão de contraste na página inicial</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/83de9e4" target="_blank" rel="noopener">Commit: contraste em todas as páginas e padronização de cabeçalhos e rodapés</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/a739d54" target="_blank" rel="noopener">Commit: estilo do botão de contraste</a></td><td><strong>Botão de contraste:</strong> commits aafdf00, 83de9e4 e a739d54, de Victor, em 11/09/2026</td></tr>
+                        <tr><td>Atas e apresentações</td><td>A</td><td><a href="https://youtu.be/lpGtLAkQfqA" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 1</a></td><td><strong>Vídeo de apresentação da Entrega 1:</strong> Victor participou da gravação</td></tr>
+                        <tr><td>Cronograma</td><td>A</td><td><a href="plan_cronograma.html">Cronograma do projeto</a> · <a href="entrega1_cronograma.html">Cronograma detalhado (geral)</a> · <a href="entrega1_v-cronograma.html">Cronograma planejado e executado (parte individual)</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/bd25f7b" target="_blank" rel="noopener">Commit: ajuste do cronograma</a></td><td><strong>Cronograma do projeto:</strong> histórico v1.0 de 02/09/2026, autor: Victor Andreozzi<br><strong>Cronograma detalhado (geral):</strong> histórico v1.0 de 06/09/2026, autor: Todos os integrantes; documento geral do grupo<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor<br><strong>Commit:</strong> bd25f7b de 18/09/2026, de Victor</td></tr>
+                        <tr><td>Sites avaliados</td><td>A, R</td><td><a href="plan_sites.html">Sites avaliados (em grupo)</a> · <a href="entrega1_v-sites.html">Avaliação heurística dos cinco sites (parte individual)</a></td><td><strong>Sites avaliados (em grupo):</strong> histórico v1.0 de 01/09/2026, autor: Todos os integrantes; Victor também como revisor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Site escolhido</td><td>A</td><td><a href="entrega1_sites.html">Sites avaliados e site selecionado (geral)</a> · <a href="entrega1_v-sites.html#v1-selecionado">Site selecionado com critérios e notas (parte individual)</a></td><td><strong>Geral:</strong> histórico v1.0 de 06/09/2026, autor: Todos os integrantes<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Rich Picture</td><td>A (equiv.)</td><td><a href="entrega5_relato-planejamento-victor.html#fig-1">Equivalente: storyboard da Avaliação de Disciplinas (Etapa 5)</a></td><td><strong>Equivalente:</strong> representação em desenhos da situação de uso; contado na Etapa 5</td></tr>
+                        <tr><td>Ferramentas</td><td>A</td><td><a href="entrega1_ferramentas.html">Ferramentas do projeto (geral)</a> · <a href="entrega1_v-ferramentas.html">Ferramentas e uso de Victor (parte individual)</a></td><td><strong>Geral:</strong> histórico v1.0 de 06/09/2026, autor: Todos os integrantes<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Heatmap</td><td>A</td><td><a href="plan_heatmap.html">Heatmap</a> · <a href="entrega1_heatmap.html">Heatmap (geral)</a> · <a href="entrega1_v-heatmap.html">Heatmap em cores (parte individual)</a></td><td><strong>Heatmap:</strong> histórico v1.0 de 24/08/2026, autor: Victor Andreozzi e Felipe Lopes<br><strong>Geral:</strong> histórico v1.0 de 06/09/2026, autor: Todos os integrantes<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo</td><td>A</td><td><a href="entrega1_v-verificacao.html">Verificação com as listas</a> · <a href="entrega1_v-lv-planejamento.html">Lista de verificação: planejamento do projeto</a> · <a href="entrega1_v-lv-decide.html">Lista de verificação: DECIDE</a></td><td><strong>Verificação e listas:</strong> históricos v1.0 de 27/11 e 28/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao1.html">Inspeção da Etapa 1 (em grupo)</a> · <a href="https://www.youtube.com/watch?v=sc6WnkltUWU" target="_blank" rel="noopener">Vídeo da inspeção</a></td><td><strong>Inspeção da Etapa 1:</strong> histórico v1.0 de 07/09/2026, autor: Todos os integrantes<br><strong>Vídeo:</strong> Victor participou da gravação</td></tr>
+                        <tr><td>Outros (fora do modelo): documentos gerais do grupo</td><td>A</td><td><a href="planejamento.html">Planejamento</a> · <a href="plan_equipe.html">Equipe (planejamento)</a> · <a href="entrega1.html">Entrega 1 (geral)</a> · <a href="entrega1_intro.html">Introdução</a> · <a href="entrega1_equipe.html">Equipe</a> · <a href="entrega1_design.html">Processo de design</a> · <a href="entrega1_v-planejamento.html">Planejamento (parte individual)</a> · <a href="entrega1_v-processo-design.html">Processo de design (parte individual)</a> · <a href="entrega1_v-equipe.html">Equipe (parte individual)</a></td><td><strong>Equipe (planejamento):</strong> histórico v1.0 de 24/08/2026, autor: Victor Andreozzi e Felipe Lopes<br><strong>Planejamento e Entrega 1:</strong> históricos v1.0 de 01/09 e 06/09/2026, autor: Todos os integrantes<br><strong>Partes individuais:</strong> históricos v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td><strong>Total de documentos criados:</strong></td><td><strong>11</strong></td><td></td><td></td></tr>
+                        <tr><td><strong>Total de documentos revisados:</strong></td><td><strong>1</strong></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-ihc-etapa-2">Etapa 2</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 2: aba IHC, Etapa 2, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações (artefatos)</td><td>A</td><td><a href="https://youtu.be/S1QbYlfRmTg" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 2</a></td><td><strong>Vídeo:</strong> Victor participou da gravação</td></tr>
+                        <tr><td>Cronograma Executado</td><td>A</td><td><a href="entrega1_v-cronograma.html#v1-executado">Cronograma executado de Victor</a></td><td><strong>Cronograma executado:</strong> linhas da Entrega 2 (brainstorming de 25/09, persona, cenário, HTA e CTT de 27/09); histórico v1.0 de 27/11/2026</td></tr>
+                        <tr><td>Existe pelo menos 4 tenicas de elicitação</td><td>A</td><td><a href="entrega2_apendice-a.html">Apêndice A: gravações</a> · <a href="entrega2_v-coleta.html">Coleta por brainstorming (parte individual)</a></td><td><strong>Apêndice A, Tabela 23:</strong> brainstorming (Felipe, Matheus e Victor), grupo de foco parte 1 (Felipe e Victor), entrevista de Victor<br><strong>Coleta (em grupo):</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes (conteúdo)</td></tr>
+                        <tr><td>Existe pelo menos 4 tenicas de Priorização</td><td>A (2 técnicas)</td><td><a href="entrega2_v-coleta.html#tab-5">Recorrência no brainstorming</a> · <a href="entrega6_relato-v-prototipo-papel.html#v6-pp-resultados">Severidade, frequência e prioridade (Etapa 6)</a></td><td><strong>Recorrência:</strong> lista priorizada pelas menções (Tabela 5 da coleta)<br><strong>Severidade e frequência:</strong> prioridade dos problemas no relato do protótipo de papel</td></tr>
+                        <tr><td>tenicas de elicitação</td><td>P,5; P,6; P,10</td><td><a href="https://youtu.be/r89nhXXu1R0" target="_blank" rel="noopener">Vídeo do brainstorming</a> · <a href="https://youtu.be/uI_O_14N99o" target="_blank" rel="noopener">Gravação da minha entrevista</a> · <a href="https://youtu.be/RSUbMosFoRQ" target="_blank" rel="noopener">Gravação do grupo de foco, parte 1</a> · <a href="entrega2_apendice-a.html">Apêndice A: gravações</a></td><td><strong>Apêndice A, Tabela 23:</strong> brainstorming conduzido por Felipe, Matheus e Victor; entrevista conduzida por Victor; grupo de foco, parte 1, conduzido por Felipe e Victor</td></tr>
+                        <tr><td>tenicas de Priorização</td><td>P (recorrência)</td><td><a href="entrega2_v-coleta.html#tab-5">Brainstorming: lista priorizada</a> · <a href="https://youtu.be/r89nhXXu1R0" target="_blank" rel="noopener">Vídeo do brainstorming</a></td><td><strong>Recorrência:</strong> priorização pelas menções na sessão de 25/09/2026</td></tr>
+                        <tr><td>Requisitos Elicitados</td><td>A</td><td><a href="entrega2_cenarios.html">Cenários (em grupo, com o Cenário 6)</a> · <a href="entrega2_v-cenario.html">Cenários 6A e 6B (parte individual)</a></td><td><strong>Cenários (em grupo):</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes; Cenário 6 de Victor (cronograma executado)<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Perfil do Usuario</td><td>A</td><td><a href="entrega2_perfis.html">Perfis de usuário (em grupo)</a> · <a href="entrega2_v-perfil.html">Perfil de usuário (parte individual)</a></td><td><strong>Perfis (em grupo):</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes (conteúdo)<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Entrega 2</td><td>A</td><td><a href="entrega2_personas.html">Persona Talita Farias</a> · <a href="entrega2_tarefas.html">HTA da TAR-09 e CTT da TAR-10</a> · <a href="entrega2_v-persona.html">Persona (parte individual)</a> · <a href="entrega2_v-hta.html">HTA (parte individual)</a> · <a href="entrega2_v-ctt.html">CTT (parte individual)</a> · <a href="entrega2_v-coleta.html#v2-etica">Aspectos éticos (parte individual)</a></td><td><strong>Persona e tarefas (em grupo):</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes; persona Talita, HTA da TAR-09 e CTT da TAR-10 de Victor<br><strong>Partes individuais:</strong> históricos v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo</td><td>A</td><td><a href="entrega2_v-verificacao.html">Verificação com as listas</a> · <a href="entrega2_v-lv-perfil.html">Lista: perfil</a> · <a href="entrega2_v-lv-personas.html">Lista: personas</a> · <a href="entrega2_v-lv-cenarios.html">Lista: cenários</a> · <a href="entrega2_v-lv-hta.html">Lista: HTA</a> · <a href="entrega2_v-lv-ctt.html">Lista: CTT</a></td><td><strong>Verificação e listas:</strong> históricos v1.0 de 27/11 e 28/11/2026, autor: Victor; listas originais de Victor (perfil, personas, cenários e HTA)</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao2.html">Inspeção da Etapa 2 (em grupo)</a></td><td><strong>Inspeção da Etapa 2:</strong> autores: Felipe Lopes Pedroza, Victor Andreozzi, Tiago Sousa e Matheus Do Vale (02/10/2026)</td></tr>
+                        <tr><td>Outros (fora do modelo): documentos gerais do grupo</td><td>A</td><td><a href="entrega2.html">Entrega 2 (geral)</a> · <a href="entrega2_intro.html">Introdução</a> · <a href="entrega2_achados.html">Achados da pesquisa</a> · <a href="entrega2_etica.html">Aspectos éticos</a> · <a href="entrega2_elenco.html">Elenco de personas</a> · <a href="entrega2_v-visao-geral.html">Visão geral (parte individual)</a></td><td><strong>Entrega 2 (geral):</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes (conteúdo)<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td><strong>Total de documentos criados:</strong></td><td><strong>10</strong></td><td></td><td></td></tr>
+                        <tr><td><strong>Total de documentos revisados:</strong></td><td><strong>0</strong></td><td></td><td></td></tr>
+                        <tr><td><strong>Total de Participação nas Tecnicas</strong></td><td><strong>3</strong></td><td></td><td>Brainstorming, entrevista e grupo de foco (Apêndice A)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-ihc-etapa-3">Etapa 3</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 3: aba IHC, Etapa 3, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações (artefatos)</td><td>A</td><td><a href="https://youtu.be/CoGg98Yhw5s" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 3</a></td><td><strong>Vídeo:</strong> Victor participou da gravação</td></tr>
+                        <tr><td>Características da Plataforma</td><td>A, R</td><td><a href="entrega3_plataforma.html">Características da plataforma (geral)</a> · <a href="entrega3_v-plataforma.html">Características da plataforma (parte individual)</a></td><td><strong>Geral:</strong> histórico v1.0 de 06/10/2026, revisor: Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Princípios Gerais do Projeto</td><td>A, R</td><td><a href="entrega3_principios.html">Princípios gerais (geral)</a> · <a href="entrega3_v-principios.html">Princípios gerais (parte individual)</a></td><td><strong>Geral:</strong> histórico v1.0 de 06/10/2026, revisor: Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Guia de Estilo</td><td>A, R</td><td><a href="entrega3_guia.html">Guia de estilo (geral)</a> · <a href="entrega3_v-guia.html">Guia de estilo da Avaliação de Disciplinas (parte individual)</a></td><td><strong>Geral:</strong> Victor elaborou o documento do guia de estilo, e outro integrante fez o commit da página com base nesse documento, por isso o commit não leva o nome de Victor; histórico v1.0 de 06/10/2026, revisor: Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Metas de Usabilidade</td><td>A, R</td><td><a href="entrega3_metas.html">Metas de usabilidade (geral)</a> · <a href="entrega3_v-metas.html">Metas de usabilidade (parte individual)</a></td><td><strong>Geral:</strong> histórico v1.0 de 06/10/2026, revisor: Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo</td><td>A, R</td><td><a href="entrega3_v-verificacao.html">Verificação com as listas</a> · <a href="entrega3_v-lv-plataforma.html">Lista: plataforma</a> · <a href="entrega3_v-lv-principios.html">Lista: princípios</a> · <a href="entrega3_v-lv-metas.html">Lista: metas</a> · <a href="entrega3_v-lv-guia.html">Lista: guia de estilo</a> · <a href="entrega3_lv-guia.html">Listas do grupo (revisão)</a></td><td><strong>Verificação e listas:</strong> históricos v1.0 de 27/11 e 30/11/2026, autor: Victor<br><strong>Listas do grupo:</strong> histórico v1.0 de 06/10/2026, revisor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao3.html">Inspeção da Etapa 3 (em grupo)</a> · <a href="https://youtu.be/coEfItAoSF4" target="_blank" rel="noopener">Vídeo da inspeção</a></td><td><strong>Inspeção da Etapa 3:</strong> histórico v1.0 de 10/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto</td></tr>
+                        <tr><td>Outros (fora do modelo): documentos gerais do grupo</td><td>A, R</td><td><a href="entrega3.html">Entrega 3 (geral)</a> · <a href="entrega3_intro.html">Introdução</a> · <a href="entrega3_questoes.html">Questões em aberto</a> · <a href="entrega3_v-visao-geral.html">Visão geral (parte individual)</a></td><td><strong>Entrega 3 (geral):</strong> histórico v1.0 de 06/10/2026, revisor: Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td><strong>Total de documentos criados:</strong></td><td><strong>8</strong></td><td></td><td></td></tr>
+                        <tr><td><strong>Total de documentos revisados:</strong></td><td><strong>6</strong></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-ihc-etapa-4">Etapa 4</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 4: aba IHC, Etapa 4, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>A</td><td><a href="https://youtu.be/EAJJUwOkjUA" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 4</a></td><td><strong>Vídeo:</strong> Victor participou da gravação</td></tr>
+                        <tr><td>Planejamento da avaliação do storyboard</td><td>A</td><td><a href="entrega4_storyboard.html">Planejamento: storyboard (em grupo)</a> · <a href="entrega4_planejamento-avaliacao-storyboard-victor.html">Planejamento individual do storyboard</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Individual:</strong> histórico v1.0 de 20/10/2026, autor: Victor</td></tr>
+                        <tr><td>Planejamento do relato dos resultados da avaliação do Storyboard</td><td>A</td><td><a href="entrega4_relato-storyboard.html">Relato do storyboard (em grupo)</a> · <a href="entrega4_planejamento-relato-storyboard-victor.html">Planejamento individual do relato do storyboard</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Individual:</strong> histórico v1.0 de 20/10/2026, autor: Victor</td></tr>
+                        <tr><td>Storyboards</td><td>A</td><td><a href="entrega5_relato-planejamento-victor.html#fig-1">Storyboard da Avaliação de Disciplinas</a></td><td><strong>Storyboard:</strong> seis quadros, publicado na parte individual da Etapa 5 (histórico v0.1 de 23/10/2026, autor: Victor)</td></tr>
+                        <tr><td>Planejamento da avaliação da análise de tarefas</td><td>A</td><td><a href="entrega4_analise-tarefas.html">Planejamento: análise de tarefas (em grupo)</a> · <a href="entrega4_planejamento-avaliacao-tarefas-victor.html">Planejamento individual da análise de tarefas</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Individual:</strong> histórico v1.0 de 20/10/2026, autor: Victor</td></tr>
+                        <tr><td>Planejamento do relato dos resultados da Avaliação da Análise de Tarefas</td><td>A</td><td><a href="entrega4_relato-tarefas.html">Relato da análise de tarefas (em grupo)</a> · <a href="entrega4_planejamento-relato-tarefas-victor.html">Planejamento individual do relato da análise de tarefas</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Individual:</strong> histórico v1.0 de 20/10/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo</td><td>A</td><td><a href="entrega4_lv-visao.html">Lista de verificação do storyboard (em grupo)</a> · <a href="entrega4_v-verificacao.html">Verificação com as listas</a> · <a href="entrega4_v-lv-decide.html">Lista: DECIDE</a> · <a href="entrega4_v-lv-relato-storyboard.html">Lista: relato do storyboard</a> · <a href="entrega4_v-lv-relato-tarefas.html">Lista: relato da análise de tarefas</a></td><td><strong>Lista do grupo:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Verificação e listas:</strong> históricos v1.0 de 27/11, 28/11 e 30/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao4.html">Inspeção da Etapa 4 (em grupo)</a> · <a href="https://youtu.be/C9DjEsyEbwM" target="_blank" rel="noopener">Vídeo da inspeção</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/b017efd" target="_blank" rel="noopener">Commit: inspeção 4</a></td><td><strong>Inspeção da Etapa 4:</strong> histórico v1.0 de 13/10/2026, autores: Felipe, Matheus, Tiago e Victor; commit b017efd de Victor em 14/10/2026</td></tr>
+                        <tr><td>Outros (fora do modelo): cronograma</td><td>A</td><td><a href="entrega4_cronograma.html">Cronograma da Entrega 4 (em grupo)</a> · <a href="entrega4_cronograma-planejado.html">Cronograma planejado e executado</a></td><td><strong>Cronograma:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto</td></tr>
+                        <tr><td>Outros (fora do modelo): documentos gerais do grupo</td><td>A</td><td><a href="entrega4.html">Entrega 4 (geral)</a> · <a href="entrega4_metodos.html">Métodos, modos e motivos</a> · <a href="entrega4_perguntas.html">Perguntas, dados e critérios</a> · <a href="entrega4_questoes-eticas.html">Questões práticas e éticas</a> · <a href="entrega4_logistica-sessoes.html">Logística das sessões</a> · <a href="entrega4_teste-piloto.html">Teste-piloto</a> · <a href="entrega4_plano-trabalho.html">Plano de trabalho</a> · <a href="entrega4_v-visao-geral.html">Visão geral (parte individual)</a></td><td><strong>Entrega 4 (geral):</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto; v1.4 de 13/10/2026 com Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td><strong>Total de documentos criados:</strong></td><td><strong>10</strong></td><td></td><td></td></tr>
+                        <tr><td><strong>Total de documentos revisados:</strong></td><td><strong>0</strong></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-ihc-etapa-5">Etapa 5</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 5: aba IHC, Etapa 5, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>A</td><td><a href="https://youtu.be/dUEWHyccSMs" target="_blank" rel="noopener">Vídeo do teste-piloto</a> · <a href="https://youtu.be/mDZLnSCCeec" target="_blank" rel="noopener">Vídeo da entrevista com P1</a> · <a href="entrega5.html">Entrega 5 (inclusão da parte de Victor)</a></td><td><strong>Vídeos:</strong> gravados por Victor<br><strong>Entrega 5:</strong> histórico v1.1 de 23/10/2026, autor: Victor</td></tr>
+                        <tr><td>Cronograma</td><td>Não se aplica</td><td><a href="entrega1_v-cronograma.html#v1-executado">Datas da Etapa 5 no cronograma executado</a></td><td>na Etapa 5 os artefatos eram individuais e Victor entregou todos os que foram pedidos (linhas abaixo); a etapa não pediu cronograma próprio, e as datas estão no cronograma executado da Etapa 1</td></tr>
+                        <tr><td>Execução da Avaliação do Storyboard</td><td>A</td><td><a href="entrega5_relato-v-storyboard.html">Relato da avaliação do storyboard</a> · <a href="https://youtu.be/mDZLnSCCeec" target="_blank" rel="noopener">Vídeo da sessão</a></td><td><strong>Relato:</strong> histórico v0.1 e v0.2 de 23/10/2026, autor: Victor</td></tr>
+                        <tr><td>Avaliação da Análise de Tarefas</td><td>A</td><td><a href="entrega5_relato-v-tarefas.html">Relato da avaliação da análise de tarefas</a> · <a href="entrega5_relato-v-analise-tarefas.html">HTA e CTT</a></td><td><strong>Relato:</strong> histórico v0.1 e v0.2 de 23/10/2026, autor: Victor</td></tr>
+                        <tr><td>Planejamento da Avaliação do Protótipo de Papel</td><td>A</td><td><a href="entrega5_relato-v-prototipo-papel.html">Planejamento da avaliação do protótipo de papel</a></td><td><strong>Planejamento:</strong> histórico v0.1 e v0.2 de 23/10/2026, autor: Victor</td></tr>
+                        <tr><td>Planejamento do Relato do Protótipo de Papel</td><td>A</td><td><a href="entrega5_relato-v-relato-prototipo.html">Planejamento do relato</a></td><td><strong>Planejamento do relato:</strong> histórico v0.1 e v0.2 de 23/10/2026, autor: Victor</td></tr>
+                        <tr><td>Protótipo de Papel</td><td>A</td><td><a href="entrega5_relato-v-prototipo-papel.html#tab-12">Telas e peças do protótipo (planejadas)</a> · <a href="entrega6_relato-v-prototipo-papel.html#v6-pp-resultados">Telas desenhadas (Etapa 6)</a></td><td><strong>Protótipo:</strong> telas planejadas em 23/10/2026 e desenhadas para a sessão de 03/11/2026</td></tr>
+                        <tr><td>Verificação do grupo (inclui planejamento da verificação)</td><td>A</td><td><a href="entrega5_v-lv-storyboard.html">Lista: storyboard</a> · <a href="entrega5_v-lv-hta.html">Lista: HTA</a> · <a href="entrega5_v-lv-ctt.html">Lista: CTT</a> · <a href="entrega5_v-lv-decide.html">Lista: DECIDE</a> · <a href="entrega5_v-lv-papel.html">Lista: protótipo de papel</a> · <a href="entrega5_v-lv-relato-storyboard.html">Lista: relato do storyboard</a> · <a href="entrega5_v-lv-relato-tarefas.html">Lista: relato da análise de tarefas</a> · <a href="entrega5_v-lv-relato-papel.html">Lista: relato do papel</a></td><td><strong>Listas aplicadas:</strong> históricos v1.0 de 28/11 e 30/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao5.html">Inspeção da Etapa 5 (em grupo)</a> · <a href="https://youtu.be/AUlBjuq78mE" target="_blank" rel="noopener">Vídeo da inspeção</a></td><td><strong>Inspeção da Etapa 5:</strong> Victor entre os inspetores da página</td></tr>
+                        <tr><td>Outros (fora do modelo): visão geral, storyboard, HTA e CTT e PDF</td><td>A</td><td><a href="entrega5_relato-planejamento-victor.html">Visão geral e storyboard</a> · <a href="entrega5_relato-v-analise-tarefas.html">HTA e CTT</a> · <a href="docs/Entrega5_Parte_Individual_Victor_Andreozzi.pdf" target="_blank" rel="noopener">PDF da parte individual</a></td><td><strong>Visão geral e HTA e CTT:</strong> históricos v0.1 de 23/10/2026, autor: Victor<br><strong>PDF:</strong> commit bd1f4d8 de 25/10/2026, de Victor</td></tr>
+                        <tr><td><strong>Total de documentos criados:</strong></td><td><strong>9</strong></td><td></td><td></td></tr>
+                        <tr><td><strong>Total de documentos revisados:</strong></td><td><strong>0</strong></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-ihc-etapa-6">Etapa 6</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 6: aba IHC, Etapa 6, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>A</td><td><a href="https://youtu.be/eVR7WbtU-Vo" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 6</a> · <a href="ata_20261103.html">Ata de 03/11</a> · <a href="ata_20261104.html">Ata de 04/11</a></td><td><strong>Vídeo:</strong> Victor participou da gravação<br><strong>Atas:</strong> Victor consta como presente</td></tr>
+                        <tr><td>Cronograma</td><td>A</td><td><a href="entrega6_relato-v-alta-fidelidade.html#v6-af-cronograma">Cronograma da avaliação da alta fidelidade</a></td><td><strong>Cronograma:</strong> histórico v0.1 de 02/11/2026, autor: Victor</td></tr>
+                        <tr><td>Relato dos Resultados do Protótipo de Papel</td><td>A</td><td><a href="entrega6_relato-v-prototipo-papel.html">Relato do protótipo de papel</a></td><td><strong>Relato:</strong> históricos v0.1 de 02/11 e v0.2 de 03/11/2026, autor: Victor</td></tr>
+                        <tr><td>Planejamento da Avaliação do Protótipo de Alta Fidelidade</td><td>A</td><td><a href="entrega6_relato-v-alta-fidelidade.html">Planejamento da avaliação da alta fidelidade</a></td><td><strong>Planejamento:</strong> histórico v0.1 de 02/11/2026, autor: Victor</td></tr>
+                        <tr><td>Planejamento do Relato dos Resultados da Avaliação do Protótipo de Alta Fidelidade</td><td>A</td><td><a href="entrega6_relato-v-relato-alta-fidelidade.html">Planejamento do relato da alta fidelidade</a></td><td><strong>Planejamento do relato:</strong> histórico v0.1 de 02/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo (inclui planejamento da verificação)</td><td>A</td><td><a href="entrega6_lv-visao.html">Lista de verificação da Entrega 6 (em grupo)</a> · <a href="https://youtu.be/9UXauTqQSq4" target="_blank" rel="noopener">Vídeo da lista</a> · <a href="entrega6_v-lv-relato-papel.html">Lista: relato do papel</a> · <a href="entrega6_v-lv-decide.html">Lista: DECIDE</a> · <a href="entrega6_v-lv-relato-af.html">Lista: relato da alta fidelidade</a></td><td><strong>Lista do grupo:</strong> histórico v0.1 de 03/11/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Listas aplicadas:</strong> históricos v1.0 de 30/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao6.html">Inspeção da Etapa 6 (em grupo)</a> · <a href="https://youtu.be/Ls1QXtju0Is" target="_blank" rel="noopener">Vídeo da inspeção</a></td><td><strong>Inspeção da Etapa 6:</strong> Victor entre os inspetores da página</td></tr>
+                        <tr><td>Outros (fora do modelo): protótipo de papel</td><td>A</td><td><a href="entrega6_relato-v-prototipo-papel.html#v6-pp-resultados">Telas do protótipo de papel (Figuras 1 a 3)</a></td><td><strong>Protótipo:</strong> desenhado à mão para a sessão de 03/11/2026; commit c547084 de Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): documentos gerais do grupo</td><td>A</td><td><a href="entrega6.html">Entrega 6 (página geral)</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/703669f" target="_blank" rel="noopener">Commit: estrutura inicial da Entrega 6</a></td><td><strong>Entrega 6:</strong> histórico v1.0 de 02/11/2026, autor: Victor (esqueleto da página da entrega)</td></tr>
+                        <tr><td><strong>Total de documentos criados:</strong></td><td><strong>9</strong></td><td></td><td></td></tr>
+                        <tr><td><strong>Total de documentos revisados:</strong></td><td><strong>0</strong></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-ihc-etapa-7">Etapa 7</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 7: aba IHC, Etapa 7, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>A</td><td><a href="https://www.youtube.com/watch?v=vO76Ck3ILlQ" target="_blank" rel="noopener">Vídeo de apresentação da Avaliação de Disciplinas</a> · <a href="ata_20261116.html">Ata de 16/11</a></td><td><strong>Vídeo:</strong> apresentado por Victor<br><strong>Ata de 16/11:</strong> Victor consta como presente</td></tr>
+                        <tr><td>Cronograma</td><td>A</td><td><a href="entrega7_relato-v-alta-fidelidade.html#v7-metodo">Planejado e realizado (Tabela 1 do relato)</a></td><td><strong>Relato:</strong> histórico v1.0 de 15/11/2026, autor: Victor</td></tr>
+                        <tr><td>Relato dos Resultados do Protótipo de Alta fidelidade</td><td>A</td><td><a href="entrega7_relato-v-alta-fidelidade.html">Relato do teste de usabilidade</a></td><td><strong>Relato:</strong> históricos v0.1 de 13/11 e v1.0 de 15/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo (inclui planejamento da verificação)</td><td>A</td><td><a href="entrega7_lv-visao.html">Lista de verificação da Entrega 7 (em grupo)</a> · <a href="https://youtu.be/EMS_GW9iFEQ" target="_blank" rel="noopener">Vídeo da lista</a> · <a href="entrega7_v-lv-relato.html">Lista: relato do teste de usabilidade</a></td><td><strong>Lista do grupo:</strong> histórico v1.0 de 16/11/2026; Victor participou da gravação<br><strong>Lista aplicada:</strong> histórico v1.0 de 30/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao7.html">Inspeção da Etapa 7 (em grupo)</a> · <a href="https://youtu.be/Gdg13hBQw9k" target="_blank" rel="noopener">Vídeo da inspeção</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/bb93c99" target="_blank" rel="noopener">Commit: inspeção do grupo</a></td><td><strong>Inspeção da Etapa 7:</strong> histórico v1.0 de 16/11/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto; commit bb93c99 de Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): protótipo e visão geral</td><td>A</td><td><a href="prototipo-victor/index.html">Protótipo de alta fidelidade</a> · <a href="entrega7_relato-v-prototipo-alta-fidelidade.html">Visão geral e protótipo</a> · <a href="entrega7.html">Entrega 7 (inclusão da parte de Victor)</a></td><td><strong>Protótipo:</strong> commit 2734bbf de 19/11/2026, de Victor<br><strong>Visão geral:</strong> histórico v1.0 de 19/11/2026, autor: Victor<br><strong>Entrega 7:</strong> históricos v1.2 de 15/11 e v1.5 de 16/11/2026, autor: Victor</td></tr>
+                        <tr><td><strong>Total de documentos criados:</strong></td><td><strong>6</strong></td><td></td><td></td></tr>
+                        <tr><td><strong>Total de documentos revisados:</strong></td><td><strong>0</strong></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-ihc-etapa-8">Etapa 8</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 8: aba IHC, Etapa 8, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>A</td><td><a href="https://youtu.be/OKkkerNJeeU" target="_blank" rel="noopener">Vídeo da inspeção, parte 1</a> · <a href="https://youtu.be/qW_pgISveuA" target="_blank" rel="noopener">Vídeo da inspeção, parte 2</a> · <a href="entrega8_insp-v-visao-geral.html#e8v-registro">Visão geral (reunião no Meet)</a></td><td><strong>Vídeos:</strong> gravados por Victor em 22/11/2026<br><strong>Visão geral:</strong> reunião pelo Google Meet em 22/11/2026, sem gravação</td></tr>
+                        <tr><td>Cronograma</td><td>A</td><td><a href="entrega8_insp-v-planejamento.html">Cronograma da inspeção (Tabela 4)</a></td><td><strong>Planejamento:</strong> histórico v1.0 de 22/11/2026, autor: Victor</td></tr>
+                        <tr><td>V&amp;V</td><td>A</td><td><a href="inspecao8.html">Verificação dos artefatos do grupo (Etapa 8)</a> · <a href="entrega8_insp-v-planejamento.html">Inspeção dos artefatos de Matheus (5 etapas de Fagan)</a> · <a href="docs/Grupo2InspecaoArtefatosMatheusPorVictor.pdf" target="_blank" rel="noopener">PDF da inspeção</a> · <a href="entrega8_insp-v-correcao.html">Retrabalho nos próprios artefatos (V-01 a V-07)</a></td><td><strong>Verificação do grupo:</strong> histórico v1.0 de 22/11/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Inspeção de Victor:</strong> históricos v1.0 de 22/11/2026, autor: Victor<br><strong>Retrabalho:</strong> correções de 27/11/2026, revisor: Felipe</td></tr>
+                        <tr><td>Outros (fora do modelo): montagem da lista de verificação de 105 itens</td><td>A</td><td><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral (105 itens)</a> · <a href="participacao-matheus.html">Participação de Matheus (montagem)</a></td><td><strong>Lista geral:</strong> os itens vêm das listas dos três integrantes, 35 de cada, segundo a participação de Matheus; as listas originais de Victor estão nas partes individuais</td></tr>
+                        <tr><td>Outros (fora do modelo): inspeção do Grupo 3</td><td>A (inspetor)</td><td><a href="inspecao8_grupo3.html">Inspeção dos artefatos do Grupo 3</a> · <a href="https://youtu.be/hFkmpSybzP8" target="_blank" rel="noopener">Vídeo: inspeção do Grupo 3</a></td><td><strong>Inspeção do Grupo 3:</strong> os três integrantes estavam presentes e fizeram a inspeção juntos, como mostra o vídeo; Victor consta entre os inspetores presentes (histórico v1.1 de 30/11/2026)</td></tr>
+                        <tr><td>Outros (fora do modelo): inspeção do Grupo 1</td><td>P (gravação)</td><td><a href="inspecao8_grupo1.html">Inspeção dos artefatos do Grupo 1</a> · <a href="https://youtu.be/sjFnetTaEN4" target="_blank" rel="noopener">Vídeo: inspeção do Grupo 1</a></td><td><strong>Vídeo:</strong> Victor participou da gravação; os inspetores presentes na página são Felipe e Matheus</td></tr>
+                        <tr><td><strong>Total de documentos criados:</strong></td><td><strong>5</strong></td><td></td><td></td></tr>
+                        <tr><td><strong>Total de documentos revisados:</strong></td><td><strong>0</strong></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-ihc-final">Projeto final</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 9: aba IHC, Projeto final, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Projeto final (fora do modelo)</td><td>A</td><td><a href="entregafinal.html">Entrega Final (página do grupo)</a> · <a href="entregafinal_v-visao-geral.html">Parte individual: 5 páginas com os 14 tópicos</a></td><td><strong>Entrega Final:</strong> históricos v1.0 de 28/11/2026, autor: Victor</td></tr>
+                        <tr><td><strong>Total de documentos criados:</strong></td><td><strong>1</strong></td><td></td><td></td></tr>
+                        <tr><td><strong>Total de documentos revisados:</strong></td><td><strong>0</strong></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2 class="doc-section" id="modelo-exemplo-ihc">2. Aba Exemplo IHC</h2>
+            <p class="doc-text">A quantidade conta documentos, ou os artefatos indicados na própria célula, com hiperlink para cada um. As linhas “Outros” são entregas de Victor sem linha no modelo. O total soma as quantidades da etapa, sem contar duas vezes o mesmo documento; as células com texto (equivalente, contado em outra etapa ou na mesma página) não entram no total.</p>
+            <h3 class="doc-subsection" id="modelo-exemplo-ihc-etapa-1">Etapa 1</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 10: aba Exemplo IHC, Etapa 1, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Sites avaliados</td><td>2 (com hiperlink)</td><td><a href="plan_sites.html">Sites avaliados (em grupo)</a> · <a href="entrega1_v-sites.html">Avaliação heurística dos cinco sites (parte individual)</a></td><td><strong>Sites avaliados:</strong> histórico v1.0 de 01/09/2026, autor: Todos os integrantes; revisor: Victor Andreozzi e Matheus Lameira<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Processo de design</td><td>2 (com hiperlink)</td><td><a href="entrega1_design.html">Processo de design (geral)</a> · <a href="entrega1_v-processo-design.html">Processo de design (parte individual)</a></td><td><strong>Geral:</strong> histórico v1.0 de 06/09/2026, autor: Todos os integrantes<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): ferramentas, página inicial e verificação do grupo + 1</td><td>4 (com hiperlink)</td><td><a href="entrega1_ferramentas.html">Ferramentas (geral)</a> · <a href="entrega1_v-ferramentas.html">Ferramentas (parte individual)</a> · <a href="index.html">Página inicial (botão de contraste)</a> · <a href="inspecao1.html">Inspeção da Etapa 1 (em grupo)</a></td><td><strong>Ferramentas:</strong> histórico v1.0 de 06/09/2026, autor: Todos os integrantes; parte individual v1.0 de 27/11/2026, autor: Victor<br><strong>Página inicial:</strong> botão de contraste: commits <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/aafdf00" target="_blank" rel="noopener">aafdf00</a>, <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/83de9e4" target="_blank" rel="noopener">83de9e4</a> e <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/a739d54" target="_blank" rel="noopener">a739d54</a>, de Victor<br><strong>Inspeção da Etapa 1:</strong> histórico v1.0 de 07/09/2026, autor: Todos os integrantes</td></tr>
+                        <tr><td>Outros (fora do modelo): cronograma e heatmap</td><td>6 (com hiperlink)</td><td><a href="plan_cronograma.html">Cronograma do projeto</a> · <a href="entrega1_cronograma.html">Cronograma detalhado (geral)</a> · <a href="entrega1_v-cronograma.html">Cronograma planejado e executado (parte individual)</a> · <a href="plan_heatmap.html">Heatmap</a> · <a href="entrega1_heatmap.html">Heatmap (geral)</a> · <a href="entrega1_v-heatmap.html">Heatmap (parte individual)</a></td><td><strong>Cronograma do projeto:</strong> histórico v1.0 de 02/09/2026, autor: Victor Andreozzi<br><strong>Heatmap:</strong> histórico v1.0 de 24/08/2026, autor: Victor Andreozzi e Felipe Lopes<br><strong>Gerais e partes individuais:</strong> históricos v1.0 de 06/09/2026 (Todos os integrantes) e de 27/11/2026 (Victor)</td></tr>
+                        <tr><td>Outros (fora do modelo): documentos gerais do grupo</td><td>7 (com hiperlink)</td><td><a href="planejamento.html">Planejamento</a> · <a href="plan_equipe.html">Equipe (planejamento)</a> · <a href="entrega1.html">Entrega 1 (geral)</a> · <a href="entrega1_intro.html">Introdução</a> · <a href="entrega1_equipe.html">Equipe</a> · <a href="entrega1_v-planejamento.html">Planejamento (parte individual)</a> · <a href="entrega1_v-equipe.html">Equipe (parte individual)</a></td><td><strong>Equipe (planejamento):</strong> histórico v1.0 de 24/08/2026, autor: Victor Andreozzi e Felipe Lopes<br><strong>Planejamento e Entrega 1:</strong> históricos v1.0 de 01/09 e 06/09/2026, autor: Todos os integrantes<br><strong>Partes individuais:</strong> históricos v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): verificação e listas de verificação</td><td>3 (com hiperlink)</td><td><a href="entrega1_v-verificacao.html">Verificação com as listas</a> · <a href="entrega1_v-lv-planejamento.html">Lista: planejamento do projeto</a> · <a href="entrega1_v-lv-decide.html">Lista: DECIDE</a></td><td><strong>Verificação e listas:</strong> históricos v1.0 de 27/11 e 28/11/2026, autor: Victor</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">24</td><td></td><td></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">1</td><td><a href="plan_sites.html">Sites avaliados</a></td><td>histórico v1.0 de 01/09/2026, revisor: Victor Andreozzi e Matheus Lameira</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-ihc-etapa-2">Etapa 2</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 11: aba Exemplo IHC, Etapa 2, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações (artefatos)</td><td>1 (com hiperlink)</td><td><a href="https://youtu.be/S1QbYlfRmTg" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 2</a></td><td><strong>Vídeo:</strong> Victor participou da gravação</td></tr>
+                        <tr><td>Aspectos Éticos</td><td>2 (com hiperlink)</td><td><a href="entrega2_etica.html">Aspectos éticos (em grupo)</a> · <a href="entrega2_v-coleta.html#v2-etica">Aspectos éticos do brainstorming (parte individual)</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes (conteúdo)<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Análise de Tarefas - GOMS</td><td>1 (com hiperlink), equivalente</td><td><a href="entrega2_v-ctt.html">CTT da Avaliação de Disciplinas</a></td><td>equivalente em IHC: CTT, técnica usada no lugar do GOMS (a entrega pede duas entre HTA, CTT e GOMS); contada na linha Outros: CTT<br><strong>CTT:</strong> histórico v1.0 de 27/11/2026, autor: Victor; CTT da TAR-10 na página de tarefas do grupo</td></tr>
+                        <tr><td>Análise de Tarefas - HTA</td><td>2 (com hiperlink)</td><td><a href="entrega2_tarefas.html">HTA da TAR-09 e CTT da TAR-10 (em grupo)</a> · <a href="entrega2_v-hta.html">HTA da Avaliação de Disciplinas (parte individual)</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes; HTA da TAR-09 de Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor; corrigida em 30/11/2026</td></tr>
+                        <tr><td>Perfil de Usuário</td><td>2 (com hiperlink)</td><td><a href="entrega2_perfis.html">Perfis de usuário (em grupo)</a> · <a href="entrega2_v-perfil.html">Perfil de usuário (parte individual)</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes (conteúdo)<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Perfil de Usuário - Tecnica de Elicitação</td><td>1 (com hiperlink)</td><td><a href="entrega2_v-coleta.html">Coleta por brainstorming (parte individual)</a> · <a href="https://youtu.be/r89nhXXu1R0" target="_blank" rel="noopener">Vídeo do brainstorming</a> · <a href="https://youtu.be/RSUbMosFoRQ" target="_blank" rel="noopener">Gravação do grupo de foco, parte 1</a> · <a href="https://youtu.be/uI_O_14N99o" target="_blank" rel="noopener">Gravação da minha entrevista</a></td><td>conta o documento; as três gravações são as técnicas (Apêndice A, Tabela 23)<br><strong>Coleta:</strong> histórico v1.0 de 27/11/2026, autor: Victor<br><strong>Gravações:</strong> brainstorming com Felipe e Matheus; grupo de foco, parte 1, com Felipe; entrevista conduzida por Victor</td></tr>
+                        <tr><td>Cenários</td><td>2 (com hiperlink)</td><td><a href="entrega2_cenarios.html">Cenários (em grupo, com o Cenário 6)</a> · <a href="entrega2_v-cenario.html">Cenários 6A e 6B (parte individual)</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes; Cenário 6 de Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Personas</td><td>2 (com hiperlink)</td><td><a href="entrega2_personas.html">Persona Talita Farias (em grupo)</a> · <a href="entrega2_v-persona.html">Persona (parte individual)</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes; persona Talita de Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo</td><td>6 (com hiperlink)</td><td><a href="entrega2_v-verificacao.html">Verificação com as listas</a> · <a href="entrega2_v-lv-perfil.html">Lista: perfil</a> · <a href="entrega2_v-lv-personas.html">Lista: personas</a> · <a href="entrega2_v-lv-cenarios.html">Lista: cenários</a> · <a href="entrega2_v-lv-hta.html">Lista: HTA</a> · <a href="entrega2_v-lv-ctt.html">Lista: CTT</a></td><td><strong>Verificação e listas:</strong> históricos v1.0 de 27/11 e 28/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>1 (com hiperlink)</td><td><a href="inspecao2.html">Inspeção da Etapa 2 (em grupo)</a></td><td><strong>Inspeção da Etapa 2:</strong> autores: Felipe Lopes Pedroza, Victor Andreozzi, Tiago Sousa e Matheus Do Vale (02/10/2026)</td></tr>
+                        <tr><td>Outros (fora do modelo): CTT e elenco de personas</td><td>2 (com hiperlink)</td><td><a href="entrega2_v-ctt.html">CTT (parte individual)</a> · <a href="entrega2_elenco.html">Elenco de personas (em grupo)</a></td><td><strong>CTT:</strong> histórico v1.0 de 27/11/2026, autor: Victor<br><strong>Elenco:</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes</td></tr>
+                        <tr><td>Outros (fora do modelo): documentos gerais do grupo</td><td>5 (com hiperlink)</td><td><a href="entrega2.html">Entrega 2 (geral)</a> · <a href="entrega2_intro.html">Introdução</a> · <a href="entrega2_achados.html">Achados da pesquisa</a> · <a href="entrega2_apendice-a.html">Apêndice A</a> · <a href="entrega2_v-visao-geral.html">Visão geral (parte individual)</a></td><td><strong>Entrega 2 (geral):</strong> histórico v1.0 de 27/09/2026, autor: Todos os integrantes (conteúdo)<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">26</td><td></td><td></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-ihc-etapa-3">Etapa 3</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 12: aba Exemplo IHC, Etapa 3, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações (artefatos)</td><td>1 (com hiperlink)</td><td><a href="https://youtu.be/CoGg98Yhw5s" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 3</a></td><td><strong>Vídeo:</strong> Victor participou da gravação</td></tr>
+                        <tr><td>Características da Plataforma</td><td>2 (com hiperlink)</td><td><a href="entrega3_plataforma.html">Características da plataforma (geral)</a> · <a href="entrega3_v-plataforma.html">Parte individual</a></td><td><strong>Geral:</strong> histórico v1.0 de 06/10/2026, revisor: Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Princípios Gerais do Projeto</td><td>2 (com hiperlink)</td><td><a href="entrega3_principios.html">Princípios gerais (geral)</a> · <a href="entrega3_v-principios.html">Parte individual</a></td><td><strong>Geral:</strong> histórico v1.0 de 06/10/2026, revisor: Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Guia de Estilo</td><td>2 (com hiperlink)</td><td><a href="entrega3_guia.html">Guia de estilo (geral)</a> · <a href="entrega3_v-guia.html">Guia de estilo da Avaliação de Disciplinas (parte individual)</a></td><td><strong>Geral:</strong> Victor elaborou o documento do guia de estilo, e outro integrante fez o commit da página com base nesse documento, por isso o commit não leva o nome de Victor; histórico v1.0 de 06/10/2026, revisor: Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Metas de Usabilidade</td><td>2 (com hiperlink)</td><td><a href="entrega3_metas.html">Metas de usabilidade (geral)</a> · <a href="entrega3_v-metas.html">Parte individual</a></td><td><strong>Geral:</strong> histórico v1.0 de 06/10/2026, revisor: Victor<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo</td><td>5 (com hiperlink)</td><td><a href="entrega3_v-verificacao.html">Verificação com as listas</a> · <a href="entrega3_v-lv-plataforma.html">Lista: plataforma</a> · <a href="entrega3_v-lv-principios.html">Lista: princípios</a> · <a href="entrega3_v-lv-metas.html">Lista: metas</a> · <a href="entrega3_v-lv-guia.html">Lista: guia de estilo</a></td><td><strong>Verificação e listas:</strong> históricos v1.0 de 27/11 e 30/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>1 (com hiperlink)</td><td><a href="inspecao3.html">Inspeção da Etapa 3 (em grupo)</a> · <a href="https://youtu.be/coEfItAoSF4" target="_blank" rel="noopener">Vídeo da inspeção</a></td><td><strong>Inspeção da Etapa 3:</strong> histórico v1.0 de 10/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto</td></tr>
+                        <tr><td>Outros (fora do modelo): documentos gerais do grupo</td><td>1 (com hiperlink)</td><td><a href="entrega3_v-visao-geral.html">Visão geral (parte individual)</a></td><td><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor; os documentos gerais da etapa estão no total de revisados</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">16</td><td></td><td></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">13</td><td><a href="entrega3.html">Entrega 3</a> · <a href="entrega3_intro.html">intro</a> · <a href="entrega3_plataforma.html">plataforma</a> · <a href="entrega3_principios.html">principios</a> · <a href="entrega3_guia.html">guia</a> · <a href="entrega3_metas.html">metas</a> · <a href="entrega3_questoes.html">questoes</a> · <a href="entrega3_referencias.html">referencias</a> · <a href="entrega3_contribuicao.html">contribuicao</a> · <a href="entrega3_lv-plataforma.html">lv-plataforma</a> · <a href="entrega3_lv-principios.html">lv-principios</a> · <a href="entrega3_lv-metas.html">lv-metas</a> · <a href="entrega3_lv-guia.html">lv-guia</a></td><td>históricos v1.0 de 06/10/2026, revisor: “Tiago e Victor (revisão do documento original)”</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-ihc-etapa-4">Etapa 4</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 13: aba Exemplo IHC, Etapa 4, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Planejamento da avaliação do storyboard</td><td>2 (com hiperlink)</td><td><a href="entrega4_storyboard.html">Planejamento: storyboard (em grupo)</a> · <a href="entrega4_planejamento-avaliacao-storyboard-victor.html">Planejamento individual</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Individual:</strong> histórico v1.0 de 20/10/2026, autor: Victor</td></tr>
+                        <tr><td>Planejamento Resultado da avaliação do Storyboard</td><td>2 (com hiperlink)</td><td><a href="entrega4_relato-storyboard.html">Relato do storyboard (em grupo)</a> · <a href="entrega4_planejamento-relato-storyboard-victor.html">Planejamento individual do relato</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Individual:</strong> histórico v1.0 de 20/10/2026, autor: Victor</td></tr>
+                        <tr><td>Storyboards</td><td>1 (com hiperlink), contado na Etapa 5</td><td><a href="entrega5_relato-planejamento-victor.html#fig-1">Storyboard da Avaliação de Disciplinas</a></td><td><strong>Storyboard:</strong> seis quadros, publicado na parte individual da Etapa 5 (histórico v0.1 de 23/10/2026, autor: Victor)</td></tr>
+                        <tr><td>Planejamento da avaliação da análise de tarefas</td><td>2 (com hiperlink)</td><td><a href="entrega4_analise-tarefas.html">Planejamento: análise de tarefas (em grupo)</a> · <a href="entrega4_planejamento-avaliacao-tarefas-victor.html">Planejamento individual</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Individual:</strong> histórico v1.0 de 20/10/2026, autor: Victor</td></tr>
+                        <tr><td>HTA</td><td>1 (com hiperlink), contado na Etapa 5</td><td><a href="entrega5_relato-v-analise-tarefas.html">HTA e CTT da Avaliação de Disciplinas</a></td><td><strong>HTA e CTT:</strong> publicadas na Etapa 5 (histórico v0.1 de 23/10/2026, autor: Victor)</td></tr>
+                        <tr><td>Verificação do grupo (inclui planejamento da verificação)</td><td>5 (com hiperlink)</td><td><a href="entrega4_lv-visao.html">Lista do storyboard (em grupo)</a> · <a href="entrega4_v-verificacao.html">Verificação com as listas</a> · <a href="entrega4_v-lv-decide.html">Lista: DECIDE</a> · <a href="entrega4_v-lv-relato-storyboard.html">Lista: relato do storyboard</a> · <a href="entrega4_v-lv-relato-tarefas.html">Lista: relato da análise de tarefas</a></td><td><strong>Lista do grupo:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Verificação e listas:</strong> históricos de 27/11 a 30/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>1 (com hiperlink)</td><td><a href="inspecao4.html">Inspeção da Etapa 4 (em grupo)</a> · <a href="https://youtu.be/C9DjEsyEbwM" target="_blank" rel="noopener">Vídeo da inspeção</a></td><td><strong>Inspeção da Etapa 4:</strong> histórico v1.0 de 13/10/2026; commit <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/b017efd" target="_blank" rel="noopener">b017efd</a> de Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): planejamento do relato da análise de tarefas</td><td>2 (com hiperlink)</td><td><a href="entrega4_relato-tarefas.html">Relato da análise de tarefas (em grupo)</a> · <a href="entrega4_planejamento-relato-tarefas-victor.html">Planejamento individual do relato</a></td><td><strong>Em grupo:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Individual:</strong> histórico v1.0 de 20/10/2026, autor: Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): apresentação e cronograma</td><td>3 (com hiperlink)</td><td><a href="https://youtu.be/EAJJUwOkjUA" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 4</a> · <a href="entrega4_cronograma.html">Cronograma (em grupo)</a> · <a href="entrega4_cronograma-planejado.html">Cronograma planejado e executado</a></td><td><strong>Vídeo:</strong> Victor participou da gravação<br><strong>Cronograma:</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto</td></tr>
+                        <tr><td>Outros (fora do modelo): documentos gerais do grupo</td><td>8 (com hiperlink)</td><td><a href="entrega4.html">Entrega 4 (geral)</a> · <a href="entrega4_metodos.html">Métodos, modos e motivos</a> · <a href="entrega4_perguntas.html">Perguntas, dados e critérios</a> · <a href="entrega4_questoes-eticas.html">Questões práticas e éticas</a> · <a href="entrega4_logistica-sessoes.html">Logística das sessões</a> · <a href="entrega4_teste-piloto.html">Teste-piloto</a> · <a href="entrega4_plano-trabalho.html">Plano de trabalho</a> · <a href="entrega4_v-visao-geral.html">Visão geral (parte individual)</a></td><td><strong>Entrega 4 (geral):</strong> histórico v1.0 de 12/10/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Parte individual:</strong> histórico v1.0 de 27/11/2026, autor: Victor</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">25</td><td></td><td></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-ihc-etapa-5">Etapa 5</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 14: aba Exemplo IHC, Etapa 5, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Execução da Avaliação do Storyboard**</td><td>1 (com hiperlink)</td><td><a href="entrega5_relato-v-storyboard.html">Relato da avaliação do storyboard</a> · <a href="https://youtu.be/mDZLnSCCeec" target="_blank" rel="noopener">Vídeo da sessão com P1</a></td><td><strong>Relato:</strong> históricos v0.1 e v0.2 de 23/10/2026, autor: Victor</td></tr>
+                        <tr><td>Avaliação da Análise de Tarefas</td><td>1 (com hiperlink)</td><td><a href="entrega5_relato-v-tarefas.html">Relato da avaliação da análise de tarefas</a></td><td><strong>Relato:</strong> históricos v0.1 e v0.2 de 23/10/2026, autor: Victor</td></tr>
+                        <tr><td>Planejamento da Avaliação do Protótipo de Papel</td><td>1 (com hiperlink)</td><td><a href="entrega5_relato-v-prototipo-papel.html">Planejamento da avaliação do protótipo de papel</a></td><td><strong>Planejamento:</strong> históricos v0.1 e v0.2 de 23/10/2026, autor: Victor</td></tr>
+                        <tr><td>Planejamento do Relato do Protótipo de Papel</td><td>1 (com hiperlink)</td><td><a href="entrega5_relato-v-relato-prototipo.html">Planejamento do relato</a></td><td><strong>Planejamento do relato:</strong> históricos v0.1 e v0.2 de 23/10/2026, autor: Victor</td></tr>
+                        <tr><td>Protótipo de Papel</td><td>1 (com hiperlink), na mesma página do planejamento</td><td><a href="entrega5_relato-v-prototipo-papel.html#tab-12">Telas e peças do protótipo (planejadas)</a></td><td>não somado de novo no total; as telas desenhadas estão na Etapa 6</td></tr>
+                        <tr><td>Verificação do grupo (inclui planejamento da verificação)</td><td>8 (com hiperlink)</td><td><a href="entrega5_v-lv-storyboard.html">Lista: storyboard</a> · <a href="entrega5_v-lv-hta.html">Lista: HTA</a> · <a href="entrega5_v-lv-ctt.html">Lista: CTT</a> · <a href="entrega5_v-lv-decide.html">Lista: DECIDE</a> · <a href="entrega5_v-lv-papel.html">Lista: protótipo de papel</a> · <a href="entrega5_v-lv-relato-storyboard.html">Lista: relato do storyboard</a> · <a href="entrega5_v-lv-relato-tarefas.html">Lista: relato da análise de tarefas</a> · <a href="entrega5_v-lv-relato-papel.html">Lista: relato do papel</a></td><td><strong>Listas aplicadas:</strong> históricos v1.0 de 28/11 e 30/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>1 (com hiperlink)</td><td><a href="inspecao5.html">Inspeção da Etapa 5 (em grupo)</a> · <a href="https://youtu.be/AUlBjuq78mE" target="_blank" rel="noopener">Vídeo da inspeção</a></td><td><strong>Inspeção da Etapa 5:</strong> Victor entre os inspetores da página</td></tr>
+                        <tr><td>Outros (fora do modelo): documento geral do grupo</td><td>1 (com hiperlink)</td><td><a href="entrega5.html">Entrega 5 (inclusão da parte de Victor)</a></td><td><strong>Entrega 5:</strong> histórico v1.1 de 23/10/2026, autor: Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): visão geral, storyboard, HTA e CTT e PDF</td><td>3 (com hiperlink)</td><td><a href="entrega5_relato-planejamento-victor.html">Visão geral e storyboard</a> · <a href="entrega5_relato-v-analise-tarefas.html">HTA e CTT</a> · <a href="docs/Entrega5_Parte_Individual_Victor_Andreozzi.pdf" target="_blank" rel="noopener">PDF da parte individual</a></td><td><strong>Páginas:</strong> históricos v0.1 de 23/10/2026, autor: Victor; HTA e CTT corrigidas em 30/11/2026<br><strong>PDF:</strong> commit bd1f4d8 de 25/10/2026, de Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): vídeos de apresentação e do teste-piloto</td><td>2 (com hiperlink)</td><td><a href="https://youtu.be/dUEWHyccSMs" target="_blank" rel="noopener">Vídeo do teste-piloto</a> · <a href="https://youtu.be/mDZLnSCCeec" target="_blank" rel="noopener">Vídeo da entrevista com P1</a></td><td><strong>Vídeos:</strong> gravados por Victor; na Etapa 5 os artefatos eram individuais; Victor entregou todos os que foram pedidos</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">19</td><td></td><td></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-ihc-etapa-6">Etapa 6</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 15: aba Exemplo IHC, Etapa 6, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Execução da Avaliação do Storyboard**</td><td>Não se aplica nesta etapa</td><td><a href="entrega5_relato-v-storyboard.html">Feita na Etapa 5</a></td><td>item da Etapa 5 repetido no modelo</td></tr>
+                        <tr><td>Avaliação da Análise de Tarefas</td><td>Não se aplica nesta etapa</td><td><a href="entrega5_relato-v-tarefas.html">Feita na Etapa 5</a></td><td>item da Etapa 5 repetido no modelo</td></tr>
+                        <tr><td>Planejamento da Avaliação do Protótipo de Papel</td><td>Não se aplica nesta etapa</td><td><a href="entrega5_relato-v-prototipo-papel.html">Feito na Etapa 5</a></td><td>item da Etapa 5 repetido no modelo</td></tr>
+                        <tr><td>Planejamento do Relato do Protótipo de Papel</td><td>Não se aplica nesta etapa</td><td><a href="entrega5_relato-v-relato-prototipo.html">Feito na Etapa 5</a></td><td>item da Etapa 5 repetido no modelo</td></tr>
+                        <tr><td>Protótipo de Papel</td><td>1 (com hiperlink)</td><td><a href="entrega6_relato-v-prototipo-papel.html#v6-pp-resultados">Telas do protótipo de papel (Figuras 1 a 3)</a></td><td><strong>Protótipo:</strong> desenhado à mão para a sessão de 03/11/2026; commit c547084 de Victor</td></tr>
+                        <tr><td>Verificação do grupo (inclui planejamento da verificação)</td><td>4 (com hiperlink)</td><td><a href="entrega6_lv-visao.html">Lista da Entrega 6 (em grupo)</a> · <a href="entrega6_v-lv-relato-papel.html">Lista: relato do papel</a> · <a href="entrega6_v-lv-decide.html">Lista: DECIDE</a> · <a href="entrega6_v-lv-relato-af.html">Lista: relato da alta fidelidade</a></td><td><strong>Lista do grupo:</strong> histórico v0.1 de 03/11/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto<br><strong>Listas aplicadas:</strong> históricos v1.0 de 30/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>1 (com hiperlink)</td><td><a href="inspecao6.html">Inspeção da Etapa 6 (em grupo)</a> · <a href="https://youtu.be/Ls1QXtju0Is" target="_blank" rel="noopener">Vídeo da inspeção</a></td><td><strong>Inspeção da Etapa 6:</strong> Victor entre os inspetores da página</td></tr>
+                        <tr><td>Outros (fora do modelo): relato do protótipo de papel e planejamentos da alta fidelidade</td><td>2 (com hiperlink)</td><td><a href="entrega6_relato-v-prototipo-papel.html">Relato do protótipo de papel</a> · <a href="entrega6_relato-v-alta-fidelidade.html">Planejamento da avaliação da alta fidelidade</a> · <a href="entrega6_relato-v-relato-alta-fidelidade.html">Planejamento do relato</a></td><td>o relato está na mesma página do protótipo, contada uma vez<br><strong>Relato:</strong> históricos v0.1 de 02/11 e v0.2 de 03/11/2026, autor: Victor<br><strong>Planejamentos:</strong> histórico v0.1 de 02/11/2026, autor: Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): vídeos de apresentação e da lista de verificação</td><td>2 (com hiperlink)</td><td><a href="https://youtu.be/eVR7WbtU-Vo" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 6</a> · <a href="https://youtu.be/9UXauTqQSq4" target="_blank" rel="noopener">Vídeo da lista de verificação</a></td><td><strong>Vídeos:</strong> Victor participou das gravações</td></tr>
+                        <tr><td>Outros (fora do modelo): documentos gerais do grupo</td><td>1 (com hiperlink)</td><td><a href="entrega6.html">Entrega 6 (página geral)</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/703669f" target="_blank" rel="noopener">Commit: estrutura inicial da Entrega 6</a></td><td><strong>Entrega 6:</strong> histórico v1.0 de 02/11/2026, autor: Victor (estrutura da página da entrega)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">11</td><td></td><td></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-ihc-etapa-7">Etapa 7</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 16: aba Exemplo IHC, Etapa 7, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>1 (com hiperlink)</td><td><a href="https://www.youtube.com/watch?v=vO76Ck3ILlQ" target="_blank" rel="noopener">Vídeo de apresentação da Avaliação de Disciplinas</a> · <a href="ata_20261116.html">Ata de 16/11</a></td><td><strong>Vídeo:</strong> apresentado por Victor<br><strong>Ata de 16/11:</strong> Victor consta como presente; não somada no total</td></tr>
+                        <tr><td>Cronograma</td><td>1 (com hiperlink), na página do relato</td><td><a href="entrega7_relato-v-alta-fidelidade.html#v7-metodo">Planejado e realizado (Tabela 1 do relato)</a></td><td>não somado de novo no total</td></tr>
+                        <tr><td>Relato dos Resultados do Protótipo de Alta fidelidade</td><td>1 (com hiperlink)</td><td><a href="entrega7_relato-v-alta-fidelidade.html">Relato do teste de usabilidade</a></td><td><strong>Relato:</strong> históricos v0.1 de 13/11 e v1.0 de 15/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo (inclui planejamento da verificação)</td><td>2 (com hiperlink)</td><td><a href="entrega7_lv-visao.html">Lista da Entrega 7 (em grupo)</a> · <a href="entrega7_v-lv-relato.html">Lista: relato do teste de usabilidade</a></td><td><strong>Lista do grupo:</strong> histórico v1.0 de 16/11/2026<br><strong>Lista aplicada:</strong> histórico v1.0 de 30/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>1 (com hiperlink)</td><td><a href="inspecao7.html">Inspeção da Etapa 7 (em grupo)</a> · <a href="https://youtu.be/Gdg13hBQw9k" target="_blank" rel="noopener">Vídeo da inspeção</a></td><td><strong>Inspeção da Etapa 7:</strong> histórico v1.0 de 16/11/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto; commit <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/bb93c99" target="_blank" rel="noopener">bb93c99</a> de Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): protótipo e visão geral</td><td>2 (com hiperlink)</td><td><a href="prototipo-victor/index.html">Protótipo de alta fidelidade</a> · <a href="entrega7_relato-v-prototipo-alta-fidelidade.html">Visão geral e protótipo</a></td><td><strong>Protótipo:</strong> commit 2734bbf de 19/11/2026, de Victor<br><strong>Visão geral:</strong> histórico v1.0 de 19/11/2026, autor: Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): vídeo da lista de verificação</td><td>1 (com hiperlink)</td><td><a href="https://youtu.be/EMS_GW9iFEQ" target="_blank" rel="noopener">Vídeo da lista</a></td><td><strong>Vídeo:</strong> Victor participou da gravação</td></tr>
+                        <tr><td>Outros (fora do modelo): documento geral do grupo</td><td>1 (com hiperlink)</td><td><a href="entrega7.html">Entrega 7 (inclusão da parte de Victor)</a></td><td><strong>Entrega 7:</strong> históricos v1.2 de 15/11, v1.5 de 16/11 e v1.6 de 19/11/2026, autor: Victor</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">9</td><td></td><td></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-ihc-etapa-8">Etapa 8</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 17: aba Exemplo IHC, Etapa 8, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>V&amp;V - Cenários</td><td>1 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-04">AR-04: Cenário 8</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Personas</td><td>1 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-03">AR-03: Persona Helena Duarte</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Guia de Estilo</td><td>Não inspecionado</td><td><a href="entrega8_insp-v-planejamento.html#e8p-artefatos">Artefatos inspecionados (Tabela 3)</a></td><td>o artefato não estava entre os 13 artefatos de Matheus inspecionados por Victor</td></tr>
+                        <tr><td>V&amp;V - Metas de Usabilidade</td><td>Não inspecionado</td><td><a href="entrega8_insp-v-planejamento.html#e8p-artefatos">Artefatos inspecionados (Tabela 3)</a></td><td>o artefato não estava entre os 13 artefatos de Matheus inspecionados por Victor</td></tr>
+                        <tr><td>V&amp;V - Elenco de Personas</td><td>1 (com hiperlink), no mesmo artefato</td><td><a href="entrega8_insp-v-planejamento.html#ar-03">AR-03: entrada no elenco</a></td><td>avaliada junto com a persona; não somada de novo</td></tr>
+                        <tr><td>V&amp;V - HTA</td><td>2 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-05">AR-05: HTA da TAR-03, TAR-04 e TAR-11</a> · <a href="entrega8_insp-v-planejamento.html#ar-08">AR-08: HTA e CTT do Simulador de IRA e do Street View</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - GOMS</td><td>1 (com hiperlink), equivalente</td><td><a href="entrega8_insp-v-planejamento.html#ar-08">AR-08: CTT</a></td><td>equivalente em IHC: CTT; contada na linha da HTA</td></tr>
+                        <tr><td>V&amp;V - Plan. Av. Análise de Tarefas</td><td>1 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-09">AR-09: Planejamento e relato da avaliação</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Plan. Exec. Av. Análise de Tarefas</td><td>1 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-06">AR-06: Planejamento do relato (Etapa 4)</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Storyboard (Não foi possível ver artefato planejamento)</td><td>1 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-07">AR-07: Storyboards</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Plan. Av. Storyboard</td><td>1 (com hiperlink), no mesmo artefato</td><td><a href="entrega8_insp-v-planejamento.html#ar-09">AR-09: Planejamento e relato da avaliação</a></td><td>mesmo artefato da análise de tarefas; não somado de novo</td></tr>
+                        <tr><td>V&amp;V - Plan. Exec. Av. Storyboard</td><td>1 (com hiperlink), no mesmo artefato</td><td><a href="entrega8_insp-v-planejamento.html#ar-06">AR-06: Planejamento do relato (Etapa 4)</a></td><td>não somado de novo</td></tr>
+                        <tr><td>V&amp;V - Exec. Av. Storyboard</td><td>1 (com hiperlink), no mesmo artefato</td><td><a href="entrega8_insp-v-planejamento.html#ar-09">AR-09: Relato da avaliação</a></td><td>não somado de novo</td></tr>
+                        <tr><td>V&amp;V - Plan. Av. Protótipo de Papel</td><td>1 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-10">AR-10: Planejamento da avaliação e do relato</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Plan. Relato do Protótipo de Papel</td><td>1 (com hiperlink), no mesmo artefato</td><td><a href="entrega8_insp-v-planejamento.html#ar-10">AR-10: Planejamento do relato</a></td><td>não somado de novo</td></tr>
+                        <tr><td>V&amp;V - Exec. Av. Protótipo de Papel</td><td>1 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-11">AR-11: Protótipo de papel e relato</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Plan. Av. Protótipo de Alta Fidelidade</td><td>1 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-12">AR-12: Planejamento da avaliação e do relato</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Plan. Relato do Protótipo de Alta Fidelidade</td><td>1 (com hiperlink), no mesmo artefato</td><td><a href="entrega8_insp-v-planejamento.html#ar-12">AR-12: Planejamento do relato</a></td><td>não somado de novo</td></tr>
+                        <tr><td>V&amp;V - Exec. Av. do Prototipo de Alta Fidelidade</td><td>1 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-13">AR-13: Protótipo, planejamento ajustado e relato</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>1 (com hiperlink)</td><td><a href="inspecao8_grupo3.html">Inspeção do Grupo 3</a> · <a href="https://youtu.be/hFkmpSybzP8" target="_blank" rel="noopener">Vídeo: inspeção do Grupo 3</a> · <a href="https://youtu.be/sjFnetTaEN4" target="_blank" rel="noopener">Vídeo: inspeção do Grupo 1</a></td><td><strong>Grupo 3:</strong> inspeção feita pelos três integrantes, presentes no vídeo; Victor entre os inspetores presentes (histórico v1.1 de 30/11/2026)<br><strong>Grupo 1:</strong> participação na gravação; não somada</td></tr>
+                        <tr><td>Outros (fora do modelo): V&amp;V das ferramentas e do perfil</td><td>2 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html#ar-01">AR-01: Ferramentas do Projeto</a> · <a href="entrega8_insp-v-planejamento.html#ar-02">AR-02: Perfil 9</a></td><td></td></tr>
+                        <tr><td>Outros (fora do modelo): PDF e vídeos da inspeção</td><td>3 (com hiperlink)</td><td><a href="docs/Grupo2InspecaoArtefatosMatheusPorVictor.pdf" target="_blank" rel="noopener">PDF da inspeção</a> · <a href="https://youtu.be/OKkkerNJeeU" target="_blank" rel="noopener">Vídeo da inspeção, parte 1</a> · <a href="https://youtu.be/qW_pgISveuA" target="_blank" rel="noopener">Vídeo da inspeção, parte 2</a></td><td><strong>Vídeos:</strong> gravados por Victor em 22/11/2026</td></tr>
+                        <tr><td>Outros (fora do modelo): partes individuais da inspeção e retrabalho</td><td>5 (com hiperlink)</td><td><a href="entrega8_insp-v-planejamento.html">Planejamento</a> · <a href="entrega8_insp-v-visao-geral.html">Visão geral</a> · <a href="entrega8_insp-v-preparacao.html">Preparação</a> · <a href="entrega8_insp-v-inspecao.html">Reunião de inspeção</a> · <a href="entrega8_insp-v-correcao.html">Retrabalho e acompanhamento (V-01 a V-07)</a></td><td><strong>Páginas:</strong> históricos v1.0 de 22/11/2026, autor: Victor; correções de 27/11/2026</td></tr>
+                        <tr><td>Outros (fora do modelo): montagem da lista de verificação de 105 itens</td><td>35 itens</td><td><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral (105 itens)</a></td><td>35 dos 105 itens vêm das listas de Victor, segundo a participação de Matheus; não somado como documento</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">22</td><td></td><td></td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2 class="doc-section" id="modelo-exemplo-req">3. Aba Exemplo REQ</h2>
+            <p class="doc-text">O modelo é o da disciplina de Requisitos. Foi preenchido o que tem equivalente nas entregas de IHC de Victor: quando a disciplina de IHC usa outro artefato com o mesmo papel, a célula diz equivalente e a rastreabilidade informa qual é. Os totais de documentos são os da aba Exemplo IHC na mesma etapa. O modelo vai até a Etapa 6; as Etapas 7 e 8 repetem as linhas da aba Exemplo IHC. A coluna Nota Revisão fica para o professor.</p>
+            <h3 class="doc-subsection" id="modelo-exemplo-req-etapa-1">Etapa 1</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 18: aba Exemplo REQ, Etapa 1, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Nota Revisão</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>RichPicture</td><td>1 (com hiperlink), equivalente</td><td></td><td><a href="entrega5_relato-planejamento-victor.html#fig-1">Storyboard da Avaliação de Disciplinas</a></td><td>equivalente em IHC: storyboard (Etapa 5), a representação em desenhos da situação de uso; não somado no total de documentos</td></tr>
+                        <tr><td>Validação com usuário do RichPicture com gravação presencial?</td><td>Sim, equivalente</td><td></td><td><a href="entrega5_relato-v-storyboard.html">Relato da avaliação do storyboard</a> · <a href="https://youtu.be/mDZLnSCCeec" target="_blank" rel="noopener">Vídeo da sessão com P1</a></td><td>equivalente em IHC: avaliação do storyboard com o participante, gravada (Etapa 5)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">24</td><td></td><td></td><td>soma das quantidades da aba Exemplo IHC, Etapa 1</td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">1</td><td></td><td><a href="plan_sites.html">Sites avaliados</a></td><td>histórico v1.0 de 01/09/2026, revisor: Victor Andreozzi e Matheus Lameira</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-req-etapa-2">Etapa 2</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 19: aba Exemplo REQ, Etapa 2, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Nota Revisão</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Técnicas de elicitação sem a participação do usuário (analise de documentos, introspecção etc)</td><td>2 (com hiperlink), equivalente</td><td></td><td><a href="plan_sites.html">Sites avaliados (em grupo)</a> · <a href="entrega1_v-sites.html">Avaliação heurística dos cinco sites</a></td><td>equivalente em IHC: análise de sistemas semelhantes (Etapa 1); não somado no total de documentos</td></tr>
+                        <tr><td>Técnicas de elicitação com a participação do usuário sem gravação(Questionario)</td><td>Não se aplica</td><td></td><td>—</td><td>as técnicas de Victor com usuários foram gravadas</td></tr>
+                        <tr><td>Técnicas de elicitação que necessita a participação do usuário e com gravação com usuário presencial</td><td>1 (com hiperlink)</td><td></td><td><a href="https://youtu.be/r89nhXXu1R0" target="_blank" rel="noopener">Vídeo do brainstorming</a></td><td><strong>Brainstorming:</strong> conduzido por Felipe, Matheus e Victor com 10 estudantes (Apêndice A)</td></tr>
+                        <tr><td>Técnicas de elicitação que necessita a participação do remota e com gravação com usuário</td><td>Não registrado</td><td></td><td><a href="entrega2_apendice-a.html">Apêndice A: gravações</a></td><td>o site não registra se a entrevista e o grupo de foco foram remotos; estão na linha Outros</td></tr>
+                        <tr><td>Técnicas de Priorização presencial e com gravação com usuário</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega2_v-coleta.html#tab-5">Lista priorizada pela recorrência</a> · <a href="https://youtu.be/r89nhXXu1R0" target="_blank" rel="noopener">Vídeo do brainstorming</a></td><td>priorização pela recorrência das menções no brainstorming gravado</td></tr>
+                        <tr><td>Técnicas de Priorização presencial e sem gravação com usuário</td><td>1 (com hiperlink), equivalente</td><td></td><td><a href="entrega6_relato-v-prototipo-papel.html#v6-pp-resultados">Severidade, frequência e prioridade dos problemas</a></td><td>equivalente em IHC: priorização dos problemas por severidade e frequência, feita pelo avaliador; não somado no total de documentos</td></tr>
+                        <tr><td>Técnicas de Priorização remota e com gravação com usuário</td><td>Não registrado</td><td></td><td>—</td><td>sem sessão remota registrada</td></tr>
+                        <tr><td>Perfil de Usuário</td><td>2 (com hiperlink)</td><td></td><td><a href="entrega2_perfis.html">Perfis de usuário (em grupo)</a> · <a href="entrega2_v-perfil.html">Perfil de usuário (parte individual)</a></td><td>contados na aba Exemplo IHC</td></tr>
+                        <tr><td>Especificação de Persona</td><td>2 (com hiperlink)</td><td></td><td><a href="entrega2_personas.html">Persona Talita Farias (em grupo)</a> · <a href="entrega2_v-persona.html">Persona (parte individual)</a></td><td>contados na aba Exemplo IHC</td></tr>
+                        <tr><td>Se utilizaram Personas, utilizaram a técnica encenação (role playing) com gravação?</td><td>Não</td><td></td><td>—</td><td>a persona foi usada nos cenários e no storyboard, sem encenação gravada</td></tr>
+                        <tr><td>Outros (fora do modelo): gravações de elicitação sem registro de presencial ou remota</td><td>2 (com hiperlink)</td><td></td><td><a href="https://youtu.be/RSUbMosFoRQ" target="_blank" rel="noopener">Grupo de foco, parte 1</a> · <a href="https://youtu.be/uI_O_14N99o" target="_blank" rel="noopener">Entrevista conduzida por Victor</a></td><td><strong>Apêndice A, Tabela 23:</strong> grupo de foco, parte 1, com Felipe; entrevista conduzida por Victor</td></tr>
+                        <tr><td><strong>Total de participação nas técnicas - presencial com gravação com usuário</strong></td><td><strong>1</strong></td><td></td><td>—</td><td>brainstorming</td></tr>
+                        <tr><td><strong>Total de participação nas técnicas - remotas com gravação com usuário</strong></td><td><strong>Não registrado</strong></td><td></td><td>—</td><td>grupo de foco e entrevista sem registro de modalidade</td></tr>
+                        <tr><td class="td-strong">Total de documentos elaborados:</td><td class="td-strong">26</td><td></td><td></td><td>soma das quantidades da aba Exemplo IHC, Etapa 2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-req-etapa-3">Etapa 3</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 20: aba Exemplo REQ, Etapa 3, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Nota Revisão</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Especificação dos Cenarios</td><td>2 (com hiperlink)</td><td></td><td><a href="entrega2_cenarios.html">Cenários (em grupo, com o Cenário 6)</a> · <a href="entrega2_v-cenario.html">Cenários 6A e 6B</a></td><td>contados na aba Exemplo IHC</td></tr>
+                        <tr><td>Validação com usuário da especificação dos cenários com gravação presencial?</td><td>Sim, equivalente</td><td></td><td><a href="entrega5_relato-v-storyboard.html">Avaliação do storyboard</a> · <a href="https://youtu.be/mDZLnSCCeec" target="_blank" rel="noopener">Vídeo da sessão com P1</a></td><td>equivalente em IHC: o storyboard encena o cenário e foi avaliado com o participante</td></tr>
+                        <tr><td>Léxicos</td><td>Não se aplica</td><td></td><td>—</td><td>a disciplina de IHC não tem léxicos</td></tr>
+                        <tr><td>Validação com usuário dos léxicos com gravação presencial?</td><td>Não se aplica</td><td></td><td>—</td><td></td></tr>
+                        <tr><td>Especificação de Caso de Uso (com Nome, Descrição, Atores, Pré-Condição,Pós-Condição, Fluxo Principal, Fluxo Alternativo e Fluxo de Exceção etc.)</td><td>2 (com hiperlink), equivalente</td><td></td><td><a href="entrega2_v-hta.html">HTA</a> · <a href="entrega2_v-ctt.html">CTT</a></td><td>equivalente em IHC: HTA e CTT, que descrevem o fluxo principal, as opções e o descarte da avaliação; não somado no total de documentos</td></tr>
+                        <tr><td>Validação com usuário da especificação do caso de uso com gravação presencial?</td><td>Sim, equivalente</td><td></td><td><a href="entrega5_relato-v-tarefas.html">Relato da avaliação da análise de tarefas</a></td><td>equivalente em IHC: avaliação da análise de tarefas com o participante (Etapa 5)</td></tr>
+                        <tr><td>Especificação Suplementar - O que foi especificado pelo estudante são verificáveis (quantidade de itens)?</td><td>1 (com hiperlink), equivalente</td><td></td><td><a href="entrega3_v-metas.html">Metas de usabilidade</a></td><td>equivalente em IHC: metas de usabilidade com critério de medida; não somado no total de documentos</td></tr>
+                        <tr><td>Validação com usuário da especificação suplementar com gravação presencial?</td><td>Sim, equivalente</td><td></td><td><a href="entrega7_relato-v-alta-fidelidade.html">Teste de usabilidade com cinco participantes</a></td><td>equivalente em IHC: o teste mede as metas de usabilidade (Etapa 7)</td></tr>
+                        <tr><td><strong>Participação de Gravação com o usuário presencial?</strong></td><td><strong>Sim, equivalente</strong></td><td></td><td>—</td><td>sessões de avaliação gravadas nas Etapas 5 a 7</td></tr>
+                        <tr><td class="td-strong">Total de documentos elaborados:</td><td class="td-strong">16</td><td></td><td></td><td>soma das quantidades da aba Exemplo IHC, Etapa 3</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-req-etapa-4">Etapa 4</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 21: aba Exemplo REQ, Etapa 4, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Nota Revisão</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Histórias de Usuário (Quantidade de requisitos Funcionais especificado pelo estudante?) - (o estudante deveria especificar 6 requisitos funcionais sendo que 2 são requisitos não implementados? )</td><td>2 (com hiperlink), equivalente</td><td></td><td><a href="entrega2_v-cenario.html">Cenários 6A e 6B</a></td><td>equivalente em IHC: cenários da Avaliação de Disciplinas, funcionalidade nova (não implementada no NoFluxo); não somado no total de documentos</td></tr>
+                        <tr><td>Validação com usuário da Historia do Usuário com gravação presencial?</td><td>Sim, equivalente</td><td></td><td><a href="entrega5_relato-v-storyboard.html">Avaliação do storyboard</a></td><td>equivalente em IHC: avaliação do storyboard (Etapa 5)</td></tr>
+                        <tr><td>NFR Framework (Pelo menos 1 por integrante)</td><td>1 (com hiperlink), equivalente</td><td></td><td><a href="entrega3_v-principios.html">Princípios gerais do projeto</a></td><td>equivalente em IHC: princípios gerais, que orientam as qualidades da interface; não somado no total de documentos</td></tr>
+                        <tr><td>Quantidade de Cartão de especificação do RNF?</td><td>1 (com hiperlink), equivalente</td><td></td><td><a href="entrega3_v-metas.html">Metas de usabilidade</a></td><td>equivalente em IHC: metas de usabilidade; não somado no total de documentos</td></tr>
+                        <tr><td>Validação com usuário do NFR com gravação presencial?</td><td>Sim, equivalente</td><td></td><td><a href="entrega7_relato-v-alta-fidelidade.html">Teste de usabilidade</a></td><td>equivalente em IHC: teste de usabilidade (Etapa 7)</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">25</td><td></td><td></td><td>soma das quantidades da aba Exemplo IHC, Etapa 4</td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-req-etapa-5">Etapa 5</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 22: aba Exemplo REQ, Etapa 5, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Nota Revisão</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Quantidade de Requisitos Funcionais não implementados criados no protótipo pelo estudante</td><td>1 (com hiperlink)</td><td></td><td><a href="prototipo-victor/index.html">Protótipo: Avaliação de Disciplinas</a></td><td>funcionalidade nova, que não existe no NoFluxo UnB</td></tr>
+                        <tr><td>Quantidade de Validação dos Protótipos com o usuário com gravação presencial</td><td>3 (com hiperlink)</td><td></td><td><a href="entrega5_relato-v-storyboard.html">Storyboard (Etapa 5)</a> · <a href="entrega6_relato-v-prototipo-papel.html">Protótipo de papel (Etapa 6)</a> · <a href="entrega7_relato-v-alta-fidelidade.html">Alta fidelidade (Etapa 7)</a></td><td>a modalidade de cada sessão está no relato</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação do RichPictures com foto da fonte do item</td><td>14 (com hiperlink), equivalente</td><td></td><td><a href="entrega5_v-lv-storyboard.html">Lista: storyboard</a></td><td>equivalente em IHC: lista do storyboard; não somado no total de documentos<br>itens com a foto da fonte, abertos ao clicar na lista</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação do Perfil do usuário com foto da fonte do item</td><td>42 (com hiperlink)</td><td></td><td><a href="entrega2_v-lv-perfil.html">Lista: perfil</a></td><td>itens com a foto da fonte, abertos ao clicar na lista</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação de Elicitação de Requisitos com foto da fonte do item</td><td>Não se aplica</td><td></td><td>—</td><td>a disciplina de IHC não tem esse artefato</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação da Priorização de Requisotos Elicitados com foto da fonte do item</td><td>Não se aplica</td><td></td><td>—</td><td>a disciplina de IHC não tem esse artefato</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação de Cenarios com foto da fonte do item</td><td>12 (com hiperlink)</td><td></td><td><a href="entrega2_v-lv-cenarios.html">Lista: cenários</a></td><td>itens com a foto da fonte, abertos ao clicar na lista</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação de Lexicos com foto da fonte do item</td><td>Não se aplica</td><td></td><td>—</td><td>a disciplina de IHC não tem esse artefato</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação dos Casos de Uso com foto da fonte do item</td><td>36 (com hiperlink), equivalente</td><td></td><td><a href="entrega2_v-lv-hta.html">Lista: HTA (E2)</a> · <a href="entrega2_v-lv-ctt.html">Lista: CTT (E2)</a> · <a href="entrega5_v-lv-hta.html">Lista: HTA (E5)</a> · <a href="entrega5_v-lv-ctt.html">Lista: CTT (E5)</a></td><td>equivalente em IHC: listas da HTA e da CTT; não somado no total de documentos<br>itens com a foto da fonte, abertos ao clicar na lista</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação de Especificações Suplementar com foto da fonte do item</td><td>10 (com hiperlink), equivalente</td><td></td><td><a href="entrega3_v-lv-metas.html">Lista: metas</a></td><td>equivalente em IHC: lista das metas de usabilidade; não somado no total de documentos<br>itens com a foto da fonte, abertos ao clicar na lista</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação das Historias de Usuarios com foto da fonte do item</td><td>12 (com hiperlink), equivalente</td><td></td><td><a href="entrega2_v-lv-personas.html">Lista: personas</a></td><td>equivalente em IHC: lista das personas, base dos cenários; não somado no total de documentos<br>itens com a foto da fonte, abertos ao clicar na lista</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação do Backlog com foto da fonte do item</td><td>Não se aplica</td><td></td><td>—</td><td>a disciplina de IHC não tem esse artefato</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação do NRF Framework com foto da fonte do item</td><td>10 (com hiperlink), equivalente</td><td></td><td><a href="entrega3_v-lv-principios.html">Lista: princípios</a></td><td>equivalente em IHC: lista dos princípios gerais; não somado no total de documentos<br>itens com a foto da fonte, abertos ao clicar na lista</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação da Matriz com foto da fonte do item</td><td>Não se aplica</td><td></td><td>—</td><td>a disciplina de IHC não tem esse artefato</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação de Elos com foto da fonte do item</td><td>Não se aplica</td><td></td><td>—</td><td>a disciplina de IHC não tem esse artefato</td></tr>
+                        <tr><td>Quantidade de itens da Lista de verificação de Rastrabilidade com foto da fonte do item</td><td>Não se aplica</td><td></td><td>—</td><td>a disciplina de IHC não tem esse artefato</td></tr>
+                        <tr><td>Outros (fora do modelo): demais listas de verificação aplicadas</td><td>155 (com hiperlink)</td><td></td><td><a href="entrega1_v-lv-planejamento.html">Planejamento</a> · <a href="entrega1_v-lv-decide.html">DECIDE (E1)</a> · <a href="entrega3_v-lv-plataforma.html">Plataforma</a> · <a href="entrega3_v-lv-guia.html">Guia de estilo</a> · <a href="entrega4_v-lv-decide.html">DECIDE (E4)</a> · <a href="entrega4_v-lv-relato-storyboard.html">Relato do storyboard (E4)</a> · <a href="entrega4_v-lv-relato-tarefas.html">Relato da análise de tarefas (E4)</a> · <a href="entrega5_v-lv-decide.html">DECIDE (E5)</a> · <a href="entrega5_v-lv-papel.html">Protótipo de papel</a> · <a href="entrega5_v-lv-relato-storyboard.html">Relato do storyboard (E5)</a> · <a href="entrega5_v-lv-relato-tarefas.html">Relato da análise de tarefas (E5)</a> · <a href="entrega5_v-lv-relato-papel.html">Relato do papel (E5)</a> · <a href="entrega6_v-lv-relato-papel.html">Relato do papel (E6)</a> · <a href="entrega6_v-lv-decide.html">DECIDE (E6)</a> · <a href="entrega6_v-lv-relato-af.html">Relato da alta fidelidade (E6)</a> · <a href="entrega7_v-lv-relato.html">Relato do teste (E7)</a></td><td>itens com a foto da fonte, abertos ao clicar na lista</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">19</td><td></td><td></td><td>soma das quantidades da aba Exemplo IHC, Etapa 5</td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-req-etapa-6">Etapa 6</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 23: aba Exemplo REQ, Etapa 6, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Nota Revisão</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Quantidade de Elos Especificação</td><td>2734 (com hiperlink), equivalente</td><td></td><td><a href="entrega2_v-hta.html">Exemplo: HTA, com elos para a persona e os cenários</a> · <a href="entrega8_insp-v-correcao.html">Exemplo: retrabalho, com elos para cada defeito</a></td><td>equivalente em IHC: hiperlinks internos entre artefatos no conteúdo das 76 páginas da parte individual de Victor (sem contar menus e históricos); não somado no total de documentos</td></tr>
+                        <tr><td>Participação da Matriz de Rastreabilidade (requisitos com versionamento?)</td><td>Sim, equivalente</td><td></td><td><a href="participacao-victor.html#modelo-ihc">Coluna Rastreabilidade desta página</a> · <a href="entrega8_insp-v-correcao.html">Rastreio dos defeitos V-01 a V-07</a></td><td>equivalente em IHC: rastreabilidade por hiperlink e histórico de versão em todas as páginas</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">11</td><td></td><td></td><td>soma das quantidades da aba Exemplo IHC, Etapa 6</td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-req-etapa-7">Etapa 7</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 24: aba Exemplo REQ, Etapa 7, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Nota Revisão</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>Atas e apresentações</td><td>1 (com hiperlink)</td><td></td><td><a href="https://www.youtube.com/watch?v=vO76Ck3ILlQ" target="_blank" rel="noopener">Vídeo de apresentação da Avaliação de Disciplinas</a> · <a href="ata_20261116.html">Ata de 16/11</a></td><td><strong>Vídeo:</strong> apresentado por Victor<br><strong>Ata de 16/11:</strong> Victor consta como presente; não somada no total</td></tr>
+                        <tr><td>Cronograma</td><td>1 (com hiperlink), na página do relato</td><td></td><td><a href="entrega7_relato-v-alta-fidelidade.html#v7-metodo">Planejado e realizado (Tabela 1 do relato)</a></td><td>não somado de novo no total</td></tr>
+                        <tr><td>Relato dos Resultados do Protótipo de Alta fidelidade</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega7_relato-v-alta-fidelidade.html">Relato do teste de usabilidade</a></td><td><strong>Relato:</strong> históricos v0.1 de 13/11 e v1.0 de 15/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo (inclui planejamento da verificação)</td><td>2 (com hiperlink)</td><td></td><td><a href="entrega7_lv-visao.html">Lista da Entrega 7 (em grupo)</a> · <a href="entrega7_v-lv-relato.html">Lista: relato do teste de usabilidade</a></td><td><strong>Lista do grupo:</strong> histórico v1.0 de 16/11/2026<br><strong>Lista aplicada:</strong> histórico v1.0 de 30/11/2026, autor: Victor</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>1 (com hiperlink)</td><td></td><td><a href="inspecao7.html">Inspeção da Etapa 7 (em grupo)</a> · <a href="https://youtu.be/Gdg13hBQw9k" target="_blank" rel="noopener">Vídeo da inspeção</a></td><td><strong>Inspeção da Etapa 7:</strong> histórico v1.0 de 16/11/2026, autor: Felipe Lopes Pedroza, Matheus do Vale Lameira e Victor Andreozzi de La Rocque Couto; commit <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/bb93c99" target="_blank" rel="noopener">bb93c99</a> de Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): protótipo e visão geral</td><td>2 (com hiperlink)</td><td></td><td><a href="prototipo-victor/index.html">Protótipo de alta fidelidade</a> · <a href="entrega7_relato-v-prototipo-alta-fidelidade.html">Visão geral e protótipo</a></td><td><strong>Protótipo:</strong> commit 2734bbf de 19/11/2026, de Victor<br><strong>Visão geral:</strong> histórico v1.0 de 19/11/2026, autor: Victor</td></tr>
+                        <tr><td>Outros (fora do modelo): vídeo da lista de verificação</td><td>1 (com hiperlink)</td><td></td><td><a href="https://youtu.be/EMS_GW9iFEQ" target="_blank" rel="noopener">Vídeo da lista</a></td><td><strong>Vídeo:</strong> Victor participou da gravação</td></tr>
+                        <tr><td>Outros (fora do modelo): documento geral do grupo</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega7.html">Entrega 7 (inclusão da parte de Victor)</a></td><td><strong>Entrega 7:</strong> históricos v1.2 de 15/11, v1.5 de 16/11 e v1.6 de 19/11/2026, autor: Victor</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">9</td><td></td><td></td><td>soma das quantidades da aba Exemplo IHC, Etapa 7</td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="doc-subsection" id="modelo-exemplo-req-etapa-8">Etapa 8</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 25: aba Exemplo REQ, Etapa 8, participação de Victor Andreozzi de La Rocque Couto.</caption>
+                    <thead><tr><th>Item</th><th>Victor Andreozzi de La Rocque Couto</th><th>Nota Revisão</th><th>Artefatos</th><th>Rastreabilidade</th></tr></thead>
+                    <tbody>
+                        <tr><td>V&amp;V - Cenários</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-04">AR-04: Cenário 8</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Personas</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-03">AR-03: Persona Helena Duarte</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Guia de Estilo</td><td>Não inspecionado</td><td></td><td><a href="entrega8_insp-v-planejamento.html#e8p-artefatos">Artefatos inspecionados (Tabela 3)</a></td><td>o artefato não estava entre os 13 artefatos de Matheus inspecionados por Victor</td></tr>
+                        <tr><td>V&amp;V - Metas de Usabilidade</td><td>Não inspecionado</td><td></td><td><a href="entrega8_insp-v-planejamento.html#e8p-artefatos">Artefatos inspecionados (Tabela 3)</a></td><td>o artefato não estava entre os 13 artefatos de Matheus inspecionados por Victor</td></tr>
+                        <tr><td>V&amp;V - Elenco de Personas</td><td>1 (com hiperlink), no mesmo artefato</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-03">AR-03: entrada no elenco</a></td><td>avaliada junto com a persona; não somada de novo</td></tr>
+                        <tr><td>V&amp;V - HTA</td><td>2 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-05">AR-05: HTA da TAR-03, TAR-04 e TAR-11</a> · <a href="entrega8_insp-v-planejamento.html#ar-08">AR-08: HTA e CTT do Simulador de IRA e do Street View</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - GOMS</td><td>1 (com hiperlink), equivalente</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-08">AR-08: CTT</a></td><td>equivalente em IHC: CTT; contada na linha da HTA</td></tr>
+                        <tr><td>V&amp;V - Plan. Av. Análise de Tarefas</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-09">AR-09: Planejamento e relato da avaliação</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Plan. Exec. Av. Análise de Tarefas</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-06">AR-06: Planejamento do relato (Etapa 4)</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Storyboard (Não foi possível ver artefato planejamento)</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-07">AR-07: Storyboards</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Plan. Av. Storyboard</td><td>1 (com hiperlink), no mesmo artefato</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-09">AR-09: Planejamento e relato da avaliação</a></td><td>mesmo artefato da análise de tarefas; não somado de novo</td></tr>
+                        <tr><td>V&amp;V - Plan. Exec. Av. Storyboard</td><td>1 (com hiperlink), no mesmo artefato</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-06">AR-06: Planejamento do relato (Etapa 4)</a></td><td>não somado de novo</td></tr>
+                        <tr><td>V&amp;V - Exec. Av. Storyboard</td><td>1 (com hiperlink), no mesmo artefato</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-09">AR-09: Relato da avaliação</a></td><td>não somado de novo</td></tr>
+                        <tr><td>V&amp;V - Plan. Av. Protótipo de Papel</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-10">AR-10: Planejamento da avaliação e do relato</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Plan. Relato do Protótipo de Papel</td><td>1 (com hiperlink), no mesmo artefato</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-10">AR-10: Planejamento do relato</a></td><td>não somado de novo</td></tr>
+                        <tr><td>V&amp;V - Exec. Av. Protótipo de Papel</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-11">AR-11: Protótipo de papel e relato</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Plan. Av. Protótipo de Alta Fidelidade</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-12">AR-12: Planejamento da avaliação e do relato</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>V&amp;V - Plan. Relato do Protótipo de Alta Fidelidade</td><td>1 (com hiperlink), no mesmo artefato</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-12">AR-12: Planejamento do relato</a></td><td>não somado de novo</td></tr>
+                        <tr><td>V&amp;V - Exec. Av. do Prototipo de Alta Fidelidade</td><td>1 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-13">AR-13: Protótipo, planejamento ajustado e relato</a></td><td><strong>Inspeção de Victor:</strong> artefatos de Matheus do Vale Lameira, lista aplicada na preparação (histórico v1.0 de 22/11/2026)</td></tr>
+                        <tr><td>Verificação do grupo + 1</td><td>1 (com hiperlink)</td><td></td><td><a href="inspecao8_grupo3.html">Inspeção do Grupo 3</a> · <a href="https://youtu.be/hFkmpSybzP8" target="_blank" rel="noopener">Vídeo: inspeção do Grupo 3</a> · <a href="https://youtu.be/sjFnetTaEN4" target="_blank" rel="noopener">Vídeo: inspeção do Grupo 1</a></td><td><strong>Grupo 3:</strong> inspeção feita pelos três integrantes, presentes no vídeo; Victor entre os inspetores presentes (histórico v1.1 de 30/11/2026)<br><strong>Grupo 1:</strong> participação na gravação; não somada</td></tr>
+                        <tr><td>Outros (fora do modelo): V&amp;V das ferramentas e do perfil</td><td>2 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html#ar-01">AR-01: Ferramentas do Projeto</a> · <a href="entrega8_insp-v-planejamento.html#ar-02">AR-02: Perfil 9</a></td><td></td></tr>
+                        <tr><td>Outros (fora do modelo): PDF e vídeos da inspeção</td><td>3 (com hiperlink)</td><td></td><td><a href="docs/Grupo2InspecaoArtefatosMatheusPorVictor.pdf" target="_blank" rel="noopener">PDF da inspeção</a> · <a href="https://youtu.be/OKkkerNJeeU" target="_blank" rel="noopener">Vídeo da inspeção, parte 1</a> · <a href="https://youtu.be/qW_pgISveuA" target="_blank" rel="noopener">Vídeo da inspeção, parte 2</a></td><td><strong>Vídeos:</strong> gravados por Victor em 22/11/2026</td></tr>
+                        <tr><td>Outros (fora do modelo): partes individuais da inspeção e retrabalho</td><td>5 (com hiperlink)</td><td></td><td><a href="entrega8_insp-v-planejamento.html">Planejamento</a> · <a href="entrega8_insp-v-visao-geral.html">Visão geral</a> · <a href="entrega8_insp-v-preparacao.html">Preparação</a> · <a href="entrega8_insp-v-inspecao.html">Reunião de inspeção</a> · <a href="entrega8_insp-v-correcao.html">Retrabalho e acompanhamento (V-01 a V-07)</a></td><td><strong>Páginas:</strong> históricos v1.0 de 22/11/2026, autor: Victor; correções de 27/11/2026</td></tr>
+                        <tr><td>Outros (fora do modelo): montagem da lista de verificação de 105 itens</td><td>35 itens</td><td></td><td><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral (105 itens)</a></td><td>35 dos 105 itens vêm das listas de Victor, segundo a participação de Matheus; não somado como documento</td></tr>
+                        <tr><td class="td-strong">Total de documentos criados:</td><td class="td-strong">22</td><td></td><td></td><td>soma das quantidades da aba Exemplo IHC, Etapa 8</td></tr>
+                        <tr><td class="td-strong">Total de documentos revisados:</td><td class="td-strong">0</td><td></td><td></td><td>nenhum registro de Victor como revisor nesta etapa</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="doc-section" id="resumo">4. Resumo por etapa</h2>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 26: resumo da participação de Victor por etapa.</caption>
+                    <thead><tr><th>Etapa</th><th>Aba IHC: linhas com documentos criados (A)</th><th>Aba IHC: linhas com documentos revisados (R)</th><th>Aba Exemplo IHC: documentos criados</th><th>Aba Exemplo IHC: documentos revisados</th></tr></thead>
+                    <tbody>
+                        <tr><td>Etapa 1</td><td>11</td><td>1</td><td>24</td><td>1</td></tr>
+                        <tr><td>Etapa 2</td><td>10</td><td>0</td><td>26</td><td>0</td></tr>
+                        <tr><td>Etapa 3</td><td>8</td><td>6</td><td>16</td><td>13</td></tr>
+                        <tr><td>Etapa 4</td><td>10</td><td>0</td><td>25</td><td>0</td></tr>
+                        <tr><td>Etapa 5</td><td>9</td><td>0</td><td>19</td><td>0</td></tr>
+                        <tr><td>Etapa 6</td><td>9</td><td>0</td><td>11</td><td>0</td></tr>
+                        <tr><td>Etapa 7</td><td>6</td><td>0</td><td>9</td><td>0</td></tr>
+                        <tr><td>Etapa 8</td><td>5</td><td>0</td><td>22</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir das Tabelas 1 a 8 e 10 a 17.</p>
+            <h2 class="doc-section" id="repositorio">5. Contribuição no repositório</h2>
+            <p class="doc-text">Período de 24/08/2026 a 30/11/2026. Commits e páginas medem volume: parte do trabalho de Victor foi publicada por outros integrantes, e parte do que Victor publicou é conteúdo do grupo.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 27: contribuição de Victor Andreozzi de La Rocque Couto no repositório do grupo.</caption>
+                    <thead><tr><th>Medida</th><th>Victor Andreozzi de La Rocque Couto</th><th>Evidência</th><th>Como foi medido</th></tr></thead>
+                    <tbody>
+                        <tr><td>Commits no repositório, sem merges</td><td>17</td><td><a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commits/gitpages?author=Victor%20Andreozzi" target="_blank" rel="noopener">Commits no GitHub</a></td><td>git log, autor Victor Andreozzi, branch gitpages, até 30/11/2026</td></tr>
+                        <tr><td>Merges feitos</td><td>2</td><td><a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/pull/7" target="_blank" rel="noopener">Pull request #7</a></td><td>git log --merges</td></tr>
+                        <tr><td>Páginas HTML criadas no site</td><td>50</td><td>Commits no GitHub</td><td>git log com filtro de arquivos adicionados; inclui as partes individuais das Entregas 4 a 7 e a estrutura da Entrega 6</td></tr>
+                        <tr><td>Registros de versão em que consta como autor</td><td>357</td><td>Histórico de versão das páginas</td><td>registros distintos nos históricos, sem contar as inclusões de links no menu; 146 só com o nome de Victor, os demais em coautoria ou como “Todos os integrantes”; inclui as revisões das partes individuais de 27 a 30/11/2026</td></tr>
+                        <tr><td>Registros de outros autores revisados</td><td>27</td><td>Histórico de versão das páginas</td><td>coluna Revisor dos históricos (por exemplo, as páginas da Entrega 3 e a lista de sites)</td></tr>
+                        <tr><td>Funcionalidade no NoFluxo UnB</td><td>Avaliação de Disciplinas</td><td><a href="prototipo-victor/index.html">Protótipo de alta fidelidade</a></td><td>do storyboard (Etapa 4) ao teste de usabilidade com cinco participantes (Etapa 7)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026), a partir do git e dos históricos de versão das páginas.</p>
+
+            <h3 class="doc-subsection" id="ia">Declaração sobre o uso de IA Generativa</h3>
+            <p class="doc-text">A ferramenta Claude (Anthropic) foi usada para varrer os históricos de versão e o git e montar as tabelas no formato da planilha do professor. As marcações e o conteúdo são de responsabilidade de Victor Andreozzi de La Rocque Couto.</p>
+
+            <div class="doc-history">
+<section class="section-container" style="max-width: 1000px; margin: 3rem auto 0; padding: 0 1rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; font-weight: 400; text-align: left;">Histórico de versão</h2>
+            <div style="overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; background: #000000;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                    <thead><tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Versão</th><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Data</th><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Descrição</th><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Autor(es)</th><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Revisor(es)</th><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Declaração de ferramenta de IA</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.0</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Criação da participação de Victor por etapa, no formato da aba IHC da planilha do professor, com resumo e contribuição no repositório</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): varredura dos históricos e do git e montagem das tabelas; as marcações são do autor</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.1</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Inclusão das abas Exemplo IHC e Exemplo REQ; Guia de Estilo da Etapa 3 com a autoria do documento usado pelo grupo; Etapa 5 com a observação dos artefatos individuais; Victor como inspetor na inspeção do Grupo 3, feita pelos três integrantes</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): montagem das abas a partir das tabelas da aba IHC e das informações dadas por Victor; as marcações são do autor</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer-institutional">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="color: #fafafa; margin-bottom: 1rem;">IHC - Grupo 2</h3>
+            <p style="color: #a1a1aa; line-height: 1.6; margin-bottom: 2rem;">
+                Documentação e verificação dos artefatos da disciplina de Interação Humano-Computador da Universidade de Brasília.
+            </p>
+            <div style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: #71717a; font-size: 0.85rem;">
+                Universidade de Brasília (UnB) &copy; 2026<br>Campus UnB Gama (FGA)
+            </div>
+        </div>
+    </footer>
+
+        </div> <!-- fim main-wrapper -->
+    </div> <!-- fim app-layout -->
+
+    <script src="js/components/highContrastBtn.js"></script>
+    <script src="js/components/botaoTamanhoFonte.js"></script>
+    <script src="js/components/docToc.js"></script>
+    <script src="js/components/youHere.js"></script>
+</body>
+</html>

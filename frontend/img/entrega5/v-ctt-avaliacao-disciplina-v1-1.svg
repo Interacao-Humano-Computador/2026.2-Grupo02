@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2620 700" width="2620" height="700" font-family="Arial, Helvetica, sans-serif" font-size="30">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="2620" height="700" fill="#fff"/>
+<rect x="1120.0" y="20.0" width="520" height="90" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1380" y="76" text-anchor="middle" font-size="30">[Avaliar Disciplina] (Abstrata)</text>
+<polyline points="1380,110 1380,160" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="300,160 2460,160" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="300,160 300,208" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<polyline points="1050,160 1050,208" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<polyline points="1700,160 1700,208" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<polyline points="2090,160 2090,208" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<polyline points="2460,160 2460,208" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<rect x="150.0" y="210.0" width="300" height="100" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="300" y="252" text-anchor="middle" font-size="30">[Consultar Relatórios]</text>
+<text x="300" y="288" text-anchor="middle" font-size="30">(Interação)</text>
+<rect x="900.0" y="210.0" width="300" height="100" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1050" y="252" text-anchor="middle" font-size="30">[Preencher Avaliação]</text>
+<text x="1050" y="288" text-anchor="middle" font-size="30">(Interação)</text>
+<ellipse cx="1700" cy="260" rx="152" ry="50" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1700" y="252" text-anchor="middle" font-size="30">(Enviar Avaliação)</text>
+<text x="1700" y="288" text-anchor="middle" font-size="30">(Interação)</text>
+<rect x="1960.0" y="210.0" width="260" height="100" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="2090" y="252" text-anchor="middle" font-size="30">[Processar Envio]</text>
+<text x="2090" y="288" text-anchor="middle" font-size="30">(Sistema)</text>
+<rect x="2330.0" y="210.0" width="260" height="100" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="2460" y="252" text-anchor="middle" font-size="30">[Cancelar / Sair]</text>
+<text x="2460" y="288" text-anchor="middle" font-size="30">(Interação)</text>
+<polyline points="450,260 897,260" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<rect x="639" y="234" width="68" height="52" fill="#fff"/>
+<text x="673" y="273" text-anchor="middle" font-size="36" font-weight="bold">[]>></text>
+<polyline points="1200,245 1545,245" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<rect x="1351" y="219" width="68" height="52" fill="#fff"/>
+<text x="1385" y="258" text-anchor="middle" font-size="38" font-weight="bold">>></text>
+<polyline points="1852,260 1957,260" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<rect x="1871" y="234" width="68" height="52" fill="#fff"/>
+<text x="1905" y="273" text-anchor="middle" font-size="38" font-weight="bold">>></text>
+<polyline points="1200,290 1480,290 1480,380 2460,380 2460,313" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<rect x="1966" y="354" width="68" height="52" fill="#fff"/>
+<text x="2000" y="393" text-anchor="middle" font-size="38" font-weight="bold">[></text>
+<polyline points="300,310 300,350" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="150,350 450,350" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="150,350 150,405" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<polyline points="450,350 450,405" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<ellipse cx="150" cy="470" rx="125" ry="60" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="150" y="444" text-anchor="middle" font-size="30">(Visualizar</text>
+<text x="150" y="480" text-anchor="middle" font-size="30">Relatórios)</text>
+<text x="150" y="516" text-anchor="middle" font-size="30">(Interação)</text>
+<ellipse cx="450" cy="470" rx="125" ry="60" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="450" y="444" text-anchor="middle" font-size="30">(Ler</text>
+<text x="450" y="480" text-anchor="middle" font-size="30">Comentários)</text>
+<text x="450" y="516" text-anchor="middle" font-size="30">(Interação)</text>
+<polyline points="150,530 150,580 450,580 450,530" stroke="#000" stroke-width="3" fill="none"/>
+<rect x="278.0" y="556" width="44" height="48" fill="#fff"/>
+<polyline points="288.0,558 288.0,602" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="300.0,558 300.0,602" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="312.0,558 312.0,602" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="1050,310 1050,350" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="760,350 1340,350" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="760,350 760,405" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<polyline points="1050,350 1050,405" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<polyline points="1340,350 1340,405" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<ellipse cx="760" cy="470" rx="125" ry="60" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="760" y="444" text-anchor="middle" font-size="30">(Atribuir</text>
+<text x="760" y="480" text-anchor="middle" font-size="30">Dificuldade)</text>
+<text x="760" y="516" text-anchor="middle" font-size="30">(Interação)</text>
+<ellipse cx="1050" cy="470" rx="125" ry="60" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1050" y="444" text-anchor="middle" font-size="30">(Atribuir</text>
+<text x="1050" y="480" text-anchor="middle" font-size="30">Cobrança)</text>
+<text x="1050" y="516" text-anchor="middle" font-size="30">(Interação)</text>
+<ellipse cx="1340" cy="470" rx="125" ry="60" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="1340" y="444" text-anchor="middle" font-size="30">(Redigir</text>
+<text x="1340" y="480" text-anchor="middle" font-size="30">Comentário)</text>
+<text x="1340" y="516" text-anchor="middle" font-size="30">(Interação)</text>
+<polyline points="760,530 760,580 1040,580 1040,530" stroke="#000" stroke-width="3" fill="none"/>
+<rect x="878.0" y="556" width="44" height="48" fill="#fff"/>
+<polyline points="888.0,558 888.0,602" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="900.0,558 900.0,602" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="912.0,558 912.0,602" stroke="#000" stroke-width="3" fill="none"/>
+<polyline points="1060,530 1060,650 1340,650 1340,533" stroke="#000" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+<rect x="1166" y="624" width="68" height="52" fill="#fff"/>
+<text x="1200" y="663" text-anchor="middle" font-size="38" font-weight="bold">>></text>
+</svg>

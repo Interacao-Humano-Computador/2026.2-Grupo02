@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de verificação: protótipo de papel | Entrega 5 | IHC Grupo 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .landing-body {
+            background: #000000;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(216, 180, 254, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #fafafa;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; align-items: center; }
+        .navbar-links a { color: #a1a1aa; text-decoration: none; transition: color 0.3s; }
+        .navbar-links a:hover { color: #a855f7; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #a855f7 0%, #d8b4fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .section-container { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+
+        .footer-institutional { padding: 4rem 2rem; text-align: center; background: #000000; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto; }
+
+        .doc-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(9, 9, 11, 0.4); font-size: 0.9rem; margin-bottom: 3rem; border-radius: 8px; }
+        .doc-nav a { color: #a1a1aa; font-weight: 500; text-decoration: none; transition: color 0.3s; }
+        .doc-nav a:hover { color: #a855f7; }
+        
+        .header-info { background: rgba(9, 9, 11, 0.6); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 2.5rem; color: #a1a1aa; font-size: 0.95rem; line-height: 1.8; }
+        .header-info strong { color: #fafafa; }
+        .header-info a { color: #a855f7; text-decoration: none; }
+        .header-info a:hover { text-decoration: underline; }
+
+        h1.doc-title { font-size: 2.5rem; border-bottom: 1px solid rgba(168, 85, 247, 0.3); padding-bottom: 1rem; margin-bottom: 2rem; color: #fafafa; }
+        h2.doc-section { font-size: 1.75rem; color: #a855f7; margin-top: 3rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem; margin-bottom: 1.5rem; font-weight: 600; }
+        
+        p.doc-text, ul.doc-list li { font-size: 1rem; color: #e4e4e7; line-height: 1.8; margin-bottom: 1.25rem; }
+        ul.doc-list { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+
+        .table-wrapper { overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: #000000; margin-bottom: 2.5rem; }
+        .table-standard { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        .table-standard th { padding: 1.25rem 1rem; font-weight: 700; color: #fafafa; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .table-standard td { padding: 1.25rem 1rem; color: #a1a1aa; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .table-standard tr:last-child td { border-bottom: none; }
+        .table-header-highlight { background: rgba(168, 85, 247, 0.1); color: #d8b4fe !important; text-align: center; }
+    
+        .doc-subsection { font-size: 1.25rem; color: #fafafa; margin-top: 2rem; margin-bottom: 1rem; font-weight: 600; }
+        .doc-h4 { font-size: 1.05rem; color: #d8b4fe; margin: 1.75rem 0 0.75rem; font-weight: 600; }
+        .doc-source { font-size: 0.85rem; color: #a1a1aa; text-align: center; margin: -1.75rem 0 2.5rem; }
+        .table-standard caption { caption-side: top; text-align: left; padding: 1rem; color: #a1a1aa; font-style: italic; font-size: 0.9rem; }
+        .table-standard td.td-strong { color: #fafafa; }
+        .table-hta { font-size: 0.85rem; min-width: 720px; }
+        @media (max-width: 600px) { .table-hta td, .table-hta th { padding: 0.75rem 0.6rem; } }
+        .table-standard caption { position: sticky; left: 0; max-width: calc(100vw - 4rem); white-space: normal; }
+        .table-hta td { vertical-align: top; }
+        .table-hta tr.tr-main td { color: #e4e4e7; background: rgba(168, 85, 247, 0.05); }
+        .table-standard a { color: #d8b4fe; }
+
+        .persona-card { border: 1px solid rgba(255,255,255,0.08); border-left: 4px solid #a855f7; border-radius: 8px; padding: 0.5rem 1.5rem 1rem; margin-bottom: 2rem; background: rgba(9, 9, 11, 0.4); }
+        .persona-tag { font-weight: 400; color: #a1a1aa; font-size: 1rem; }
+        .persona-quote { font-style: italic; color: #d8b4fe; margin: 0 0 1rem; padding-left: 1rem; border-left: 2px solid rgba(168, 85, 247, 0.4); }
+        .persona-list dt { font-weight: 700; color: #fafafa; margin-top: 0.75rem; }
+        .persona-list dd { color: #e4e4e7; line-height: 1.7; margin: 0.25rem 0 0; }
+        .scenario-req { border-left: 3px solid #a855f7; padding-left: 1rem; }
+
+        .doc-figure { margin: 0 0 2.5rem; }
+        .doc-figure figcaption { text-align: center; font-weight: 700; color: #fafafa; margin-bottom: 1rem; }
+        .doc-figure .doc-source { margin: 1rem 0 0; }
+        .hta-tree { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; overflow-x: auto; padding: 1rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; }
+        .hta-node { border: 1px solid #52525b; border-radius: 8px; padding: 0.6rem 0.8rem; background: #18181b; text-align: center; }
+        .hta-root { max-width: 560px; background: rgba(168, 85, 247, 0.12); border-color: #a855f7; }
+        .hta-title { display: block; font-weight: 700; color: #fafafa; font-size: 0.85rem; }
+        .hta-plan { display: block; font-style: italic; color: #a1a1aa; font-size: 0.72rem; margin-top: 0.35rem; }
+        .hta-children { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+        .hta-branch { flex: 1 1 170px; max-width: 230px; display: flex; flex-direction: column; gap: 0.5rem; }
+        .hta-ops { list-style: none; padding: 0 0 0 0.75rem; margin: 0; border-left: 2px solid #52525b; display: flex; flex-direction: column; gap: 0.4rem; }
+        .hta-ops li { border: 1px solid #3f3f46; border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.78rem; color: #e4e4e7; background: #09090b; }
+        .ctt-tree, .ctt-tree ul { list-style: disc; padding-left: 1.5rem; }
+        .ctt-tree li { color: #e4e4e7; line-height: 1.8; }
+        .ctt-op { color: #d8b4fe; font-family: 'JetBrains Mono', monospace; }
+        .note-box { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; color: #e4e4e7; line-height: 1.7; }
+
+        body.alto-contraste .persona-card,
+        body.alto-contraste .hta-tree { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-node,
+        body.alto-contraste .hta-ops li { background: #f1f3f5 !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-root { background: #e9d5ff !important; }
+        body.alto-contraste .persona-card { border-left-color: #6b21a8 !important; }
+        body.alto-contraste .persona-quote { border-left-color: #000000 !important; }
+        body.alto-contraste .hta-ops { border-left-color: #000000 !important; }
+        body.alto-contraste .persona-quote,
+        body.alto-contraste .doc-h4,
+        body.alto-contraste .ctt-op { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+        body.alto-contraste .table-hta tr.tr-main td { background: #f1f3f5 !important; }
+        body.alto-contraste .note-box { background: #fff7e6 !important; border-color: #000000 !important; }
+    </style>
+    <style>:root { --doc-accent: #a855f7; }</style>
+
+    <style>
+        .lvv-lista { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .lvv-item { border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(9, 9, 11, 0.6); }
+        .lvv-item[open] { border-color: rgba(168, 85, 247, 0.5); }
+        .lvv-item summary { cursor: pointer; padding: 1rem 1.25rem; display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 0.35rem 1rem; align-items: start; list-style: none; }
+        .lvv-item summary::-webkit-details-marker { display: none; }
+        .lvv-num::before { content: "▸ "; color: #a855f7; }
+        .lvv-item[open] .lvv-num::before { content: "▾ "; }
+        .lvv-num { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #d8b4fe; }
+        .lvv-q { color: #fafafa; line-height: 1.6; }
+        .lvv-r { white-space: nowrap; font-weight: 700; }
+        .lvv-c { color: #4ade80; } .lvv-n { color: #f87171; } .lvv-na { color: #a1a1aa; }
+        .lvv-ev { grid-column: 2 / 4; color: #a1a1aa; font-size: 0.92rem; line-height: 1.6; }
+        .lvv-ev a, .lvv-body a { color: #c084fc; }
+        body.alto-contraste .lvv-c { color: #065f46 !important; } body.alto-contraste .lvv-n { color: #991b1b !important; } body.alto-contraste .lvv-na, body.alto-contraste .lvv-ev { color: #000000 !important; }
+        .lvv-q ul { margin: 0.4rem 0 0 1.1rem; padding: 0; color: #e4e4e7; }
+        .lvv-body { padding: 0 1.25rem 1.25rem 7.75rem; color: #e4e4e7; font-size: 0.95rem; line-height: 1.7; }
+        .lvv-fotos { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+        .lvv-foto { margin: 0; max-width: 680px; flex: 1 1 100%; }
+        .lvv-foto img { width: 100%; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; display: block; background: #fff; }
+        .lvv-foto figcaption { color: #a1a1aa; font-size: 0.85rem; text-align: center; margin-top: 0.3rem; }
+        .lvv-grupo { color: #c084fc; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+        @media (max-width: 700px) { .lvv-item summary { grid-template-columns: 1fr; } .lvv-ev { grid-column: 1; } .lvv-body { padding-left: 1.25rem; } }
+        body.alto-contraste .lvv-item { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .lvv-q, body.alto-contraste .lvv-body, body.alto-contraste .lvv-num, body.alto-contraste .lvv-grupo { color: #000000 !important; }
+    </style>
+</head>
+<body class="landing-body">
+    
+    <!-- LAYOUT PRINCIPAL COM MENU LATERAL (SIDEBAR) -->
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <a href="index.html" style="text-decoration: none;">
+                        <span class="logo-text" style="color: #fff; text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 20px #a855f7; font-weight: 900; letter-spacing: 1px; font-style: italic;">NOFLX UNB</span>
+                    </a>
+                </div>
+                <button class="sidebar-toggle-close" id="sidebarCloseBtn" aria-label="Fechar Menu">✕</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Navegação</div>
+                <ul class="sidebar-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="entregas.html" class="sidebar-btn-outline">Entregas</a></li>
+                    <li><a href="atas.html">Atas</a></li>
+                    <li><a href="planejamento.html">Planejamento</a></li>
+                </ul>
+
+                <div class="sidebar-dashboard-box">
+                    <a href="dashboard.html" class="btn-dashboard">Dashboard ➔</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-accessibility">
+                    <button id="btnContraste" class="btn-contraste-icon" aria-label="Alternar Alto Contraste" title="Alternar Alto Contraste"></button>
+                </div>
+            </div>
+        </aside>
+
+        <button class="sidebar-mobile-toggle" id="sidebarOpenBtn" aria-label="Abrir Menu">☰</button>
+
+        <div class="main-wrapper">
+
+
+    <main style="display: flex; flex-direction: column; flex: 1;">
+        <div class="doc-layout">
+                <aside class="doc-stagenav" aria-label="Artefatos desta entrega">
+                    <a class="doc-stagenav-back" href="entregas.html">← Menu de Entregas</a>
+                    <p class="doc-stagenav-title">Entrega 5 · Relato do Storyboard e da Análise de Tarefas e Planejamento do Protótipo de Papel</p>
+                    <ul>
+                        <li class="doc-stagenav-group">Visão geral</li>
+                        <li><a href="entrega5.html">Visão geral</a></li>
+                        <li class="doc-stagenav-group">Relatos e planejamentos individuais</li>
+                        <li class="doc-stagenav-pessoa"><details><summary>Felipe Lopes Pedroza</summary>
+                            <ul>
+                                <li><a href="entrega5_relato-planejamento-felipe.html">Visão geral, funcionalidade e storyboard</a></li>
+                                <li><a href="entrega5_relato-f-storyboard.html">Relato dos resultados da avaliação do storyboard</a></li>
+                                <li><a href="entrega5_relato-f-analise-tarefas.html">Análise de tarefas: HTA e CTT</a></li>
+                                <li><a href="entrega5_relato-f-tarefas.html">Relato dos resultados da avaliação da análise de tarefas</a></li>
+                                <li><a href="entrega5_relato-f-prototipo-papel.html">Planejamento da avaliação do protótipo de papel</a></li>
+                                <li><a href="entrega5_relato-f-relato-prototipo.html">Planejamento do relato dos resultados do protótipo de papel</a></li>
+                                <li><a href="entrega5_relato-f-anexo-termo.html">Anexo A: termo de consentimento da entrevista do storyboard</a></li>
+                                <li><a href="entrega5_relato-f-anexos-b-e.html">Anexos B a E: questionário, instruções, roteiro e folha de observação</a></li>
+                                <li><a href="entrega5_relato-f-anexos-b-e.html">Anexos B a E: questionário, instruções, roteiro e folha de observação</a></li>
+                            </ul></details></li>
+                        <li class="doc-stagenav-pessoa"><details><summary>Matheus do Vale Lameira</summary>
+                            <ul>
+                                <li><a href="entrega5_relato-planejamento-matheus.html">Visão geral e funcionalidades</a></li>
+                                <li><a href="entrega5_relato-m-storyboard.html">Storyboard: enredo</a></li>
+                                <li><a href="entrega5_relato-m-analise-tarefas.html">Análise de tarefas: HTA e CTT</a></li>
+                                <li><a href="entrega5_relato-m-planejamento-avaliacao.html">Planejamento da avaliação do storyboard e da análise de tarefas</a></li>
+                                <li><a href="entrega5_relato-m-resultados.html">Relato dos resultados da avaliação do storyboard e da análise de tarefas</a></li>
+                                <li><a href="entrega5_relato-m-prototipo-papel.html">Planejamento da avaliação do protótipo de papel</a></li>
+                                <li><a href="entrega5_relato-m-relato-prototipo.html">Planejamento do relato dos resultados do protótipo de papel</a></li>
+                                <li><a href="entrega5_relato-m-anexos-a-c.html">Anexos A a C: termo, questionário e instruções</a></li>
+                                <li><a href="entrega5_relato-m-anexos-d-g.html">Anexos D a G: roteiro, formulário, ficha e cartões</a></li>
+                            </ul></details></li>
+                        <li class="doc-stagenav-pessoa"><details open><summary>Victor Andreozzi de La Rocque Couto</summary>
+                            <ul>
+                                <li><a href="entrega5_relato-planejamento-victor.html">Visão geral, funcionalidade e storyboard</a></li>
+                                <li><a href="entrega5_relato-v-storyboard.html">Relato dos resultados da avaliação do storyboard</a></li>
+                                <li><a href="entrega5_relato-v-analise-tarefas.html">Análise de tarefas: HTA e CTT</a></li>
+                                <li><a href="entrega5_relato-v-tarefas.html">Relato dos resultados da avaliação da análise de tarefas</a></li>
+                                <li><a href="entrega5_relato-v-prototipo-papel.html">Planejamento da avaliação do protótipo de papel</a></li>
+                                <li><a href="entrega5_relato-v-relato-prototipo.html">Planejamento do relato dos resultados do protótipo de papel</a></li>
+                                <li><a href="entrega5_v-lv-storyboard.html">Lista de verificação: storyboard</a></li>
+                                <li><a href="entrega5_v-lv-hta.html">Lista de verificação: HTA</a></li>
+                                <li><a href="entrega5_v-lv-ctt.html">Lista de verificação: CTT</a></li>
+                                <li><a href="entrega5_v-lv-decide.html">Lista de verificação: planejamento da avaliação do protótipo de papel (DECIDE)</a></li>
+                                <li><a href="entrega5_v-lv-papel.html" class="active" aria-current="page">Lista de verificação: protótipo de papel</a></li>
+                                <li><a href="entrega5_v-lv-relato-storyboard.html">Lista de verificação: relato da avaliação do storyboard</a></li>
+                                <li><a href="entrega5_v-lv-relato-tarefas.html">Lista de verificação: relato da avaliação da análise de tarefas</a></li>
+                                <li><a href="entrega5_v-lv-relato-papel.html">Lista de verificação: planejamento do relato do protótipo de papel</a></li>
+                            </ul></details></li>
+                    </ul>
+                </aside>
+            <article class="doc-content">
+                <p class="doc-breadcrumb"><a href="entregas.html">Entregas</a> › <a href="entrega5.html">Entrega 5</a> › Parte individual de Victor Andreozzi de La Rocque Couto › Listas de verificação</p>
+            <h1 id="lvv-topo" class="doc-title doc-page-title">Lista de verificação: protótipo de papel</h1>
+            <div class="header-info" style="border-left: 4px solid #a855f7;">
+                <p><strong>Autor da lista:</strong> Victor Andreozzi de La Rocque Couto · <strong>Página montada por:</strong> Victor Andreozzi de La Rocque Couto · <strong>Revisor:</strong> Felipe Lopes Pedroza</p>
+                <p><strong>Artefato(s) desta entrega verificados com a lista:</strong> <a href="entrega5_relato-v-prototipo-papel.html">Planejamento da avaliação do protótipo de papel (telas e peças do protótipo)</a></p>
+                <p><strong>Lista original:</strong> <a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf</a> · <strong>Itens:</strong> 12 · <strong>Outras listas desta entrega:</strong> <a href="entrega5_v-lv-storyboard.html">Lista de verificação: storyboard</a> · <a href="entrega5_v-lv-hta.html">Lista de verificação: HTA</a> · <a href="entrega5_v-lv-ctt.html">Lista de verificação: CTT</a> · <a href="entrega5_v-lv-decide.html">Lista de verificação: planejamento da avaliação do protótipo de papel (DECIDE)</a></p>
+            </div>
+            <h3 class="doc-subsection" id="lvv-sobre">1. Sobre esta lista</h3>
+            <p class="doc-text">Esta página traz a lista de verificação do artefato <strong>Protótipo de papel</strong>, uma das listas individuais que o grupo usou para montar a <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">lista de verificação geral dos artefatos de IHC</a>. Os itens, as fontes e as fotos foram tirados do documento original, sem alteração do conteúdo. A lista foi aplicada aos artefatos de Victor desta entrega (<a href="entrega5_relato-v-prototipo-papel.html">Planejamento da avaliação do protótipo de papel (telas e peças do protótipo)</a>): cada item tem a resposta (Conforme, Não conforme ou Não se aplica) e a evidência no artefato. Clique em um item para ver a fonte e a foto do trecho de origem.</p>
+            <p class="doc-text"><strong>Resultado:</strong> 12 itens conformes, 0 não conformes e 0 que não se aplicam.</p>
+            <h3 class="doc-subsection" id="lvv-itens">2. Itens da lista aplicados</h3>
+            <div class="lvv-lista">
+                <details class="lvv-item" id="item-1">
+                    <summary><span class="lvv-num">Item 1</span><span class="lvv-q">O protótipo de papel é uma representação de baixa e média fidelidade (feita com materiais como papel, fichas ou cartolina) desenhada de forma a destacar os elementos principais da interface com os quais o usuário irá interagir, sem a exigência de ser funcional/executável?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Telas T1 a T6 desenhadas à mão em folhas A4, sem ser executáveis (<a href="entrega5_relato-v-prototipo-papel.html#tab-12">Tabela 12</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> ROGERS, Yvonne; SHARP, Helen; PREECE, Jenny. Design de interação: além da interação homem-computador. Porto Alegre: Bookman, 2013. p. 262. e BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 358.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-01-1.jpg" alt="Foto do trecho de origem do item 1" loading="lazy"><figcaption>Foto 1 do item 1: trecho de origem</figcaption></figure><figure class="lvv-foto"><img src="img/lv-victor/papel/item-01-2.jpg" alt="Foto do trecho de origem do item 1" loading="lazy"><figcaption>Foto 2 do item 1: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-2">
+                    <summary><span class="lvv-num">Item 2</span><span class="lvv-q">O protótipo de papel contém tanto as telas estáticas do sistema quanto os pedaços de papel adicionais (como fichas, notas adesivas ou overlays) preparados para simular elementos dinâmicos que se modificam durante a interação (por exemplo, menus suspensos, caixas de diálogo, dicas de tela e resultados de buscas)?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Peças móveis em post-it: filtros, dica, contador, “Enviando…”, erro e diálogo de descarte (<a href="entrega5_relato-v-prototipo-papel.html#tab-12">Tabela 12</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> ROGERS, Yvonne; SHARP, Helen; PREECE, Jenny. Design de interação: além da interação homem-computador. Porto Alegre: Bookman, 2013. p. 264. e BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 358.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-02-1.jpg" alt="Foto do trecho de origem do item 2" loading="lazy"><figcaption>Foto 1 do item 2: trecho de origem</figcaption></figure><figure class="lvv-foto"><img src="img/lv-victor/papel/item-02-2.jpg" alt="Foto do trecho de origem do item 2" loading="lazy"><figcaption>Foto 2 do item 2: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-3">
+                    <summary><span class="lvv-num">Item 3</span><span class="lvv-q">Foram definidos o objetivo da avaliação e as perguntas ou critérios a serem investigados (por exemplo, avaliar a usabilidade, a facilidade de aprendizado, o fluxo de tarefas ou comparar alternativas de design)?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Objetivos e perguntas da avaliação (<a href="entrega5_relato-v-prototipo-papel.html#v-pp-d1">D</a>; <a href="entrega5_relato-v-prototipo-papel.html#v-pp-e1">E</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 358.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-03.jpg" alt="Foto do trecho de origem do item 3" loading="lazy"><figcaption>Foto do item 3: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-4">
+                    <summary><span class="lvv-num">Item 4</span><span class="lvv-q">Foi estabelecido o escopo da avaliação, organizando e selecionando as partes da interface ou protótipos que serão avaliados?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Telas e peças selecionadas para a avaliação (<a href="entrega5_relato-v-prototipo-papel.html#tab-12">Tabela 12</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 318.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-04.jpg" alt="Foto do trecho de origem do item 4" loading="lazy"><figcaption>Foto do item 4: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-5">
+                    <summary><span class="lvv-num">Item 5</span><span class="lvv-q">Foram elaborados os cenários de interação e definidas as tarefas específicas e concretas que os participantes deverão executar durante a avaliação?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Três cenários de tarefa concretos (<a href="entrega5_relato-v-prototipo-papel.html#tab-13">Tabela 13</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 359.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-05.jpg" alt="Foto do trecho de origem do item 5" loading="lazy"><figcaption>Foto do item 5: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-6">
+                    <summary><span class="lvv-num">Item 6</span><span class="lvv-q">Foi definido o perfil dos participantes (usuários-alvo/stakeholders) e estabelecido o processo de recrutamento dos mesmos para representarem o público-alvo da aplicação?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Perfil-alvo e recrutamento de 5 estudantes, com prioridade para os atrasados no fluxo (<a href="entrega5_relato-v-prototipo-papel.html#v-pp-i">I: questões práticas</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 359.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-06.jpg" alt="Foto do trecho de origem do item 6" loading="lazy"><figcaption>Foto do item 6: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-7">
+                    <summary><span class="lvv-num">Item 7</span><span class="lvv-q">Foi alocada uma equipe com pelo menos dois avaliadores, definindo claramente o papel de cada um durante a sessão (onde um atua como o "computador", manipulando os papéis e simulando a reação do sistema, e o outro atua como observador e anotador da experiência de uso)?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Dois avaliadores: “computador” e observador (<a href="entrega5_relato-v-prototipo-papel.html#v-pp-i">I: questões práticas</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 360.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-07.jpg" alt="Foto do trecho de origem do item 7" loading="lazy"><figcaption>Foto do item 7: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-8">
+                    <summary><span class="lvv-num">Item 8</span><span class="lvv-q">Foram especificados os métodos de coleta de dados a serem utilizados durante as sessões de avaliação (como gravação de áudio e vídeo, notas de observação das ações/erros, protocolo de pensar em voz alta e questionários/entrevistas pré e pós-teste)?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Gravação, folha de observação, pensar em voz alta e entrevistas pré e pós-teste (<a href="entrega5_relato-v-prototipo-papel.html#v-pp-c">C</a>; <a href="entrega5_relato-v-prototipo-papel.html#tab-14">Tabela 14</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 360-361.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-08.jpg" alt="Foto do trecho de origem do item 8" loading="lazy"><figcaption>Foto do item 8: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-9">
+                    <summary><span class="lvv-num">Item 9</span><span class="lvv-q">Foi planejado um teste-piloto com o protótipo de papel e o roteiro de avaliação antes das sessões oficiais, para verificar e ajustar o tempo, as instruções e a manipulação dos papéis?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Teste-piloto em 23/10/2026 (<a href="entrega5_relato-v-prototipo-papel.html#v-pp-i">I: questões práticas</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 359.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-09.jpg" alt="Foto do trecho de origem do item 9" loading="lazy"><figcaption>Foto do item 9: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-10">
+                    <summary><span class="lvv-num">Item 10</span><span class="lvv-q">Foi planejado o ambiente físico controlado onde as simulações ocorrerão (como uma sala de reunião com mesa, cadeiras e iluminação adequada para a manipulação dos protótipos em papel)?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Sala reservada na UnB Campus Gama, com mesa e cadeiras (<a href="entrega5_relato-v-prototipo-papel.html#v-pp-i">I: questões práticas</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 360.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-10.jpg" alt="Foto do trecho de origem do item 10" loading="lazy"><figcaption>Foto do item 10: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-11">
+                    <summary><span class="lvv-num">Item 11</span><span class="lvv-q">Foi previsto o procedimento para a execução de ciclos rápidos de refinamento e reprojeto do protótipo em papel, permitindo que problemas simples de usabilidade sejam corrigidos e retestados entre as sessões de avaliação?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Correção dos problemas simples no papel entre as sessões (<a href="entrega5_relato-v-prototipo-papel.html#v-pp-e2">E: análise</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 360-361.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-11.jpg" alt="Foto do trecho de origem do item 11" loading="lazy"><figcaption>Foto do item 11: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+                <details class="lvv-item" id="item-12">
+                    <summary><span class="lvv-num">Item 12</span><span class="lvv-q">Foi estabelecida a estrutura para a consolidação e relato dos resultados, incluindo a priorização dos problemas de usabilidade não resolvidos (com base na severidade e frequência) e a apresentação de recomendações e propostas de correção?</span><span class="lvv-r lvv-c">Conforme</span><span class="lvv-ev"><strong>Evidência:</strong> Priorização por gravidade e frequência, propostas de correção e estrutura do relato (<a href="entrega5_relato-v-prototipo-papel.html#v-pp-e2">E: análise</a>; <a href="entrega5_relato-v-relato-prototipo.html">planejamento do relato</a>)</span></summary>
+                    <div class="lvv-body"><p><strong>Fonte:</strong> BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. Interação Humano-Computador. Rio de Janeiro: Elsevier, 2010. p. 361-362.</p><div class="lvv-fotos"><figure class="lvv-foto"><img src="img/lv-victor/papel/item-12-1.jpg" alt="Foto do trecho de origem do item 12" loading="lazy"><figcaption>Foto 1 do item 12: trecho de origem</figcaption></figure><figure class="lvv-foto"><img src="img/lv-victor/papel/item-12-2.jpg" alt="Foto do trecho de origem do item 12" loading="lazy"><figcaption>Foto 2 do item 12: trecho de origem</figcaption></figure></div><p><a href="docs/Grupo2VictorAndreozziListaVerificacaoPrototipoPapel.pdf" target="_blank" rel="noopener">Ver a lista original em PDF</a></p></div>
+                </details>
+            </div>
+            <h3 class="doc-subsection" id="lvv-referencias">3. Referências</h3>
+            <ul class="doc-list" style="list-style: none; padding-left: 0;">
+                <li>BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. <em>Interação Humano-Computador</em>. Rio de Janeiro: Elsevier, 2010.</li>
+                <li>ROGERS, Yvonne; SHARP, Helen; PREECE, Jennifer. <em>Design de interação: além da interação humano-computador</em>. Porto Alegre: Bookman.</li>
+                <li>GRUPO 02. <em>Lista de verificação geral dos artefatos de IHC: inspeção de artefatos pelo método de Fagan</em>. Universidade de Brasília, 2026.</li>
+            </ul>
+<div class="doc-history">
+<section class="section-container" style="max-width: 1000px; margin: 3rem auto 0; padding: 0 1rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; font-weight: 400; text-align: left;">Histórico de versão</h2>
+            <div style="overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; background: #000000;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Versão</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Data</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Descrição</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Autor(es)</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Revisor(es)</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Declaração de ferramenta de IA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.0</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">28/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Criação da página com a lista de verificação de protótipo de papel (12 itens, com fonte e foto de cada item, tirados do documento original), aplicada aos artefatos de Victor da Entrega 5: 12 conformes, 0 não conformes e 0 que não se aplicam</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): extração dos itens, das fontes e das fotos dos PDFs das listas, aplicação dos itens aos artefatos com a evidência de cada resposta e montagem da página; as respostas são revisadas pelo autor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.1</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Inclusão, no menu lateral, das listas de verificação preenchidas da parte individual de Victor Andreozzi de La Rocque Couto; mudança só no menu</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): inclusão dos links no menu lateral; sem alteração do conteúdo desta página</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.2</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Menu lateral atualizado com a versão mais recente do documento do grupo</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): atualização do menu lateral; sem alteração do conteúdo desta página</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+                </div>
+            </article>
+                <nav class="doc-toc" aria-label="Índice desta página">
+                    <p class="doc-toc-title">Índice</p>
+                    <ul id="docTocList"></ul>
+                </nav>
+        </div>
+    </main>
+
+    <footer class="footer-institutional">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="color: #fafafa; margin-bottom: 1rem;">IHC - Grupo 2</h3>
+            <p style="color: #a1a1aa; line-height: 1.6; margin-bottom: 2rem;">
+                Desenvolvido para acompanhar a documentação e o versionamento dos artefatos produzidos ao longo da disciplina.
+            </p>
+            <div style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: #71717a; font-size: 0.85rem;">
+                Universidade de Brasília (UnB) &copy; 2026<br>Equipe: darkymeubem, delvale412, felipelp2910, joaopedrosilveira, rafaelbdmelo, tiago.nepo21, wandawright
+            </div>
+        </div>
+    </footer>
+        </div> <!-- fim main-wrapper -->
+    </div> <!-- fim app-layout -->
+
+    <script src="js/components/highContrastBtn.js"></script>
+    <script src="js/components/botaoTamanhoFonte.js"></script>
+    <script src="js/components/docToc.js"></script>
+    <script src="js/components/youHere.js"></script>
+</body>
+</html>

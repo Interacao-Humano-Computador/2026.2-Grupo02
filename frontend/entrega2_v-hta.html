@@ -265,6 +265,11 @@
                                 <li><a href="entrega2_v-hta.html" class="active" aria-current="page">6. HTA da Avaliação de Disciplinas</a></li>
                                 <li><a href="entrega2_v-ctt.html">7. CTT da Avaliação de Disciplinas</a></li>
                                 <li><a href="entrega2_v-verificacao.html">8. Verificação com as listas</a></li>
+                                <li><a href="entrega2_v-lv-perfil.html">Lista de verificação: coleta de dados, aspectos éticos e perfil</a></li>
+                                <li><a href="entrega2_v-lv-personas.html">Lista de verificação: personas</a></li>
+                                <li><a href="entrega2_v-lv-cenarios.html">Lista de verificação: cenários</a></li>
+                                <li><a href="entrega2_v-lv-hta.html">Lista de verificação: HTA</a></li>
+                                <li><a href="entrega2_v-lv-ctt.html">Lista de verificação: CTT</a></li>
                             </ul></details></li>
                     </ul>
                 </aside>
@@ -278,7 +283,7 @@
             </div>
             <h3 class="doc-subsection" id="v2-intro">1. Introdução</h3>
             <p class="doc-text">A Análise Hierárquica de Tarefas (HTA) decompõe um objetivo de alto nível em subobjetivos e define, por meio de planos, a ordem em que eles são alcançados: sequência fixa, regra de seleção conforme as circunstâncias ou execução em paralelo (Barbosa e Silva (2010, p. 192–193). No nível mais baixo, cada subobjetivo é uma operação, especificada por entrada (input), ações e feedback (p. 193). A HTA é apresentada como diagrama e como tabela (p. 194), e o livro sugere examinar os erros humanos pela classificação de Reason (p. 196). As <a href="#fig-12">Figura 12</a>, <a href="#fig-13">Figura 13</a> e <a href="#fig-14">Figura 14</a> mostram esses trechos.</p>
-            <p class="doc-text">Esta HTA é a da Avaliação de Disciplinas, a funcionalidade que Victor entregou no <a href="prototipo-victor/index.html" target="_blank" rel="noopener">protótipo de alta fidelidade</a> da <a href="entrega7.html">Entrega 7</a>. Ela parte da HTA da <a href="entrega5_relato-v-analise-tarefas.html">Entrega 5</a>, incorpora os problemas encontrados na <a href="entrega5_relato-v-tarefas.html">avaliação da análise de tarefas da Entrega 5</a> e corrige a <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf#page=2" target="_blank" rel="noopener">DI-04</a> da <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf" target="_blank" rel="noopener">inspeção de Felipe</a>: os planos agora têm regras de seleção para os passos condicionais.</p>
+            <p class="doc-text">Esta HTA é a da Avaliação de Disciplinas, a funcionalidade que Victor entregou no <a href="prototipo-victor/index.html" target="_blank" rel="noopener">protótipo de alta fidelidade</a> da <a href="entrega7.html">Entrega 7</a>. Ela parte da HTA da <a href="entrega5_relato-v-analise-tarefas.html">Entrega 5</a>, incorpora os problemas encontrados na <a href="entrega5_relato-v-tarefas.html">avaliação da análise de tarefas da Entrega 5</a> e corrige a <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf#page=2" target="_blank" rel="noopener">DI-04</a> da <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf" target="_blank" rel="noopener">inspeção de Felipe</a>: os planos agora têm regras de seleção para os passos condicionais. Na revisão de 28/11/2026, os planos 0 e 3 foram alinhados à <a href="entrega2_v-ctt.html">CTT</a>: a consulta (2) pode ser feita antes ou durante o preenchimento (3), as notas e os dados opcionais podem ser preenchidos em qualquer ordem, e o descarte (5) só existe com o formulário aberto (3 e 4). Na conferência com o protótipo, a busca (1.2) e os filtros (1.3) passaram a ser opcionais e combináveis, e o descarte passou a seguir o que o protótipo faz na revisão e com o formulário vazio.</p>
             <figure class="doc-figure lv-foto" id="fig-12">
                 <figcaption>Figura 12: Objetivos, subobjetivos, planos e operações</figcaption>
                 <img src="img/entrega2/v-livro-p193-hta-planos.jpg" alt="Página 193 do livro de Barbosa e Silva, com os tipos de plano (sequência fixa, regra de seleção e paralelo) e a especificação das operações por input, ações e feedback" loading="lazy" style="max-width:560px;width:100%;margin:0 auto;">
@@ -309,12 +314,12 @@
                     <caption><span id="tab-13"></span>Tabela 13: Planos da HTA, com sequência, regras de seleção e paralelismo</caption>
                     <thead><tr><th>Plano</th><th>Descrição</th></tr></thead>
                     <tbody>
-                        <tr><td>0</td><td>Fazer 1. <strong>Se</strong> a disciplina mostrar “Você já avaliou”, encerrar (só uma avaliação por disciplina). <strong>Se</strong> o estudante quiser comparar com os colegas, fazer 2. Depois, 3 e 4. <strong>Se</strong> desistir em qualquer ponto entre 1 e 4, fazer 5</td></tr>
-                        <tr><td>1</td><td>Fazer 1.1. <strong>Se</strong> souber o código ou parte do nome, fazer 1.2; <strong>se</strong> souber só o departamento ou o professor, fazer 1.3; <strong>senão</strong>, rolar a lista. Depois, 1.4. <strong>Se</strong> a busca não trouxer resultados, aceitar a sugestão “Você quis dizer…?” ou limpar a busca e os filtros e repetir</td></tr>
-                        <tr><td>2</td><td>Fazer 2.1 e depois 2.2. O resumo das avaliações continua visível ao lado do formulário durante 3</td></tr>
-                        <tr><td>3</td><td>Fazer 3.1 e 3.2 em qualquer ordem (ambas obrigatórias). Depois, 3.3 e 3.4, em qualquer ordem e só <strong>se</strong> o estudante quiser</td></tr>
+                        <tr><td>0</td><td>Fazer 1. <strong>Se</strong> a disciplina mostrar “Você já avaliou”, encerrar (só uma avaliação por disciplina). Depois, fazer 3; <strong>se</strong> o estudante quiser comparar com os colegas, fazer 2 antes ou durante 3. Depois, 4. <strong>Se</strong> desistir durante 3 ou 4, fazer 5; antes de abrir o formulário, basta sair, porque ainda não há rascunho</td></tr>
+                        <tr><td>1</td><td>Fazer 1.1. <strong>Se</strong> souber o código ou parte do nome, fazer 1.2; <strong>se</strong> souber o departamento ou o professor, fazer 1.3. As duas são opcionais e se somam: o estudante pode fazer uma, as duas, em qualquer ordem, ou nenhuma. Depois, 1.4, rolando a lista. <strong>Se</strong> a busca não trouxer resultados, aceitar a sugestão “Você quis dizer…?” ou limpar a busca e os filtros e repetir</td></tr>
+                        <tr><td>2</td><td>Fazer 2.1 e depois 2.2, antes de 3 ou durante 3: o resumo das avaliações fica visível ao lado do formulário</td></tr>
+                        <tr><td>3</td><td>Fazer 3.1, 3.2, 3.3 e 3.4 em qualquer ordem. 3.1 e 3.2 são obrigatórias; 3.3 e 3.4, só <strong>se</strong> o estudante quiser</td></tr>
                         <tr><td>4</td><td>Fazer 4.1. <strong>Se</strong> faltar uma nota obrigatória, voltar a 3. Fazer 4.2. <strong>Se</strong> algo estiver errado, fazer 4.4 e voltar a 3; <strong>senão</strong>, fazer 4.3. <strong>Se</strong> o envio falhar, repetir 4.3 com “Tentar novamente”</td></tr>
-                        <tr><td>5</td><td>Fazer 5.1 e depois 5.2. <strong>Se</strong> escolher “Continuar avaliando”, voltar ao ponto em que estava</td></tr>
+                        <tr><td>5</td><td>Fazer 5.1: no formulário (3), clicar em “Descartar”; na revisão (4), que não tem o botão, sair da página pelo menu ou pelo Voltar do navegador. <strong>Se</strong> nada foi preenchido, o formulário fecha sem diálogo; <strong>senão</strong>, fazer 5.2. <strong>Se</strong> escolher “Continuar avaliando”, voltar ao ponto em que estava</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -328,21 +333,21 @@
                     <tbody>
                         <tr><td>0. Avaliar uma disciplina já cursada</td><td>Fim do semestre, ou vontade de ajudar colegas</td><td>Abrir o NoFluxo UnB com login</td><td>Tela inicial com “Avaliar disciplina” e o item “Avaliações” no menu</td></tr>
                         <tr><td>1.1. Abrir “Avaliações”</td><td>Tela inicial ou qualquer página</td><td>Clicar em “Avaliar disciplina” ou em “Avaliações”</td><td>Lista de disciplinas com busca, filtros e médias</td></tr>
-                        <tr><td>1.2. Buscar por código ou nome</td><td>Sabe o código ou parte do nome</td><td>Digitar na busca, com ou sem acento</td><td>Resultados com contagem; sugestão “Você quis dizer…?” para erros de digitação</td></tr>
-                        <tr><td>1.3. Filtrar por departamento ou professor</td><td>Sabe só o departamento ou o professor</td><td>Escolher os filtros</td><td>Lista reduzida; os filtros continuam ao voltar</td></tr>
-                        <tr><td>1.4. Escolher a disciplina</td><td>Disciplina visível na lista</td><td>Clicar em “Avaliar” no resultado</td><td>Formulário da disciplina; ou o botão “Avaliada” e o selo “Você já avaliou”, se já foi avaliada</td></tr>
+                        <tr><td>1.2. Buscar por código ou nome (opcional)</td><td>Sabe o código ou parte do nome</td><td>Digitar na busca, com ou sem acento</td><td>Resultados com contagem; sugestão “Você quis dizer…?” para erros de digitação</td></tr>
+                        <tr><td>1.3. Filtrar por departamento ou professor (opcional)</td><td>Sabe o departamento ou o professor</td><td>Escolher os filtros, com ou sem texto na busca</td><td>Lista reduzida, somando a busca e os filtros; os filtros continuam ao voltar</td></tr>
+                        <tr><td>1.4. Rolar a lista e escolher a disciplina</td><td>Lista aberta, com ou sem busca e filtros</td><td>Rolar até a disciplina e clicar em “Avaliar” no resultado</td><td>Formulário da disciplina; ou o botão “Avaliada” e o selo “Você já avaliou”, se já foi avaliada</td></tr>
                         <tr><td>2.1. Abrir “Ver avaliações”</td><td>Quer comparar antes de avaliar</td><td>Clicar em “Ver avaliações”</td><td>Página da disciplina com médias e comentários</td></tr>
                         <tr><td>2.2. Ler médias e comentários</td><td>Página da disciplina aberta</td><td>Ler e rolar</td><td>Médias de dificuldade e de cobrança, número de avaliações e comentários anônimos</td></tr>
                         <tr><td>3.1. Nota de dificuldade</td><td>Formulário aberto</td><td>Escolher de 1 (“Muito fácil”) a 5 (“Muito difícil”)</td><td>“Você escolheu: 4 · Difícil”</td></tr>
                         <tr><td>3.2. Nota de cobrança do professor</td><td>Formulário aberto</td><td>Escolher de 1 (“Muito baixa”) a 5 (“Muito alta”); se tiver dúvida, abrir “O que é cobrança?”</td><td>Rótulo da nota escolhida; dica: “Quanto o professor exige dos alunos: volume de listas e trabalhos, rigor na correção e nível das provas. Não é uma nota para o professor.”</td></tr>
                         <tr><td>3.3. Semestre e professor</td><td>Quer contextualizar a avaliação</td><td>Escolher o semestre e o professor</td><td>Campos preenchidos</td></tr>
                         <tr><td>3.4. Comentário anônimo</td><td>Quer explicar as notas</td><td>Escrever até 500 caracteres</td><td>Contador de caracteres</td></tr>
-                        <tr><td>4.1. Revisar e enviar</td><td>Notas preenchidas</td><td>Clicar em “Revisar e enviar”</td><td>Resumo com o termo de anonimato no topo; ou mensagem junto à escala que falta</td></tr>
+                        <tr><td>4.1. Revisar e enviar</td><td>Acha que terminou de preencher</td><td>Clicar em “Revisar e enviar”</td><td>Resumo com o termo de anonimato no topo; ou mensagem junto à escala que falta</td></tr>
                         <tr><td>4.2. Conferir o resumo</td><td>Resumo aberto</td><td>Ler notas, semestre, professor e comentário</td><td>Indicador de etapas em “Revisar”</td></tr>
                         <tr><td>4.3. Confirmar o envio</td><td>Resumo correto</td><td>Clicar em “Confirmar envio”</td><td>“Enviando…” e depois “Avaliação concluída!”; ou “Não foi possível enviar sua avaliação.” com “Tentar novamente”</td></tr>
                         <tr><td>4.4. Voltar e editar</td><td>Algo errado no resumo</td><td>Clicar em “Voltar e editar”</td><td>Formulário com os dados preservados</td></tr>
-                        <tr><td>5.1. Clicar em “Descartar”</td><td>Quer desistir</td><td>Clicar em “Descartar” na barra inferior</td><td>Diálogo “Descartar avaliação?”, com o foco em “Continuar avaliando”</td></tr>
-                        <tr><td>5.2. Confirmar no diálogo</td><td>Diálogo aberto</td><td>Confirmar o descarte</td><td>Rascunho apagado e aviso de descarte</td></tr>
+                        <tr><td>5.1. Clicar em “Descartar” ou sair da página</td><td>Quer desistir, no formulário ou na revisão</td><td>No formulário, clicar em “Descartar” na barra inferior; na revisão, sair da página pelo menu ou pelo Voltar do navegador</td><td>Se algo foi preenchido, diálogo “Descartar avaliação?”, com o foco em “Continuar avaliando”; se nada foi preenchido, volta à lista sem diálogo</td></tr>
+                        <tr><td>5.2. Confirmar no diálogo (se algo foi preenchido)</td><td>Diálogo aberto</td><td>Confirmar o descarte</td><td>Rascunho apagado e aviso de descarte</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -413,6 +418,30 @@
                             <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
                             <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
                             <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): leitura da transcrição automática do vídeo da sessão, contagem das menções, organização das páginas e das tabelas a partir dos artefatos de Victor na Entrega 2 e na Entrega 5 e captura das páginas do livro; a escolha da técnica, as decisões de projeto e as conclusões são do autor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.1</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">28/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Revisão da HTA: planos 0 e 3 alinhados à CTT (consulta antes ou durante o preenchimento; notas e dados opcionais em qualquer ordem; descarte só com o formulário aberto); entrada da operação 4.1; diagrama redesenhado</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): revisão da HTA e da CTT contra o livro, redesenho dos diagramas e organização das correções; as decisões e a revisão final são do autor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.2</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">28/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Conferência com o protótipo: busca (1.2) e filtros (1.3) opcionais e combináveis, com a rolagem em 1.4; descarte pelo botão no formulário ou ao sair da página na revisão, com o diálogo só se algo foi preenchido (planos 1 e 5, Tabela 14 e diagrama)</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): conferência da HTA e da CTT com o código do protótipo de alta fidelidade e redesenho dos diagramas; as decisões e a revisão final são do autor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.3</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">28/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Inclusão, no menu lateral, das listas de verificação da parte individual de Victor Andreozzi de La Rocque Couto; mudança só no menu</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): inclusão dos links no menu lateral; sem alteração do conteúdo desta página</td>
                         </tr>
                     </tbody>
                 </table>

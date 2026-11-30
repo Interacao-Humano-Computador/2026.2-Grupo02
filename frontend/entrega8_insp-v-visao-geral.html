@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2. Visão geral (apresentação do autor) | Entrega 8 | IHC Grupo 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .landing-body {
+            background: #000000;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(216, 180, 254, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #fafafa;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; align-items: center; }
+        .navbar-links a { color: #a1a1aa; text-decoration: none; transition: color 0.3s; }
+        .navbar-links a:hover { color: #a855f7; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #a855f7 0%, #d8b4fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .section-container { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+
+        .footer-institutional { padding: 4rem 2rem; text-align: center; background: #000000; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto; }
+
+        .doc-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(9, 9, 11, 0.4); font-size: 0.9rem; margin-bottom: 3rem; border-radius: 8px; }
+        .doc-nav a { color: #a1a1aa; font-weight: 500; text-decoration: none; transition: color 0.3s; }
+        .doc-nav a:hover { color: #a855f7; }
+        
+        .header-info { background: rgba(9, 9, 11, 0.6); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 2.5rem; color: #a1a1aa; font-size: 0.95rem; line-height: 1.8; }
+        .header-info strong { color: #fafafa; }
+        .header-info a { color: #a855f7; text-decoration: none; }
+        .header-info a:hover { text-decoration: underline; }
+
+        h1.doc-title { font-size: 2.5rem; border-bottom: 1px solid rgba(168, 85, 247, 0.3); padding-bottom: 1rem; margin-bottom: 2rem; color: #fafafa; }
+        h2.doc-section { font-size: 1.75rem; color: #a855f7; margin-top: 3rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem; margin-bottom: 1.5rem; font-weight: 600; }
+        
+        p.doc-text, ul.doc-list li { font-size: 1rem; color: #e4e4e7; line-height: 1.8; margin-bottom: 1.25rem; }
+        ul.doc-list { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+
+        .table-wrapper { overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: #000000; margin-bottom: 2.5rem; }
+        .table-standard { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        .table-standard th { padding: 1.25rem 1rem; font-weight: 700; color: #fafafa; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .table-standard td { padding: 1.25rem 1rem; color: #a1a1aa; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .table-standard tr:last-child td { border-bottom: none; }
+        .table-header-highlight { background: rgba(168, 85, 247, 0.1); color: #d8b4fe !important; text-align: center; }
+    
+        .doc-subsection { font-size: 1.25rem; color: #fafafa; margin-top: 2rem; margin-bottom: 1rem; font-weight: 600; }
+        .doc-h4 { font-size: 1.05rem; color: #d8b4fe; margin: 1.75rem 0 0.75rem; font-weight: 600; }
+        .doc-source { font-size: 0.85rem; color: #a1a1aa; text-align: center; margin: -1.75rem 0 2.5rem; }
+        .table-standard caption { caption-side: top; text-align: left; padding: 1rem; color: #a1a1aa; font-style: italic; font-size: 0.9rem; }
+        .table-standard td.td-strong { color: #fafafa; }
+        .table-hta { font-size: 0.85rem; min-width: 720px; }
+        @media (max-width: 600px) { .table-hta td, .table-hta th { padding: 0.75rem 0.6rem; } }
+        .table-standard caption { position: sticky; left: 0; max-width: calc(100vw - 4rem); white-space: normal; }
+        .table-hta td { vertical-align: top; }
+        .table-hta tr.tr-main td { color: #e4e4e7; background: rgba(168, 85, 247, 0.05); }
+        .table-standard a { color: #d8b4fe; }
+
+        .persona-card { border: 1px solid rgba(255,255,255,0.08); border-left: 4px solid #a855f7; border-radius: 8px; padding: 0.5rem 1.5rem 1rem; margin-bottom: 2rem; background: rgba(9, 9, 11, 0.4); }
+        .persona-tag { font-weight: 400; color: #a1a1aa; font-size: 1rem; }
+        .persona-quote { font-style: italic; color: #d8b4fe; margin: 0 0 1rem; padding-left: 1rem; border-left: 2px solid rgba(168, 85, 247, 0.4); }
+        .persona-list dt { font-weight: 700; color: #fafafa; margin-top: 0.75rem; }
+        .persona-list dd { color: #e4e4e7; line-height: 1.7; margin: 0.25rem 0 0; }
+        .scenario-req { border-left: 3px solid #a855f7; padding-left: 1rem; }
+
+        .doc-figure { margin: 0 0 2.5rem; }
+        .doc-figure figcaption { text-align: center; font-weight: 700; color: #fafafa; margin-bottom: 1rem; }
+        .doc-figure .doc-source { margin: 1rem 0 0; }
+        .hta-tree { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; overflow-x: auto; padding: 1rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; }
+        .hta-node { border: 1px solid #52525b; border-radius: 8px; padding: 0.6rem 0.8rem; background: #18181b; text-align: center; }
+        .hta-root { max-width: 560px; background: rgba(168, 85, 247, 0.12); border-color: #a855f7; }
+        .hta-title { display: block; font-weight: 700; color: #fafafa; font-size: 0.85rem; }
+        .hta-plan { display: block; font-style: italic; color: #a1a1aa; font-size: 0.72rem; margin-top: 0.35rem; }
+        .hta-children { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+        .hta-branch { flex: 1 1 170px; max-width: 230px; display: flex; flex-direction: column; gap: 0.5rem; }
+        .hta-ops { list-style: none; padding: 0 0 0 0.75rem; margin: 0; border-left: 2px solid #52525b; display: flex; flex-direction: column; gap: 0.4rem; }
+        .hta-ops li { border: 1px solid #3f3f46; border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.78rem; color: #e4e4e7; background: #09090b; }
+        .ctt-tree, .ctt-tree ul { list-style: disc; padding-left: 1.5rem; }
+        .ctt-tree li { color: #e4e4e7; line-height: 1.8; }
+        .ctt-op { color: #d8b4fe; font-family: 'JetBrains Mono', monospace; }
+        .note-box { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; color: #e4e4e7; line-height: 1.7; }
+
+        body.alto-contraste .persona-card,
+        body.alto-contraste .hta-tree { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-node,
+        body.alto-contraste .hta-ops li { background: #f1f3f5 !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-root { background: #e9d5ff !important; }
+        body.alto-contraste .persona-card { border-left-color: #6b21a8 !important; }
+        body.alto-contraste .persona-quote { border-left-color: #000000 !important; }
+        body.alto-contraste .hta-ops { border-left-color: #000000 !important; }
+        body.alto-contraste .persona-quote,
+        body.alto-contraste .doc-h4,
+        body.alto-contraste .ctt-op { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+        body.alto-contraste .table-hta tr.tr-main td { background: #f1f3f5 !important; }
+        body.alto-contraste .note-box { background: #fff7e6 !important; border-color: #000000 !important; }
+        .e8-res { font-weight: 700; white-space: nowrap; }
+        .e8-c { color: #4ade80; }
+        .e8-nc { color: #f87171; }
+        .e8-na { color: #a1a1aa; }
+        .e8-pend { color: #fbbf24; font-weight: 600; }
+        .e8-q { color: #d4d4d8; }
+        body.alto-contraste .e8-c { color: #065f46 !important; }
+        body.alto-contraste .e8-nc { color: #991b1b !important; }
+        body.alto-contraste .e8-na { color: #3f3f46 !important; }
+        body.alto-contraste .e8-pend { color: #92400e !important; }
+        body.alto-contraste .e8-q { color: #18181b !important; }
+    </style>
+    <style>:root { --doc-accent: #a855f7; }</style>
+</head>
+<body class="landing-body">
+    
+    <!-- LAYOUT PRINCIPAL COM MENU LATERAL (SIDEBAR) -->
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <a href="index.html" style="text-decoration: none;">
+                        <span class="logo-text" style="color: #fff; text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 20px #a855f7; font-weight: 900; letter-spacing: 1px; font-style: italic;">NOFLX UNB</span>
+                    </a>
+                </div>
+                <button class="sidebar-toggle-close" id="sidebarCloseBtn" aria-label="Fechar Menu">✕</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Navegação</div>
+                <ul class="sidebar-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="entregas.html" class="sidebar-btn-outline">Entregas</a></li>
+                    <li><a href="atas.html">Atas</a></li>
+                    <li><a href="planejamento.html">Planejamento</a></li>
+                </ul>
+
+                <div class="sidebar-dashboard-box">
+                    <a href="dashboard.html" class="btn-dashboard">Dashboard ➔</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-accessibility">
+                    <button id="btnContraste" class="btn-contraste-icon" aria-label="Alternar Alto Contraste" title="Alternar Alto Contraste"></button>
+                </div>
+            </div>
+        </aside>
+
+        <button class="sidebar-mobile-toggle" id="sidebarOpenBtn" aria-label="Abrir Menu">☰</button>
+
+        <div class="main-wrapper">
+
+
+    <main style="display: flex; flex-direction: column; flex: 1;">
+        <div class="doc-layout">
+                <aside class="doc-stagenav" aria-label="Artefatos desta entrega">
+                    <a class="doc-stagenav-back" href="entregas.html">← Menu de Entregas</a>
+                    <p class="doc-stagenav-title">Inspeção da Etapa 8, Grupo 2</p>
+                    <ul>
+                        <li><a href="inspecao8.html">Visão geral</a></li>
+                        <li><a href="inspecao8.html#metodo">Método de Fagan</a></li>
+                        <li><a href="inspecao8.html#graficos">Gráficos do resultado</a></li>
+                        <li><a href="inspecao8.html#discrepancias">Discrepâncias registradas</a></li>
+                        <li><a href="inspecao8.html#lista-respondida">Lista de verificação respondida</a></li>
+                        <li class="doc-stagenav-group">Partes individuais</li>
+                        <li class="doc-stagenav-pessoa"><details open><summary>Victor Andreozzi de La Rocque Couto</summary>
+                            <ul>
+                                <li><a href="entrega8_insp-v-planejamento.html">1. Planejamento da inspeção</a></li>
+                                <li><a href="entrega8_insp-v-visao-geral.html" class="active" aria-current="page">2. Visão geral (apresentação do autor)</a></li>
+                                <li><a href="entrega8_insp-v-preparacao.html">3. Preparação (lista de verificação aplicada)</a></li>
+                                <li><a href="entrega8_insp-v-inspecao.html">4. Reunião de inspeção</a></li>
+                                <li><a href="entrega8_insp-v-correcao.html">5 e 6. Correção e acompanhamento</a></li>
+                            </ul></details></li>
+                        <li><a href="inspecao7.html">Inspeção anterior: Etapa 7</a></li>
+                    </ul>
+                </aside>
+            <article class="doc-content">
+                <p class="doc-breadcrumb"><a href="entregas.html">Entregas</a> › Entrega 8 › Inspeção de Victor Andreozzi de La Rocque Couto</p>
+            <h1 id="e8-topo" class="doc-title doc-page-title">2. Visão geral (apresentação do autor)</h1>
+            <div class="header-info" style="border-left: 4px solid #a855f7;">
+                <p><strong>Autor:</strong> Victor Andreozzi de La Rocque Couto, matrícula 221029285 · <strong>Revisor:</strong> Felipe Lopes Pedroza</p>
+                <p><strong>Método:</strong> inspeção de Fagan, etapa desta página: 2. Visão geral (apresentação do autor) · <strong>Lista usada:</strong> <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a> (60 itens aplicados)</p>
+                <p><strong>Outras etapas:</strong> <a href="entrega8_insp-v-planejamento.html">1. Planejamento da inspeção</a> · <a href="entrega8_insp-v-preparacao.html">3. Preparação (lista de verificação aplicada)</a> · <a href="entrega8_insp-v-inspecao.html">4. Reunião de inspeção</a> · <a href="entrega8_insp-v-correcao.html">5 e 6. Correção e acompanhamento</a></p>
+            </div>
+            <p class="doc-text"><em>A inspeção publicada no <a href="inspecao8.html">documento do grupo</a> é a preparação do inspetor, feita em 22/11/2026. A visão geral foi feita no mesmo dia, em reunião pelo Google Meet, sem gravação (<a href="entrega8_insp-v-visao-geral.html#e8v-registro">registro</a>). A reunião de inspeção foi feita em 22/11/2026, dia da entrega da Etapa 8 ao professor e da gravação do vídeo da apresentação da Entrega 8 (<a href="entrega8_insp-v-inspecao.html#e8i-dados">registro</a>). A página de <a href="entrega8_insp-v-correcao.html">correção e acompanhamento</a> traz as correções que Victor fez nos próprios artefatos depois da inspeção de Felipe e as recomendações para Matheus.</em></p>
+
+            <h3 class="doc-subsection" id="e8v-objetivo">1. Objetivo da visão geral</h3>
+            <p class="doc-text">Na visão geral, o autor apresenta os artefatos ao inspetor e ao moderador em uma reunião curta, de 20 a 30 minutos, que também define o objetivo da inspeção (Doolan, p. 175). Como são treze artefatos, a pauta dá cerca de dois minutos a cada um e pede ao autor que diga o contexto que não está escrito na página. Esta página traz a pauta e o registro da reunião, feita em 22/11/2026, no mesmo dia da preparação, pelo Google Meet. A reunião não foi gravada, por isso o registro traz só a data, o local e os participantes.</p>
+
+            <h3 class="doc-subsection" id="e8v-pauta">2. Pauta</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 1: Pauta da visão geral, na ordem das entregas</caption>
+                    <thead><tr><th>Artefato</th><th>O que o autor apresenta</th><th>Entrega</th><th>Itens da lista que o inspetor usa</th></tr></thead>
+                    <tbody>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-01">AR-01</a></td><td>Ferramentas do Projeto (planejamento do projeto)</td><td>Entrega 1</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=87" target="_blank" rel="noopener">Item 81</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=100" target="_blank" rel="noopener">Item 94</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-02">AR-02</a></td><td>Perfil 9 (Administrador)</td><td>Entrega 2</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=10" target="_blank" rel="noopener">Item 1</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=11" target="_blank" rel="noopener">Item 2</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=12" target="_blank" rel="noopener">Item 3</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=14" target="_blank" rel="noopener">Item 5</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-03">AR-03</a></td><td>Persona Helena Duarte e a sua entrada no elenco</td><td>Entrega 2</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=21" target="_blank" rel="noopener">Item 13</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=22" target="_blank" rel="noopener">Item 14</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=23" target="_blank" rel="noopener">Item 15</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=25" target="_blank" rel="noopener">Item 17</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=29" target="_blank" rel="noopener">Item 21</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-04">AR-04</a></td><td>Cenário 8 (Helena: “Nova matriz, novo semestre”)</td><td>Entrega 2</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=30" target="_blank" rel="noopener">Item 22</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=31" target="_blank" rel="noopener">Item 23</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=33" target="_blank" rel="noopener">Item 25</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=35" target="_blank" rel="noopener">Item 27</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-05">AR-05</a></td><td>HTA da TAR-03, da TAR-04 e da TAR-11</td><td>Entrega 2</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=39" target="_blank" rel="noopener">Item 32</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=40" target="_blank" rel="noopener">Item 33</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=41" target="_blank" rel="noopener">Item 34</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=42" target="_blank" rel="noopener">Item 35</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=45" target="_blank" rel="noopener">Item 38</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-06">AR-06</a></td><td>Planejamento do relato dos resultados do storyboard e da HTA e CTT (5 páginas)</td><td>Entrega 4</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=80" target="_blank" rel="noopener">Item 74</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=81" target="_blank" rel="noopener">Item 75</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=82" target="_blank" rel="noopener">Item 76</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=92" target="_blank" rel="noopener">Item 86</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-07">AR-07</a></td><td>Storyboards do Simulador de IRA e do Street View</td><td>Entrega 5</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=57" target="_blank" rel="noopener">Item 50</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=60" target="_blank" rel="noopener">Item 53</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=62" target="_blank" rel="noopener">Item 56</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=64" target="_blank" rel="noopener">Item 58</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=66" target="_blank" rel="noopener">Item 60</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=67" target="_blank" rel="noopener">Item 61</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=71" target="_blank" rel="noopener">Item 65</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-08">AR-08</a></td><td>HTA e CTT do Simulador de IRA e do Street View</td><td>Entrega 5</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=43" target="_blank" rel="noopener">Item 36</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=44" target="_blank" rel="noopener">Item 37</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=46" target="_blank" rel="noopener">Item 39</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=47" target="_blank" rel="noopener">Item 40</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=49" target="_blank" rel="noopener">Item 42</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-09">AR-09</a></td><td>Planejamento e relato da avaliação do storyboard e da análise de tarefas</td><td>Entrega 5</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=18" target="_blank" rel="noopener">Item 10</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=99" target="_blank" rel="noopener">Item 93</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=101" target="_blank" rel="noopener">Item 95</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=102" target="_blank" rel="noopener">Item 96</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=104" target="_blank" rel="noopener">Item 98</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-10">AR-10</a></td><td>Planejamento da avaliação do protótipo de papel e do seu relato</td><td>Entrega 5</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=15" target="_blank" rel="noopener">Item 6</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=77" target="_blank" rel="noopener">Item 71</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=78" target="_blank" rel="noopener">Item 72</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=109" target="_blank" rel="noopener">Item 103</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=110" target="_blank" rel="noopener">Item 104</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-11">AR-11</a></td><td>Protótipo de papel do Street View e relato da sua avaliação</td><td>Entrega 6</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=15" target="_blank" rel="noopener">Item 7</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=72" target="_blank" rel="noopener">Item 66</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=74" target="_blank" rel="noopener">Item 68</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=107" target="_blank" rel="noopener">Item 101</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=108" target="_blank" rel="noopener">Item 102</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-12">AR-12</a></td><td>Planejamento da avaliação do protótipo de alta fidelidade e do seu relato</td><td>Entrega 6</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=88" target="_blank" rel="noopener">Item 82</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=90" target="_blank" rel="noopener">Item 84</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=91" target="_blank" rel="noopener">Item 85</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=95" target="_blank" rel="noopener">Item 89</a></td></tr>
+                        <tr><td><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-13">AR-13</a></td><td>Protótipo de alta fidelidade do Street View, planejamento ajustado e relato dos resultados</td><td>Entrega 7</td><td><a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=93" target="_blank" rel="noopener">Item 87</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=94" target="_blank" rel="noopener">Item 88</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=97" target="_blank" rel="noopener">Item 91</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=105" target="_blank" rel="noopener">Item 99</a>, <a class="code-ref" href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf#page=111" target="_blank" rel="noopener">Item 105</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026). Os itens mostrados ao autor são os da Tabela 3 do <a href="entrega8_insp-v-planejamento.html#e8p-artefatos">planejamento</a> (uso da lista na apresentação: seção 1 da <a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf" target="_blank" rel="noopener">Lista de verificação geral dos artefatos de IHC</a>).</p>
+
+            <h3 class="doc-subsection" id="e8v-perguntas">3. Perguntas de contexto para o autor</h3>
+            <p class="doc-text">Estas perguntas não discutem as discrepâncias, que ficam para a reunião; servem só para o inspetor entender o contexto de cada artefato:</p>
+            <ul class="doc-list">
+                <li><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-01">AR-01</a>: em que página ficaram registrados os avaliadores e as demais questões práticas do projeto?</li>
+                <li><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-05">AR-05</a> e <a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-08">AR-08</a>: por que as entradas e o feedback aparecem na HTA da Entrega 5, e não na da Entrega 2?</li>
+                <li><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-06">AR-06</a>: por que o planejamento está dividido entre o documento do Gerenciador de Faltas e as páginas individuais?</li>
+                <li><a class="code-ref" href="entrega8_insp-v-planejamento.html#ar-11">AR-11</a>: o que foi observado nas sessões que levou a registrar que não houve problema relevante?</li>
+            </ul>
+
+            <h3 class="doc-subsection" id="e8v-registro">4. Registro da visão geral</h3>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 2: Registro da reunião de visão geral</caption>
+                    <thead><tr><th>Campo</th><th>Registro</th></tr></thead>
+                    <tbody>
+                        <tr><td>Data e horário</td><td>22/11/2026, no mesmo dia da preparação (inspeção); horário não registrado</td></tr>
+                        <tr><td>Local ou plataforma</td><td>Google Meet (remoto)</td></tr>
+                        <tr><td>Participantes</td><td>Matheus do Vale Lameira (autor), Victor Andreozzi de La Rocque Couto (inspetor) e Felipe Lopes Pedroza (moderador)</td></tr>
+                        <tr><td>Duração (20 a 30 minutos)</td><td>Não registrada</td></tr>
+                        <tr><td>Vídeo da reunião</td><td>Sem gravação</td></tr>
+                        <tr><td>Esclarecimentos do autor</td><td>Não registrados por escrito</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Victor Andreozzi de La Rocque Couto (2026).</p>
+
+            <h3 class="doc-subsection" id="e8v-referencias">5. Referências</h3>
+            <ul class="doc-list" style="list-style: none; padding-left: 0;">
+                <li>BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. <em>Interação Humano-Computador</em>. Rio de Janeiro: Elsevier / Campus, 2010.</li>
+                <li>BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da; SILVEIRA, Milene Selbach; GASPARINI, Isabela; DARIN, Ticianne; BARBOSA, Gabriel Diniz Junqueira. <em>Interação Humano-Computador e Experiência do Usuário</em>. 1. ed. Rio de Janeiro: Autopublicação, 2021.</li>
+                <li>DOOLAN, E. P. Experience with Fagan’s Inspection Method. <em>Software: Practice and Experience</em>, v. 22, n. 2, p. 173–182, 1992.</li>
+                <li>FAGAN, M. E. Design and Code Inspections to Reduce Errors in Program Development. <em>IBM Systems Journal</em>, v. 15, n. 3, p. 182–211, 1976 (citado por Kalinowski e Spínola).</li>
+                <li>KALINOWSKI, Marcos; SPÍNOLA, Rodrigo Oliveira. Introdução à Inspeção de Software. <em>Engenharia de Software Magazine</em>, ed. 01, p. 68–74.</li>
+                <li>SERRANO, Milene; SERRANO, Maurício. <em>Requisitos – Aula 23: verificação e validação</em>. Material da disciplina, Universidade de Brasília, 2026.</li>
+                <li>GRUPO 02. <em>Lista de verificação geral dos artefatos de IHC: inspeção de artefatos pelo método de Fagan</em>. Universidade de Brasília, 2026.</li>
+            </ul>
+
+<div class="doc-history">
+<section class="section-container" style="max-width: 1000px; margin: 3rem auto 0; padding: 0 1rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; font-weight: 400; text-align: left;">Histórico de versão</h2>
+            <div style="overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; background: #000000;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Versão</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Data</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Descrição</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Autor(es)</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Revisor(es)</th>
+                            <th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Declaração de ferramenta de IA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.0</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">22/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Pauta da visão geral dos artefatos AR-01 a AR-13, perguntas de contexto ao autor e registro da reunião a preencher</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">A definir (validação do moderador, Felipe Lopes Pedroza, pendente)</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): divisão dos itens por entrega, página de registro das respostas e redação das tabelas a partir das respostas e da transcrição do inspetor; as respostas são do inspetor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.1</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">27/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Atualização para a versão publicada da inspeção: revisor (Felipe Lopes Pedroza), vídeos da inspeção em duas partes, retirada das marcações de tempo do vídeo anterior e registro das etapas não realizadas nesta entrega</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): atualização das páginas para a versão publicada da inspeção; o conteúdo e as respostas são do inspetor</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.2</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">28/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Inclusão, no menu lateral, do link para o documento do grupo da Entrega 8; mudança só no menu</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): inclusão do link no menu lateral; sem alteração do conteúdo</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.3</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Registro da visão geral: realizada em 22/11/2026, no mesmo dia da preparação, pelo Google Meet, sem gravação</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): atualização do registro a partir das informações do autor; sem alteração das respostas da inspeção</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.4</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Felipe Lopes Pedroza (moderador) incluído nos participantes da visão geral; reunião de inspeção registrada em 22/11/2026 na nota das etapas</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): atualização do registro a partir das informações do autor; sem alteração das respostas da inspeção</td>
+                        </tr>
+                    <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.5</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Menu lateral atualizado com a versão mais recente do documento do grupo (abas de Matheus em inspecao8.html)</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): atualização do menu lateral; sem alteração do conteúdo desta página</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+                </div>
+                <nav class="doc-prevnext" aria-label="Navegação entre artefatos">
+                    <a class="prev" href="entrega8_insp-v-planejamento.html"><span>← Anterior</span>1. Planejamento da inspeção</a>
+                    <a class="next" href="entrega8_insp-v-preparacao.html"><span>Próximo →</span>3. Preparação (lista de verificação aplicada)</a>
+                </nav>
+            </article>
+                <nav class="doc-toc" aria-label="Índice desta página">
+                    <p class="doc-toc-title">Índice</p>
+                    <ul id="docTocList"></ul>
+                </nav>
+        </div>
+    </main>
+
+    <footer class="footer-institutional">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="color: #fafafa; margin-bottom: 1rem;">IHC - Grupo 2</h3>
+            <p style="color: #a1a1aa; line-height: 1.6; margin-bottom: 2rem;">
+                Desenvolvido para acompanhar a documentação e o versionamento dos artefatos produzidos ao longo da disciplina.
+            </p>
+            <div style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: #71717a; font-size: 0.85rem;">
+                Universidade de Brasília (UnB) &copy; 2026<br>Equipe: darkymeubem, delvale412, felipelp2910, joaopedrosilveira, rafaelbdmelo, tiago.nepo21, wandawright
+            </div>
+        </div>
+    </footer>
+        </div> <!-- fim main-wrapper -->
+    </div> <!-- fim app-layout -->
+
+    <script src="js/components/highContrastBtn.js"></script>
+    <script src="js/components/botaoTamanhoFonte.js"></script>
+    <script src="js/components/docToc.js"></script>
+    <script src="js/components/youHere.js"></script>
+</body>
+</html>
