@@ -201,7 +201,7 @@
 <h1 id="cenarios" class="doc-title doc-page-title">7. Cenários</h1>
             <h3 class="doc-subsection" id="introducao-cenarios">Introdução</h3>
             <p class="doc-text">Esta seção traz os cenários das personas, narrativas de contexto no sentido do passo 4 do capítulo 6 de Cooper, Reimann e Cronin (2007, p. 119–122). Cada cenário conta um dia na vida de uma persona usando o produto ideal, sem descrever botões, e termina com os requisitos que ele revela, ligados às tarefas da <a href="entrega2_tarefas.html">Seção 8</a>.</p>
-            <p class="doc-text">Os cenários são narrativas de contexto, no sentido do passo 4 do capítulo 6 de Cooper (p. 119–122): contam um dia na vida da persona usando o produto ideal, sem descrever botões. Cada um termina com os requisitos que revela, que alimentam a análise de tarefas (Seção 8).</p>
+            
             <h3 class="doc-subsection">Cenário 1 — Larissa: “Depois da reprovação”</h3>
             <p class="doc-text">É terça-feira, 18h40, e Larissa está no ônibus voltando do Gama. O resultado final de Cálculo 2 saiu à tarde: reprovada. Ela abre o NoFluxo no celular, baixa o histórico atualizado do SIGAA e faz o upload. O fluxograma recarrega e Cálculo 2 aparece marcado como pendente; as três disciplinas que dependem dela ficam destacadas como bloqueadas, com uma linha ligando cada uma ao pré-requisito. Ainda no ônibus, pergunta à Darcy: "se eu refizer Cálculo 2 no próximo semestre, em quando eu formo?". A Darcy responde com um plano de semestres calculado pelo planejador, explicando em linguagem simples por que Métodos Numéricos foi para o semestre seguinte, e mostra que a formatura passa de 10 para 11 semestres. Larissa pergunta se existe algum jeito de manter os 10. A Darcy mostra que, se ela cursar uma optativa no verão, o plano volta a fechar em 10 semestres. Na semana de matrícula, ela abre o montador de grade, escolhe Cálculo 2 como disciplina essencial e deixa o sistema completar o restante sem choque de horário.</p>
             <p class="doc-text scenario-req"><strong>Requisitos revelados:</strong> o upload de histórico precisa funcionar bem no celular; bloqueios e dependências precisam ser visíveis sem abrir menus; a Darcy precisa explicar o porquê das decisões do planejador; o plano precisa ser recalculado a cada novo histórico; o montador precisa aceitar uma disciplina que nunca pode ser cortada; a simulação precisa mostrar também o efeito no IRA.</p>
@@ -209,7 +209,7 @@
             <p class="doc-text">Faltam dois dias para a matrícula abrir e Bruna abre o NoFluxo rapidamente entre uma aula e outra. O fluxograma mostra tudo em dia, sem nenhum bloqueio destacado. Ela confere as duas disciplinas do próximo semestre, vê que os pré-requisitos já estão cumpridos e fecha o app em menos de um minuto, tranquila.</p>
             <p class="doc-text scenario-req"><strong>Requisitos revelados:</strong> estado "sem pendências" precisa ser tão claro e rápido de confirmar quanto um bloqueio; a persona regular não deve precisar interagir com a Darcy para se sentir segura.</p>
             <h3 class="doc-subsection">Cenário 3 — Caio: “Primeira semana”</h3>
-            <p class="doc-text">Caio está na biblioteca central no terceiro dia de aula, com a sensação de que todo mundo sabe algo que ele não sabe. Abre o NoFluxo, escolhe o curso e vê o fluxograma com oito colunas de semestres. Toca em uma disciplina do 2º semestre e aparece a explicação de que ela tem um pré-requisito do 1º. Toca em "optativa" e recebe uma explicação curta do termo. Pergunta à Darcy "o que é módulo livre" e recebe a resposta em duas frases, com um exemplo do próprio curso.</p>
+            <p class="doc-text">Caio está na biblioteca central no terceiro dia de aula, com a sensação de que todo mundo sabe algo que ele não sabe. Ele quer entender o curso antes de ter de perguntar a alguém, por isso decide começar pelo fluxograma e deixar para a Darcy o que a tela não explicar. Abre o NoFluxo, escolhe o curso e vê o fluxograma com oito colunas de semestres. Toca em uma disciplina do 2º semestre e aparece a explicação de que ela tem um pré-requisito do 1º. Toca em "optativa" e recebe uma explicação curta do termo. Pergunta à Darcy "o que é módulo livre" e recebe a resposta em duas frases, com um exemplo do próprio curso. Ao guardar o celular, Caio avalia que entendeu o termo sem precisar expor a dúvida a um colega e se sente menos perdido.</p>
             <p class="doc-text scenario-req"><strong>Requisitos revelados:</strong> glossário acessível no próprio fluxograma; fluxograma consultável mesmo sem histórico enviado; respostas curtas da Darcy, sem jargão, inclusive para dúvidas simples.</p>
             <h3 class="doc-subsection">Cenário 4 — Yasmin: “Adiantar sem travar”</h3>
             <p class="doc-text">Yasmin quer se matricular numa disciplina do 5º semestre estando ainda no 3º. Abre o fluxograma, toca na disciplina e vê que os pré-requisitos dela já foram cumpridos, mas que existe um correquisito do 4º semestre que ela ainda não cursou. Pergunta à Darcy se dá para cursar as duas juntas neste período. A Darcy confirma que sim, porque correquisito pode ser cursado simultaneamente, e mostra como isso afeta o restante do plano.</p>
@@ -224,8 +224,60 @@
             <p class="doc-text">Diego abre o NoFluxo no computador de casa no início do último semestre previsto. O fluxograma mostra quatro disciplinas pendentes. Ele pergunta à Darcy se isso é tudo que falta para formar, e ela responde que, além das disciplinas, o sistema tem registro de que o estágio ainda não foi concluído, mas não tem informação sobre o TCC nem sobre atividades complementares. Diego confirma manualmente que o TCC está em andamento com um orientador. Monta a grade do semestre encaixando as quatro disciplinas sem choque de horário.</p>
             <p class="doc-text scenario-req"><strong>Requisitos revelados:</strong> distinção entre pendências que o sistema consegue verificar automaticamente (disciplinas, estágio via histórico) e as que dependem de confirmação manual (TCC, atividades complementares); um lugar único para ver todos os requisitos de conclusão, não só disciplinas.</p>
             <h3 class="doc-subsection">Cenário 8 — Helena: “Nova matriz, novo semestre”</h3>
-            <p class="doc-text">É segunda-feira, 10h, primeira semana do semestre, e a coordenação de Engenharia de Software publicou uma nova versão do projeto pedagógico: duas disciplinas mudam de semestre e um pré-requisito é trocado. Helena abre a interface administrativa no computador do laboratório, busca o curso e abre a matriz vigente, que mostra a versão atual, a data da última alteração e quem a fez. Edita as duas disciplinas e o pré-requisito; o sistema avisa que um dos códigos digitados não existe, e ela corrige. Ao cadastrar a equivalência da disciplina que mudou de nome, anexa a referência da resolução da coordenação. Antes de publicar, abre a prévia de impacto: 212 estudantes teriam o fluxograma alterado. Abre o fluxograma de um estudante de exemplo, antes e depois, lado a lado, e vê que uma disciplina que deveria continuar liberada passou a aparecer bloqueada. Volta à edição, corrige o pré-requisito e confere de novo. Só então publica, e o sistema avisa os estudantes afetados na próxima vez que entrarem. No fim da tarde, abre a lista de históricos que o sistema não conseguiu ler, vê que três falharam por causa da matriz antiga e os reprocessa.</p>
+            <p class="doc-text">É segunda-feira, 10h, primeira semana do semestre, e a coordenação de Engenharia de Software publicou uma nova versão do projeto pedagógico: duas disciplinas mudam de semestre e um pré-requisito é trocado. Helena precisa que o fluxograma reflita a nova versão antes que os estudantes planejem o semestre com dados antigos; por isso decide editar, conferir o efeito e só então publicar. Helena abre a interface administrativa no computador do laboratório, busca o curso e abre a matriz vigente, que mostra a versão atual, a data da última alteração e quem a fez. Edita as duas disciplinas e o pré-requisito; o sistema avisa que um dos códigos digitados não existe, e ela corrige. Ao cadastrar a equivalência da disciplina que mudou de nome, anexa a referência da resolução da coordenação. Antes de publicar, abre a prévia de impacto: 212 estudantes teriam o fluxograma alterado. Abre o fluxograma de um estudante de exemplo, antes e depois, lado a lado, e vê que uma disciplina que deveria continuar liberada passou a aparecer bloqueada. Volta à edição, corrige o pré-requisito e confere de novo. Só então publica, e o sistema avisa os estudantes afetados na próxima vez que entrarem. No fim da tarde, abre a lista de históricos que o sistema não conseguiu ler, vê que três falharam por causa da matriz antiga e os reprocessa. Ao fechar o computador, avalia que a matriz publicada corresponde à nova versão e que a plataforma voltou a ficar sob controle.</p>
             <p class="doc-text scenario-req"><strong>Requisitos revelados:</strong> matriz com rascunho e publicação separados e com a versão vigente visível; validação dos códigos e dos pré-requisitos durante a edição; equivalência com a fonte registrada; prévia do impacto com a contagem de estudantes afetados e a comparação antes e depois de um fluxograma de exemplo; publicação reversível; aviso aos estudantes afetados; fila de históricos com falha e reprocessamento.</p>
+            <h3 class="doc-subsection" id="cenarios-identificacao">Identificação dos Cenários 3 e 8 e cobertura do conjunto (complemento do autor, 30/11/2026)</h3>
+            <p class="doc-text">As narrativas dos Cenários 3 e 8, de Matheus, receberam em 30/11/2026 frases sobre objetivo, planejamento e avaliação. A Tabela 48 identifica o tipo, os componentes (Barbosa e Silva, 2010, p. 183) e os sete elementos de cada um (p. 183 e 184). O tipo segue o design baseado em cenários (p. 113 e 114); nesta etapa, os cenários servem para revelar requisitos.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 48: Identificação e elementos dos Cenários 3 e 8</caption>
+                    <thead><tr><th>Componente</th><th>Cenário 3</th><th>Cenário 8</th></tr></thead>
+                    <tbody>
+                        <tr><td class="td-strong">Título</td><td>“Primeira semana”</td><td>“Nova matriz, novo semestre”</td></tr>
+                        <tr><td class="td-strong">Tipo</td><td>Cenário de informação, de design: narra a atividade com o produto ideal e as informações que o sistema dá, sem especificar a interface</td><td>Cenário de informação, de design: narra a atividade com o produto ideal e as informações que o sistema dá, sem especificar a interface</td></tr>
+                        <tr><td class="td-strong">Atores e características</td><td>Caio Ferreira (ator principal): 18 anos, calouro, vergonha de perguntar. A Darcy responde às perguntas.</td><td>Helena Duarte (ator principal): 24 anos, mantém a plataforma, usuária avançada. Coordenação do curso (publica o projeto pedagógico) e estudantes afetados.</td></tr>
+                        <tr><td class="td-strong">Situação inicial</td><td>Terceiro dia de aula, na biblioteca central, sem entender termos do curso</td><td>Segunda-feira, 10h, primeira semana, nova versão do projeto pedagógico publicada</td></tr>
+                        <tr><td class="td-strong">Ambiente ou contexto</td><td>Biblioteca central, celular</td><td>Laboratório, computador, interface administrativa</td></tr>
+                        <tr><td class="td-strong">Objetivo</td><td>Entender o curso e os termos sem se expor</td><td>Fazer a matriz vigente refletir a nova versão, sem erro</td></tr>
+                        <tr><td class="td-strong">Planejamento</td><td>Começar pelo fluxograma e perguntar à Darcy o que a tela não explicar</td><td>Editar, conferir o efeito e só então publicar</td></tr>
+                        <tr><td class="td-strong">Ações</td><td>Abre o NoFluxo, escolhe o curso, toca em disciplina e termo, pergunta à Darcy</td><td>Busca o curso, edita, cadastra a equivalência, abre a prévia, compara um exemplo, publica e reprocessa históricos</td></tr>
+                        <tr><td class="td-strong">Eventos</td><td>Aparecem as explicações; a Darcy responde com exemplo do curso</td><td>Aviso de código inexistente; 212 estudantes afetados; disciplina bloqueada indevidamente; aviso aos estudantes; três históricos com falha</td></tr>
+                        <tr><td class="td-strong">Avaliação</td><td>Entendeu o termo e se sente menos perdido</td><td>Percebe o bloqueio indevido, corrige e julga a matriz publicada correta</td></tr>
+                        <tr><td class="td-strong">Exceções</td><td>Nenhuma</td><td>Erro de digitação, efeito inesperado e falha de importação</td></tr>
+                        <tr><td class="td-strong">Cenários relacionados</td><td>Cenário 4 (distinção entre pré-requisito e correquisito)</td><td>Cenários 5 e 6 (matriz e equivalências vistas pelo estudante)</td></tr>
+                        <tr><td class="td-strong">Tarefa analisada</td><td><a href="entrega2_tarefas.html#tar-03">TAR-03</a></td><td><a href="entrega2_tarefas.html#tar-11">TAR-11</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Matheus do Vale Lameira (2026), complemento de 30/11/2026 redigido com apoio de IA (Claude), a validar pelo autor.</p>
+            <p class="doc-text">A Tabela 49 confere o conjunto dos oito cenários nos cinco tópicos de Cooper para representatividade (Barbosa e Silva, 2010, p. 188 e 189).</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 49: Cobertura dos cinco tópicos de Cooper pelo conjunto de cenários</caption>
+                    <thead><tr><th>Tópico</th><th>Cenários</th><th>Lacuna ou observação</th></tr></thead>
+                    <tbody>
+                        <tr><td class="td-strong">Ciclo de vida do processo</td><td>Ingresso (3), antes da matrícula (2), depois do resultado (1), adiantamento (4), retorno (5), mudança e mobilidade (6), conclusão (7), manutenção da matriz (8)</td><td>Cobre do ingresso à conclusão e a manutenção dos dados.</td></tr>
+                        <tr><td class="td-strong">Segmentos de público</td><td>Perfis 1 (cenário 3), 2 (2), 3 (1), 4 (4), 5 (5), 6 e 7 (6), 8 (7) e 9 (8)</td><td>Os nove perfis aparecem; acessibilidade para pessoas com deficiência segue em aberto (Seção 9).</td></tr>
+                        <tr><td class="td-strong">Funções do produto</td><td>Envio de histórico (1, 5), fluxograma (1 a 8), Darcy (1, 3 a 7), montador de grade (1, 7), simulação de mudança de curso (6), administração (8)</td><td>A simulação do IRA aparece só como requisito do Cenário 1, sem narrativa própria.</td></tr>
+                        <tr><td class="td-strong">Variantes de uma situação de tarefa</td><td>Histórico atual com reprovação (1) e histórico antigo de outra matriz (5); fluxo sem pendência (2) e com bloqueio (1)</td><td>Há variantes para a leitura do histórico.</td></tr>
+                        <tr><td class="td-strong">Métodos para realizar uma tarefa</td><td>Tocar no termo ou perguntar à Darcy (3); replanejar com a Darcy e montar a grade (1)</td><td>Os demais cenários seguem um método.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Matheus do Vale Lameira (2026), complemento de 30/11/2026 redigido com apoio de IA (Claude), a validar pelo autor.</p>
+            <p class="doc-text">A Tabela 50 classifica os cenários pela frequência de uso derivada das narrativas. A ordem de elaboração e o critério de prioridade não foram registrados (Barbosa e Silva, 2010, p. 189).</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption>Tabela 50: Frequência de uso das situações narradas</caption>
+                    <thead><tr><th>Frequência</th><th>Cenários</th><th>Motivo</th></tr></thead>
+                    <tbody>
+                        <tr><td class="td-strong">Recorrente, a cada período de matrícula (prioridade maior)</td><td>1, 2, 4</td><td>Confirmar a situação, replanejar e montar a grade voltam a cada semestre.</td></tr>
+                        <tr><td class="td-strong">Eventual ou ligada a um momento do curso</td><td>3, 6, 7, 8</td><td>Primeira semana, mudança de curso, último semestre e mudança de matriz.</td></tr>
+                        <tr><td class="td-strong">Rara</td><td>5</td><td>Retorno após desligamento.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Matheus do Vale Lameira (2026), complemento de 30/11/2026 redigido com apoio de IA (Claude), a validar pelo autor.</p>
             <p class="doc-text">A Tabela 9 registra a contribuição de cada integrante e das ferramentas de IA nesta seção.</p>
             <div class="table-wrapper">
                 <table class="table-standard">
@@ -233,9 +285,9 @@
                     <thead><tr><th>Membro</th><th>Contribuição</th></tr></thead>
                     <tbody>
                         <tr><td class="td-strong">Felipe Lopes Pedroza</td><td>Redação dos sete cenários e dos requisitos revelados em cada um.</td></tr>
-                        <tr><td class="td-strong">Matheus do Vale Lameira</td><td>Redação dos sete cenários e dos requisitos revelados em cada um.</td></tr>
+                        <tr><td class="td-strong">Matheus do Vale Lameira</td><td>Redação dos sete cenários e dos requisitos revelados em cada um; Cenário 8. Complemento de 30/11/2026: Cenários 3 e 8 e Tabelas 48 a 50.</td></tr>
                         <tr><td class="td-strong">Victor Andreozzi de La Rocque Couto</td><td>Redação dos sete cenários e dos requisitos revelados em cada um.</td></tr>
-                        <tr><td class="td-strong">Claude</td><td>Rascunho do Cenário 8 (Helena, Administrador) e de seus requisitos revelados, a validar pelos integrantes.</td></tr>
+                        <tr><td class="td-strong">Claude</td><td>Rascunho do Cenário 8 (Helena, Administrador) e de seus requisitos revelados, a validar pelos integrantes. Em 30/11/2026, redação das frases acrescentadas aos Cenários 3 e 8 e das Tabelas 48 a 50, a validar pelo autor.</td></tr>
                         <tr><td class="td-strong">Claude e Gemini</td><td>Estruturação do formato narrativo dos cenários (passo 4 de Cooper) e da lista de requisitos revelados ao final de cada um, ligando-os às tarefas da Seção 8.</td></tr>
                     </tbody>
                 </table>
@@ -246,6 +298,7 @@
             <h3 class="doc-subsection" id="referencias-cenarios">Referências</h3>
             <ul class="doc-list" style="list-style: none; padding-left: 0;">
                 <li>COOPER, A.; REIMANN, R.; CRONIN, D. <em>About Face 3</em>: The Essentials of Interaction Design. Indianapolis: Wiley, 2007. Capítulo 6, passo 4 (p. 119–122).</li>
+                <li>BARBOSA, S. D. J.; SILVA, B. S. <em>Interação Humano-Computador</em>. Rio de Janeiro: Elsevier, 2010. P. 113, 114 e 183 a 189.</li>
             </ul>
 
 <div class="doc-history">
@@ -353,6 +406,13 @@
                             <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Correção do Cenário 6 (Talita): inclusão do ambiente (quando e onde) e da avaliação da persona sobre o resultado, como pediu a discrepância DI-03 da <a href="docs/Grupo2InspecaoArtefatosVictorPorFelipe.pdf" target="_blank" rel="noopener">inspeção de Felipe</a> (Entrega 8); a sequência de ações e eventos não mudou</td>
                             <td style="padding: 1.5rem 1rem; color: #ef4444;">Victor Andreozzi de La Rocque Couto</td>
                             <td style="padding: 1.5rem 1rem; color: #ef4444;">Felipe Lopes Pedroza</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">1.13</td>
+                            <td style="padding: 1.5rem 1rem; color: #a1a1aa;">30/11/2026</td>
+                            <td style="padding: 1.5rem 1rem; color: #e4e4e7;">Itens 22 a 31 da lista de 105 itens: objetivo, planejamento e avaliação nos Cenários 3 e 8, tipo e componentes, cobertura do conjunto e frequência de uso (verificação com apoio do Claude, a validar pelo autor)</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">Matheus do Vale Lameira</td>
+                            <td style="padding: 1.5rem 1rem; color: #ef4444;">A definir (validação pendente)</td>
                         </tr>
                     </tbody>
                 </table>
