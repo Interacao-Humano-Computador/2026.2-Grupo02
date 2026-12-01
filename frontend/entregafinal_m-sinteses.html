@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Tabelas-síntese: ferramentas, técnicas, artefatos, avaliações e vídeos | Entrega Final, Matheus do Vale Lameira | IHC Grupo 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .landing-body {
+            background: #000000;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(216, 180, 254, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #fafafa;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; align-items: center; }
+        .navbar-links a { color: #a1a1aa; text-decoration: none; transition: color 0.3s; }
+        .navbar-links a:hover { color: #a855f7; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #a855f7 0%, #d8b4fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .section-container { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; width: 100%; }
+
+        .footer-institutional { padding: 4rem 2rem; text-align: center; background: #000000; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto; }
+
+        .doc-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(9, 9, 11, 0.4); font-size: 0.9rem; margin-bottom: 3rem; border-radius: 8px; }
+        .doc-nav a { color: #a1a1aa; font-weight: 500; text-decoration: none; transition: color 0.3s; }
+        .doc-nav a:hover { color: #a855f7; }
+        
+        .header-info { background: rgba(9, 9, 11, 0.6); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 2.5rem; color: #a1a1aa; font-size: 0.95rem; line-height: 1.8; }
+        .header-info strong { color: #fafafa; }
+        .header-info a { color: #a855f7; text-decoration: none; }
+        .header-info a:hover { text-decoration: underline; }
+
+        h1.doc-title { font-size: 2.5rem; border-bottom: 1px solid rgba(168, 85, 247, 0.3); padding-bottom: 1rem; margin-bottom: 2rem; color: #fafafa; }
+        h2.doc-section { font-size: 1.75rem; color: #a855f7; margin-top: 3rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem; margin-bottom: 1.5rem; font-weight: 600; }
+        
+        p.doc-text, ul.doc-list li { font-size: 1rem; color: #e4e4e7; line-height: 1.8; margin-bottom: 1.25rem; }
+        ul.doc-list { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+
+        .table-wrapper { overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: #000000; margin-bottom: 2.5rem; }
+        .table-standard { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+        .table-standard th { padding: 1.25rem 1rem; font-weight: 700; color: #fafafa; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .table-standard td { padding: 1.25rem 1rem; color: #a1a1aa; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .table-standard tr:last-child td { border-bottom: none; }
+        .table-header-highlight { background: rgba(168, 85, 247, 0.1); color: #d8b4fe !important; text-align: center; }
+    
+        .doc-subsection { font-size: 1.25rem; color: #fafafa; margin-top: 2rem; margin-bottom: 1rem; font-weight: 600; }
+        .doc-h4 { font-size: 1.05rem; color: #d8b4fe; margin: 1.75rem 0 0.75rem; font-weight: 600; }
+        .doc-source { font-size: 0.85rem; color: #a1a1aa; text-align: center; margin: -1.75rem 0 2.5rem; }
+        .table-standard caption { caption-side: top; text-align: left; padding: 1rem; color: #a1a1aa; font-style: italic; font-size: 0.9rem; }
+        .table-standard td.td-strong { color: #fafafa; }
+        .table-hta { font-size: 0.85rem; min-width: 720px; }
+        @media (max-width: 600px) { .table-hta td, .table-hta th { padding: 0.75rem 0.6rem; } }
+        .table-standard caption { position: sticky; left: 0; max-width: calc(100vw - 4rem); white-space: normal; }
+        .table-hta td { vertical-align: top; }
+        .table-hta tr.tr-main td { color: #e4e4e7; background: rgba(168, 85, 247, 0.05); }
+        .table-standard a { color: #d8b4fe; }
+
+        .persona-card { border: 1px solid rgba(255,255,255,0.08); border-left: 4px solid #a855f7; border-radius: 8px; padding: 0.5rem 1.5rem 1rem; margin-bottom: 2rem; background: rgba(9, 9, 11, 0.4); }
+        .persona-tag { font-weight: 400; color: #a1a1aa; font-size: 1rem; }
+        .persona-quote { font-style: italic; color: #d8b4fe; margin: 0 0 1rem; padding-left: 1rem; border-left: 2px solid rgba(168, 85, 247, 0.4); }
+        .persona-list dt { font-weight: 700; color: #fafafa; margin-top: 0.75rem; }
+        .persona-list dd { color: #e4e4e7; line-height: 1.7; margin: 0.25rem 0 0; }
+        .scenario-req { border-left: 3px solid #a855f7; padding-left: 1rem; }
+
+        .doc-figure { margin: 0 0 2.5rem; }
+        .doc-figure figcaption { text-align: center; font-weight: 700; color: #fafafa; margin-bottom: 1rem; }
+        .doc-figure .doc-source { margin: 1rem 0 0; }
+        .hta-tree { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; overflow-x: auto; padding: 1rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; }
+        .hta-node { border: 1px solid #52525b; border-radius: 8px; padding: 0.6rem 0.8rem; background: #18181b; text-align: center; }
+        .hta-root { max-width: 560px; background: rgba(168, 85, 247, 0.12); border-color: #a855f7; }
+        .hta-title { display: block; font-weight: 700; color: #fafafa; font-size: 0.85rem; }
+        .hta-plan { display: block; font-style: italic; color: #a1a1aa; font-size: 0.72rem; margin-top: 0.35rem; }
+        .hta-children { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+        .hta-branch { flex: 1 1 170px; max-width: 230px; display: flex; flex-direction: column; gap: 0.5rem; }
+        .hta-ops { list-style: none; padding: 0 0 0 0.75rem; margin: 0; border-left: 2px solid #52525b; display: flex; flex-direction: column; gap: 0.4rem; }
+        .hta-ops li { border: 1px solid #3f3f46; border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.78rem; color: #e4e4e7; background: #09090b; }
+        .ctt-tree, .ctt-tree ul { list-style: disc; padding-left: 1.5rem; }
+        .ctt-tree li { color: #e4e4e7; line-height: 1.8; }
+        .ctt-op { color: #d8b4fe; font-family: 'JetBrains Mono', monospace; }
+        .note-box { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; color: #e4e4e7; line-height: 1.7; }
+
+        body.alto-contraste .persona-card,
+        body.alto-contraste .hta-tree { background: #ffffff !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-node,
+        body.alto-contraste .hta-ops li { background: #f1f3f5 !important; border-color: #000000 !important; }
+        body.alto-contraste .hta-root { background: #e9d5ff !important; }
+        body.alto-contraste .persona-card { border-left-color: #6b21a8 !important; }
+        body.alto-contraste .persona-quote { border-left-color: #000000 !important; }
+        body.alto-contraste .hta-ops { border-left-color: #000000 !important; }
+        body.alto-contraste .persona-quote,
+        body.alto-contraste .doc-h4,
+        body.alto-contraste .ctt-op { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+        body.alto-contraste .table-hta tr.tr-main td { background: #f1f3f5 !important; }
+        body.alto-contraste .note-box { background: #fff7e6 !important; border-color: #000000 !important; }
+        .e8-res { font-weight: 700; white-space: nowrap; }
+        .e8-c { color: #4ade80; }
+        .e8-nc { color: #f87171; }
+        .e8-na { color: #a1a1aa; }
+        .e8-pend { color: #fbbf24; font-weight: 600; }
+        .e8-q { color: #d4d4d8; }
+        body.alto-contraste .e8-c { color: #065f46 !important; }
+        body.alto-contraste .e8-nc { color: #991b1b !important; }
+        body.alto-contraste .e8-na { color: #3f3f46 !important; }
+        body.alto-contraste .e8-pend { color: #92400e !important; }
+        body.alto-contraste .e8-q { color: #18181b !important; }
+    </style>
+    <style>:root { --doc-accent: #a855f7; }</style>
+
+    <style>
+        .table-standard td { vertical-align: top; }
+        .ef-sim { color: #4ade80; font-weight: 700; }
+        .ef-par { color: #fbbf24; font-weight: 700; }
+        body.alto-contraste .ef-sim { color: #065f46 !important; }
+        body.alto-contraste .ef-par { color: #92400e !important; }
+    </style>
+</head>
+<body class="landing-body">
+    
+    <!-- LAYOUT PRINCIPAL COM MENU LATERAL (SIDEBAR) -->
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <a href="index.html" style="text-decoration: none;">
+                        <span class="logo-text" style="color: #fff; text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 20px #a855f7; font-weight: 900; letter-spacing: 1px; font-style: italic;">NOFLX UNB</span>
+                    </a>
+                </div>
+                <button class="sidebar-toggle-close" id="sidebarCloseBtn" aria-label="Fechar Menu">✕</button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-title">Navegação</div>
+                <ul class="sidebar-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="equipe.html">Equipe</a></li>
+                    <li><a href="entregas.html" class="sidebar-btn-outline">Entregas</a></li>
+                    <li><a href="atas.html">Atas</a></li>
+                    <li><a href="planejamento.html">Planejamento</a></li>
+                </ul>
+
+                <div class="sidebar-dashboard-box">
+                    <a href="dashboard.html" class="btn-dashboard">Dashboard ➔</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-accessibility">
+                    <button id="btnContraste" class="btn-contraste-icon" aria-label="Alternar Alto Contraste" title="Alternar Alto Contraste"></button>
+                </div>
+            </div>
+        </aside>
+
+        <button class="sidebar-mobile-toggle" id="sidebarOpenBtn" aria-label="Abrir Menu">☰</button>
+
+        <div class="main-wrapper">
+
+
+    <main style="display: flex; flex-direction: column; flex: 1;">
+        <div class="doc-layout">
+                <aside class="doc-stagenav" aria-label="Artefatos desta entrega">
+                    <a class="doc-stagenav-back" href="entregas.html">← Menu de Entregas</a>
+                    <p class="doc-stagenav-title">Entrega Final · Projeto Final da Disciplina</p>
+                    <ul>
+                        <li class="doc-stagenav-group">Documento do grupo</li>
+                        <li><a href="entregafinal.html">Visão geral da Entrega Final</a></li>
+                        <li class="doc-stagenav-group">Partes individuais</li>
+                        <li class="doc-stagenav-pessoa"><details open><summary>Matheus do Vale Lameira</summary>
+                            <ul>
+                                <li><a href="entregafinal_m-visao-geral.html">1. Visão geral, site, ciclo de vida e resultados</a></li>
+                                <li><a href="entregafinal_m-cronograma.html">2. Cronograma planejado e executado</a></li>
+                                <li><a href="entregafinal_m-execucao.html">3. Execução do projeto por etapa do ciclo de vida</a></li>
+                                <li><a href="entregafinal_m-sinteses.html" class="active" aria-current="page">4. Tabelas-síntese: ferramentas, técnicas, artefatos, avaliações e vídeos</a></li>
+                                <li><a href="entregafinal_m-reflexao.html">5. Facilidades, dificuldades e IA generativa</a></li>
+                            </ul></details></li>
+                        <li class="doc-stagenav-pessoa"><details><summary>Victor Andreozzi de La Rocque Couto</summary>
+                            <ul>
+                                <li><a href="entregafinal_v-visao-geral.html">1. Visão geral, site, ciclo de vida e resultados</a></li>
+                                <li><a href="entregafinal_v-cronograma.html">2. Cronograma planejado e executado</a></li>
+                                <li><a href="entregafinal_v-execucao.html">3. Execução do projeto por etapa do ciclo de vida</a></li>
+                                <li><a href="entregafinal_v-sinteses.html">4. Tabelas-síntese</a></li>
+                                <li><a href="entregafinal_v-reflexao.html">5. Facilidades, dificuldades e IA generativa</a></li>
+                            </ul></details></li>
+                        <li class="doc-stagenav-group">Entrega anterior</li>
+                        <li><a href="inspecao8.html">Entrega 8: verificação dos artefatos</a></li>
+                    </ul>
+                </aside>
+            <article class="doc-content">
+                <p class="doc-breadcrumb"><a href="entregas.html">Entregas</a> › <a href="entregafinal.html">Entrega Final</a> › Parte individual de Matheus do Vale Lameira</p>
+            <h1 id="mf-topo" class="doc-title doc-page-title">4. Tabelas-síntese: ferramentas, técnicas, artefatos, avaliações e vídeos</h1>
+            <div class="header-info" style="border-left: 4px solid #a855f7;">
+                <p><strong>Autor:</strong> Matheus do Vale Lameira, matrícula 202070064 · <strong>Revisor:</strong> revisão do autor pendente</p>
+                <p><strong>Entrega:</strong> Projeto Final (parte individual, 30/11/2026) · <strong>Funcionalidades:</strong> Simulador de IRA e Street View · <strong>Tópicos do plano de ensino nesta página:</strong> 6 a 12</p>
+                <p><strong>Outros artefatos desta parte:</strong> <a href="entregafinal_m-visao-geral.html">1. Visão geral, site, ciclo de vida e resultados</a> · <a href="entregafinal_m-cronograma.html">2. Cronograma planejado e executado</a> · <a href="entregafinal_m-execucao.html">3. Execução do projeto por etapa do ciclo de vida</a> · <a href="entregafinal_m-reflexao.html">5. Facilidades, dificuldades e IA generativa</a></p>
+            </div>
+            <h3 class="doc-subsection" id="mf-ferramentas">1. Ferramentas por etapa (tópicos 6 e 11)</h3>
+            <p class="doc-text">O plano de ensino repete este pedido nos tópicos 6 e 11; ele é atendido uma vez, na <a href="#tab-7">Tabela 7</a>.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption><span id="tab-7"></span>Tabela 7: ferramentas que usei e as etapas.</caption>
+                    <thead><tr><th>Ferramenta</th><th>Etapas</th><th>Onde e para quê</th></tr></thead>
+                    <tbody>
+                        <tr><td>Git e GitHub</td><td>1 a 8 e Final</td><td>Versionamento, ramos e pull requests do site</td></tr>
+                        <tr><td>GitHub Pages</td><td>1 a 8 e Final</td><td>Publicação do site, de que fiquei responsável desde a <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20260905_01.pdf" target="_blank" rel="noopener">ata de 05/09</a></td></tr>
+                        <tr><td>HTML, CSS e JavaScript</td><td>1 a 8 e Final</td><td>Páginas do site, menu lateral e protótipo de alta fidelidade</td></tr>
+                        <tr><td>Biblioteca Pannellum</td><td>7</td><td>Quadros 360 do protótipo</td></tr>
+                        <tr><td>Ferramenta própria de colagem de fotos</td><td>7</td><td>Une de 24 a 30 fotos em cada ponto 360</td></tr>
+                        <tr><td>Celular</td><td>5 a 7</td><td>Fotos dos quadros 360 e gravações</td></tr>
+                        <tr><td>Microsoft Teams</td><td>5</td><td>Segunda câmera na gravação da avaliação do storyboard</td></tr>
+                        <tr><td>YouTube</td><td>2 a 8</td><td>Hospedagem dos vídeos</td></tr>
+                        <tr><td>Papel e canetas</td><td>5 e 6</td><td>Storyboard e protótipo de papel</td></tr>
+                        <tr><td>Claude (Anthropic)</td><td>1 a 8 e Final</td><td>Estrutura das páginas, conferências e redação a pedido (<a href="entregafinal_m-reflexao.html#mf-ia">detalhes</a>)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Matheus do Vale Lameira (2026).</p>
+            <h3 class="doc-subsection" id="mf-tecnicas">2. Técnicas e quem as usou (tópico 7)</h3>
+            <p class="doc-text">A <a href="#tab-8">Tabela 8</a> lista as técnicas que usei, com os integrantes que as usaram comigo.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption><span id="tab-8"></span>Tabela 8: técnicas usadas e integrantes que as usaram comigo.</caption>
+                    <thead><tr><th>Técnica</th><th>Entrega</th><th>Integrantes</th><th>Artefato</th></tr></thead>
+                    <tbody>
+                        <tr><td>Inspeção por lista de verificação</td><td>1</td><td>Matheus (verificação registrada na ata de 07/09)</td><td><a href="inspecao1.html">Inspeção da Etapa 1</a></td></tr>
+                        <tr><td>Brainstorming</td><td>2</td><td>Felipe, Matheus e Victor</td><td><a href="entrega2_apendice-a.html">Apêndice A</a></td></tr>
+                        <tr><td>Grupo de foco</td><td>2</td><td>Matheus (parte 2)</td><td><a href="entrega2_apendice-a.html">Apêndice A</a></td></tr>
+                        <tr><td>Entrevista</td><td>2</td><td>Matheus</td><td><a href="entrega2_base.html">Base de dados</a></td></tr>
+                        <tr><td>Perfil de usuário, personas e cenários</td><td>2</td><td>Matheus, em documento do grupo</td><td><a href="entrega2_personas.html">Personas</a></td></tr>
+                        <tr><td>Análise hierárquica de tarefas (HTA)</td><td>2 e 5</td><td>Matheus</td><td><a href="entrega2_tarefas.html">HTA</a></td></tr>
+                        <tr><td>Árvore de tarefas concorrentes (CTT)</td><td>5</td><td>Matheus</td><td><a href="entrega5_relato-m-analise-tarefas.html">HTA e CTT</a></td></tr>
+                        <tr><td>Princípios de projeto e guia de estilo</td><td>3</td><td>Felipe e Matheus</td><td><a href="entrega3_guia.html">Guia</a></td></tr>
+                        <tr><td>Planejamento da avaliação com DECIDE</td><td>4 a 6</td><td>Felipe, Matheus e Victor</td><td><a href="entrega4_storyboard.html">Planejamento</a></td></tr>
+                        <tr><td>Storyboard</td><td>5</td><td>Matheus</td><td><a href="entrega5_relato-m-storyboard.html">Storyboards</a></td></tr>
+                        <tr><td>Entrevista com storyboard e cartões de passos</td><td>5</td><td>Matheus</td><td><a href="entrega5_relato-m-resultados.html">Relato</a></td></tr>
+                        <tr><td>Protótipo de papel</td><td>6</td><td>Matheus (observador), Felipe (facilitador) e Victor (computador)</td><td><a href="entrega6_relato-m-relato-prototipo-papel.html">Relato</a></td></tr>
+                        <tr><td>Teste de usabilidade com pensar em voz alta</td><td>7</td><td>Matheus</td><td><a href="entrega7_relato-m-relato-alta-fidelidade.html">Relato</a></td></tr>
+                        <tr><td>Inspeção de Fagan</td><td>8</td><td>Matheus (inspetor de Felipe); Grupo 1 com Felipe</td><td><a href="inspecao8.html">Verificação</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Matheus do Vale Lameira (2026).</p>
+            <h3 class="doc-subsection" id="mf-artefatos">3. Artefatos e atividades por etapa (tópico 8)</h3>
+            <p class="doc-text">A <a href="#tab-9">Tabela 9</a> segue o exemplo da planilha do professor, com um hiperlink por documento.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption><span id="tab-9"></span>Tabela 9: artefatos e atividades que fiz em cada etapa, no formato da Tabela 1 do plano (A, autor ou coautor; R, revisor).</caption>
+                    <thead><tr><th>Etapa</th><th>Artefato ou atividade</th><th>Matheus do Vale Lameira</th><th>Documentos</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Página inicial</td><td>A, R</td><td><a href="index.html">Página inicial</a> · <a href="equipe.html">Equipe</a> · <a href="dashboard.html">Dashboard</a></td></tr>
+                        <tr><td>1</td><td>Atas e apresentações</td><td>A, R</td><td><a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20260905_01.pdf" target="_blank" rel="noopener">Ata de 05/09 (PDF)</a> · <a href="atas.html">Atas</a></td></tr>
+                        <tr><td>1</td><td>Cronograma</td><td>A</td><td><a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/commit/84e2dc2" target="_blank" rel="noopener">Commit: criação da página de cronograma</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/cronograma/Cronograma.pdf" target="_blank" rel="noopener">Cronograma (PDF)</a> · <a href="plan_cronograma.html">Cronograma do projeto</a> · <a href="entrega1_cronograma.html">Cronograma detalhado (geral)</a></td></tr>
+                        <tr><td>1</td><td>Sites avaliados</td><td>A, R</td><td><a href="plan_sites.html">Sites avaliados (em grupo)</a></td></tr>
+                        <tr><td>1</td><td>Site escolhido</td><td>A, R</td><td><a href="plan_sites.html">Sites avaliados (em grupo)</a> · <a href="entrega1_sites.html">Sites avaliados e site selecionado (geral)</a></td></tr>
+                        <tr><td>1</td><td>Rich Picture</td><td>A (equiv.)</td><td><a href="entrega5_relato-m-storyboard.html#m-s2">Equivalente: storyboards (Etapa 5)</a></td></tr>
+                        <tr><td>1</td><td>Ferramentas</td><td>A</td><td><a href="entrega1_ferramentas.html">Ferramentas (documento, em grupo)</a> · <a href="plan_ferramentas.html">Ferramentas (planejamento)</a> · <a href="entrega1_contribuicao.html">Tabela de contribuição, Etapa 1</a></td></tr>
+                        <tr><td>1</td><td>Heatmap</td><td>A, R</td><td><a href="entrega1_heatmap.html">Heatmap (geral)</a> · <a href="plan_heatmap.html">Heatmap</a></td></tr>
+                        <tr><td>1</td><td>Verificação do grupo</td><td>A</td><td><a href="inspecao8.html">Verificação dos artefatos do grupo (Etapa 8)</a></td></tr>
+                        <tr><td>1</td><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao1.html">Inspeção da Etapa 1 (em grupo)</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20260907_01.pdf" target="_blank" rel="noopener">Ata de 07/09 (PDF)</a></td></tr>
+                        <tr><td>2</td><td>Atas e apresentações (artefatos)</td><td>R</td><td><a href="atas.html">Atas</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20260927_01.pdf" target="_blank" rel="noopener">Ata de 27/09 (PDF)</a></td></tr>
+                        <tr><td>2</td><td>Cronograma Executado</td><td>R</td><td><a href="plan_cronograma.html">Cronograma do projeto</a></td></tr>
+                        <tr><td>2</td><td>Existe pelo menos 4 tenicas de elicitação</td><td>A</td><td><a href="entrega2_base.html">Coleta de dados (em grupo)</a> · <a href="entrega2_apendice-a.html">Apêndice A: gravações</a> · <a href="entrega2_contribuicao.html">Tabela de contribuição, Etapa 2</a></td></tr>
+                        <tr><td>2</td><td>Existe pelo menos 4 tenicas de Priorização</td><td>A (2 técnicas)</td><td><a href="entrega2_base.html">Recorrência no brainstorming</a> · <a href="entrega7_relato-m-relato-alta-fidelidade.html">Severidade e frequência</a></td></tr>
+                        <tr><td>2</td><td>Requisitos Elicitados</td><td>A</td><td><a href="entrega2_cenarios.html">Cenários 1 a 7</a></td></tr>
+                        <tr><td>2</td><td>Perfil do Usuario</td><td>A</td><td><a href="entrega2_perfis.html">Perfis, com o Perfil 9 (em grupo)</a> · <a href="entrega2_atributos.html">Atributos dos perfis</a> · <a href="entrega2_contribuicao.html">Tabela de contribuição, Etapa 2</a></td></tr>
+                        <tr><td>2</td><td>Entrega 2</td><td>A</td><td><a href="entrega2.html">Entrega 2 (em grupo)</a> · <a href="entrega2_etica.html">Aspectos éticos</a> · <a href="entrega2_personas.html">Persona Caio Ferreira</a> · <a href="entrega2_elenco.html">Elenco de personas</a> · <a href="entrega2_tarefas.html#tar-03">HTA da TAR-03</a> · <a href="entrega2_tarefas.html#tar-04">HTA da TAR-04</a> · <a href="entrega2_tarefas.html#tar-11">HTA da TAR-11</a></td></tr>
+                        <tr><td>2</td><td>Verificação do grupo</td><td>A</td><td><a href="entrega2_lv-coleta.html">Lista de verificação: coleta</a> · <a href="entrega2_lv-perfil.html">Lista de verificação: perfil</a> · <a href="entrega2_lv-personas.html">Lista de verificação: personas</a> · <a href="entrega2_lv-cenarios.html">Lista de verificação: cenários</a> · <a href="entrega2_lv-hta.html">Lista de verificação: HTA</a> · <a href="entrega2_lv-ctt.html">Lista de verificação: CTT</a></td></tr>
+                        <tr><td>2</td><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao2.html">Inspeção da Etapa 2 (em grupo)</a></td></tr>
+                        <tr><td>3</td><td>Atas e apresentações (artefatos)</td><td>A, R</td><td><a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20261006_01.pdf" target="_blank" rel="noopener">Ata de 06/10 (PDF)</a> · <a href="https://youtu.be/CoGg98Yhw5s" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 3</a> · <a href="atas.html">Atas</a></td></tr>
+                        <tr><td>3</td><td>Características da Plataforma</td><td>A</td><td><a href="entrega3_plataforma.html">Características da plataforma (com Felipe)</a> · <a href="entrega3_contribuicao.html">Tabela de contribuição, Etapa 3</a></td></tr>
+                        <tr><td>3</td><td>Princípios Gerais do Projeto</td><td>A</td><td><a href="entrega3_principios.html">Princípios gerais (com Felipe)</a> · <a href="entrega3_contribuicao.html">Tabela de contribuição, Etapa 3</a></td></tr>
+                        <tr><td>3</td><td>Guia de Estilo</td><td>A</td><td><a href="entrega3_guia.html">Guia de estilo (com Felipe)</a> · <a href="entrega3_contribuicao.html">Tabela de contribuição, Etapa 3</a></td></tr>
+                        <tr><td>3</td><td>Metas de Usabilidade</td><td>A</td><td><a href="entrega3_metas.html">Metas de usabilidade (com Felipe)</a></td></tr>
+                        <tr><td>3</td><td>Verificação do grupo</td><td>A</td><td><a href="entrega3_lv-principios.html">Lista de verificação: princípios</a> · <a href="entrega3_lv-plataforma.html">Lista de verificação: plataforma</a> · <a href="entrega3_lv-metas.html">Lista de verificação: metas</a> · <a href="entrega3_lv-guia.html">Lista de verificação: guia de estilo</a></td></tr>
+                        <tr><td>3</td><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao3.html">Inspeção da Etapa 3 (em grupo)</a></td></tr>
+                        <tr><td>4</td><td>Atas e apresentações</td><td>A, R</td><td><a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20261012_01.pdf" target="_blank" rel="noopener">Ata de 12/10 (PDF)</a> · <a href="https://youtu.be/EAJJUwOkjUA" target="_blank" rel="noopener">Vídeo de apresentação da Entrega 4</a> · <a href="atas.html">Atas</a></td></tr>
+                        <tr><td>4</td><td>Planejamento da avaliação do storyboard</td><td>A</td><td><a href="entrega4_storyboard.html">Planejamento: storyboard (em grupo)</a> · <a href="entrega4_contribuicao.html">Tabela de contribuição, Etapa 4</a></td></tr>
+                        <tr><td>4</td><td>Planejamento do relato dos resultados da avaliação do Storyboard</td><td>A</td><td><a href="entrega4_planejamento-relato-matheus.html">Relato: visão geral</a> · <a href="entrega4_relato-m-sessao-severidade.html">Relato: sessão e severidade</a> · <a href="entrega4_relato-m-resultados.html">Relato: modelos de resultados</a> · <a href="entrega4_relato-m-hipoteses-comunicacao.html">Relato: hipóteses e comunicação</a> · <a href="entrega4_relato-m-problemas-reprojeto.html">Relato: problemas e reprojeto</a></td></tr>
+                        <tr><td>4</td><td>Storyboards</td><td>A</td><td><a href="entrega4_planejamento-relato-matheus.html">Relato: visão geral</a> · <a href="entrega5_relato-m-storyboard.html#m-s2">Storyboards do Simulador de IRA e do Street View</a></td></tr>
+                        <tr><td>4</td><td>Planejamento da avaliação da análise de tarefas</td><td>A</td><td><a href="entrega4_analise-tarefas.html">Planejamento: análise de tarefas (em grupo)</a> · <a href="entrega4_contribuicao.html">Tabela de contribuição, Etapa 4</a></td></tr>
+                        <tr><td>4</td><td>Planejamento do relato dos resultados da Avaliação da Análise de Tarefas</td><td>A</td><td><a href="entrega4_planejamento-relato-matheus.html">Relato: visão geral</a> · <a href="entrega4_relato-m-sessao-severidade.html">Relato: sessão e severidade</a> · <a href="entrega4_relato-m-resultados.html">Relato: modelos de resultados</a> · <a href="entrega4_relato-m-hipoteses-comunicacao.html">Relato: hipóteses e comunicação</a> · <a href="entrega4_relato-m-problemas-reprojeto.html">Relato: problemas e reprojeto</a></td></tr>
+                        <tr><td>4</td><td>Verificação do grupo</td><td>A</td><td><a href="entrega4_lv-visao.html">Lista de verificação do storyboard, 15 itens (com Felipe)</a></td></tr>
+                        <tr><td>4</td><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao4.html">Inspeção da Etapa 4 (em grupo)</a></td></tr>
+                        <tr><td>4</td><td>cronograma</td><td>A</td><td><a href="entrega4_cronograma.html">Cronograma da Entrega 4 (em grupo)</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20261013_01.pdf" target="_blank" rel="noopener">Ata de 13/10 (PDF)</a></td></tr>
+                        <tr><td>5</td><td>Atas e apresentações</td><td>A, R</td><td><a href="https://youtu.be/_XJFRji_GnI" target="_blank" rel="noopener">Vídeo da avaliação do storyboard, parte 1: Simulador de IRA</a> · <a href="https://youtu.be/GDgbN-9HpE0" target="_blank" rel="noopener">Vídeo da avaliação do storyboard, parte 2: Street View</a> · <a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20261018_01.pdf" target="_blank" rel="noopener">Ata de 18/10 (PDF)</a> · <a href="atas.html">Atas</a></td></tr>
+                        <tr><td>5</td><td>Cronograma</td><td>R</td><td><a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20261018_01.pdf" target="_blank" rel="noopener">Ata de 18/10 (PDF)</a></td></tr>
+                        <tr><td>5</td><td>Execução da Avaliação do Storyboard</td><td>A, R</td><td><a href="entrega5_relato-m-resultados.html">Execução e relato da avaliação</a> · <a href="https://youtu.be/s32DnwO4Fzo" target="_blank" rel="noopener">Vídeo do teste-piloto, Entrega 5</a> · <a href="entrega5_relato-f-storyboard.html">Felipe: relato do storyboard (validei)</a></td></tr>
+                        <tr><td>5</td><td>Avaliação da Análise de Tarefas</td><td>A, R</td><td><a href="entrega5_relato-m-resultados.html">Execução e relato da avaliação</a> · <a href="entrega5_relato-f-tarefas.html">Felipe: relato da análise de tarefas (validei)</a></td></tr>
+                        <tr><td>5</td><td>Planejamento da Avaliação do Protótipo de Papel</td><td>A, R</td><td><a href="entrega5_relato-m-prototipo-papel.html">Planejamento da avaliação do protótipo de papel</a> · <a href="entrega5_relato-f-prototipo-papel.html">Felipe: planejamento do protótipo de papel (validei)</a></td></tr>
+                        <tr><td>5</td><td>Planejamento do Relato do Protótipo de Papel</td><td>A, R</td><td><a href="entrega5_relato-m-relato-prototipo.html">Planejamento do relato do protótipo de papel</a> · <a href="entrega5_relato-f-relato-prototipo.html">Felipe: planejamento do relato (validei)</a></td></tr>
+                        <tr><td>5</td><td>Protótipo de Papel</td><td>A</td><td><a href="entrega5_relato-m-prototipo-papel.html">Planejamento da avaliação do protótipo de papel</a> · <a href="entrega6_relato-m-prototipo-papel.html">Protótipo de papel</a></td></tr>
+                        <tr><td>5</td><td>Verificação do grupo (inclui planejamento da verificação)</td><td>A</td><td><a href="inspecao8.html">Verificação dos artefatos do grupo (Etapa 8)</a></td></tr>
+                        <tr><td>5</td><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao5.html">Inspeção da Etapa 5 (em grupo)</a></td></tr>
+                        <tr><td>5</td><td>visão geral, storyboards, HTA e CTT, planejamento da avaliação e anexos</td><td>A, R</td><td><a href="entrega5_relato-planejamento-matheus.html">Entrega 5: visão geral</a> · <a href="entrega5_relato-m-storyboard.html#m-s2">Storyboards do Simulador de IRA e do Street View</a> · <a href="entrega5_relato-m-analise-tarefas.html#m-s3">HTA e CTT das duas funcionalidades</a> · <a href="entrega5_relato-m-planejamento-avaliacao.html">Planejamento da avaliação do storyboard e da análise de tarefas</a> · <a href="entrega5_relato-m-anexos-a-c.html">Entrega 5: anexos A a C</a> · <a href="entrega5_relato-m-anexos-d-g.html">Entrega 5: anexos D a G</a> · <a href="entrega5.html">Entrega 5 (página geral)</a> · <a href="entrega5_relato-planejamento-felipe.html">Felipe: visão geral e storyboard (validei)</a> · <a href="entrega5_relato-f-analise-tarefas.html">Felipe: HTA e CTT (validei)</a> · <a href="entrega5_relato-f-anexo-termo.html">Felipe: anexo, termo (validei)</a> · <a href="entrega5_relato-f-anexos-b-e.html">Felipe: anexos B a E (validei)</a></td></tr>
+                        <tr><td>6</td><td>Atas e apresentações</td><td>A, R</td><td><a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20261103_01.pdf" target="_blank" rel="noopener">Ata de 03/11 (PDF)</a> · <a href="atas.html">Atas</a></td></tr>
+                        <tr><td>6</td><td>Cronograma</td><td>A</td><td><a href="entrega6_relato-m-relato-alta-fidelidade.html">Planejamento do relato da alta fidelidade</a></td></tr>
+                        <tr><td>6</td><td>Relato dos Resultados do Protótipo de Papel</td><td>A</td><td><a href="entrega6_relato-m-relato-prototipo-papel.html">Relato do protótipo de papel</a> · <a href="https://youtu.be/q5Ce04oQnHU" target="_blank" rel="noopener">Vídeo da sessão do protótipo de papel</a></td></tr>
+                        <tr><td>6</td><td>Planejamento da Avaliação do Protótipo de Alta Fidelidade</td><td>A</td><td><a href="entrega6_relato-m-alta-fidelidade.html">Planejamento da avaliação da alta fidelidade</a></td></tr>
+                        <tr><td>6</td><td>Planejamento do Relato dos Resultados da Avaliação do Protótipo de Alta Fidelidade</td><td>A</td><td><a href="entrega6_relato-m-relato-alta-fidelidade.html">Planejamento do relato da alta fidelidade</a></td></tr>
+                        <tr><td>6</td><td>Verificação do grupo (inclui planejamento da verificação)</td><td>A</td><td><a href="entrega6_lv-visao.html">Lista de verificação da Entrega 6 (em grupo)</a> · <a href="https://youtu.be/9UXauTqQSq4" target="_blank" rel="noopener">Vídeo da lista de verificação da Entrega 6</a></td></tr>
+                        <tr><td>6</td><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao6.html">Inspeção da Etapa 6 (em grupo)</a></td></tr>
+                        <tr><td>6</td><td>visão geral, protótipo de papel e anexos</td><td>A</td><td><a href="entrega6_relato-m-visao-geral.html">Entrega 6: visão geral</a> · <a href="entrega6_relato-m-prototipo-papel.html">Protótipo de papel</a> · <a href="entrega6_relato-m-anexos-a-c.html">Entrega 6: anexos A a C</a> · <a href="entrega6_relato-m-anexos-d-f.html">Entrega 6: anexos D a F</a></td></tr>
+                        <tr><td>7</td><td>Atas e apresentações</td><td>R</td><td><a href="https://github.com/Interacao-Humano-Computador/2026.2-Grupo02/blob/gitpages/documentos/atas/IHC_AtaReuniao_20261116_01.pdf" target="_blank" rel="noopener">Ata de 16/11 (PDF)</a></td></tr>
+                        <tr><td>7</td><td>Cronograma</td><td>A</td><td><a href="entrega7_relato-m-planejamento-alta-fidelidade.html">Planejamento da avaliação</a></td></tr>
+                        <tr><td>7</td><td>Relato dos Resultados do Protótipo de Alta fidelidade</td><td>A</td><td><a href="entrega7_relato-m-relato-alta-fidelidade.html">Relato dos resultados</a> · <a href="https://youtu.be/-4N_pkfInGk" target="_blank" rel="noopener">Vídeo do teste-piloto, Entrega 7</a> · <a href="https://youtu.be/64iYZ0kyk9I" target="_blank" rel="noopener">Vídeo da sessão P01</a> · <a href="https://youtu.be/72ukxd1-WYo" target="_blank" rel="noopener">Vídeo da sessão P02</a></td></tr>
+                        <tr><td>7</td><td>Verificação do grupo (inclui planejamento da verificação)</td><td>A</td><td><a href="entrega7_lv-visao.html">Lista de verificação da Entrega 7, 15 itens</a> · <a href="https://youtu.be/EMS_GW9iFEQ" target="_blank" rel="noopener">Vídeo da lista de verificação da Entrega 7</a></td></tr>
+                        <tr><td>7</td><td>Verificação do grupo + 1</td><td>A</td><td><a href="inspecao7.html">Inspeção da Etapa 7 (em grupo)</a></td></tr>
+                        <tr><td>7</td><td>protótipo, planejamento, anexos, aval e legenda</td><td>A</td><td><a href="entrega7_relato-m-prototipo-alta-fidelidade.html">Protótipo de alta fidelidade: visão geral</a> · <a href="prototipo-matheus/index.html">Protótipo do Street View</a> · <a href="entrega7_relato-m-planejamento-alta-fidelidade.html">Planejamento da avaliação</a> · <a href="entrega7_relato-m-anexos-a-c.html">Entrega 7: anexos A a C</a> · <a href="entrega7_relato-m-anexos-d-f.html">Entrega 7: anexos D a F</a> · <a href="entrega7_relato-m-anexo-g-guia-aplicacao.html">Entrega 7: anexo G</a> · <a href="entrega7_aval-professor.html">Aval do professor</a> · <a href="entrega7_legenda.html">Legenda dos códigos</a> · <a href="entrega7.html">Entrega 7 (página geral)</a></td></tr>
+                        <tr><td>8</td><td>Atas e apresentações</td><td>A</td><td><a href="https://youtu.be/N_aQPGPILEs" target="_blank" rel="noopener">Vídeo da inspeção</a></td></tr>
+                        <tr><td>8</td><td>Cronograma</td><td>A</td><td><a href="plan_cronograma.html">Cronograma do projeto, Entrega 8</a></td></tr>
+                        <tr><td>8</td><td>V&amp;V</td><td>A, R</td><td><a href="inspecao8.html">Inspeção dos artefatos de Felipe, 105 itens</a> · <a href="docs/Grupo2InspecaoArtefatosFelipePorMatheus.pdf">PDF da inspeção</a> · <a href="inspecao8_grupo1.html">Inspeção do Grupo 1 (com Felipe)</a></td></tr>
+                        <tr><td>8</td><td>montagem da lista de verificação de 105 itens</td><td>A</td><td><a href="docs/Grupo2ListaVerificacaoGeralArtefatosIHC.pdf">Lista de verificação de 105 itens (montagem)</a></td></tr>
+                        <tr><td>Final</td><td>Site escolhido</td><td>A</td><td><a href="entregafinal_m-visao-geral.html#mf-site">Site selecionado</a></td></tr>
+                        <tr><td>Final</td><td>Ciclo de vida</td><td>A</td><td><a href="entregafinal_m-visao-geral.html#mf-ciclo">Ciclo de vida</a></td></tr>
+                        <tr><td>Final</td><td>Planejamento dos recursos e das entregas</td><td>A</td><td><a href="entregafinal_m-cronograma.html#mf-cronograma">Cronograma e recursos</a></td></tr>
+                        <tr><td>Final</td><td>Execução do projeto</td><td>A</td><td><a href="entregafinal_m-execucao.html#mf-execucao">Execução</a></td></tr>
+                        <tr><td>Final</td><td>Resultados Alcançados</td><td>A</td><td><a href="entregafinal_m-visao-geral.html#mf-resultados">Resultados</a></td></tr>
+                        <tr><td>Final</td><td>Ferramentas</td><td>A</td><td><a href="entregafinal_m-sinteses.html#mf-ferramentas">Ferramentas</a></td></tr>
+                        <tr><td>Final</td><td>Técnicas utilizadas</td><td>A</td><td><a href="entregafinal_m-sinteses.html#mf-tecnicas">Técnicas</a></td></tr>
+                        <tr><td>Final</td><td>Artefatos</td><td>A</td><td><a href="entregafinal_m-sinteses.html#mf-artefatos">Artefatos</a></td></tr>
+                        <tr><td>Final</td><td>Avaliações dos protótipos</td><td>A</td><td><a href="entregafinal_m-sinteses.html#mf-avaliacoes">Avaliações</a></td></tr>
+                        <tr><td>Final</td><td>Método de Verificação</td><td>A</td><td><a href="inspecao8.html#metodo">Método de Fagan</a></td></tr>
+                        <tr><td>Final</td><td>Apresentações</td><td>A</td><td><a href="entregafinal_m-sinteses.html#mf-videos">Vídeos</a></td></tr>
+                        <tr><td>Final</td><td>Facilidades e dificuldades</td><td>A</td><td><a href="entregafinal_m-reflexao.html#mf-facilidades">Facilidades e dificuldades</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Matheus do Vale Lameira (2026); as três abas completas, com a evidência de cada marcação, estão na <a href="participacao-matheus.html">página de participação</a>.</p>
+            <h3 class="doc-subsection" id="mf-avaliacoes">4. Avaliações dos protótipos (tópico 9)</h3>
+            <p class="doc-text">A <a href="#tab-10">Tabela 10</a> reúne as três rodadas de avaliação, com os papéis de cada integrante e o número de participantes.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption><span id="tab-10"></span>Tabela 10: avaliações dos protótipos de que participei.</caption>
+                    <thead><tr><th>Entrega</th><th>Avaliação</th><th>Data</th><th>Participantes</th><th>Integrantes e papéis</th><th>Relato</th></tr></thead>
+                    <tbody>
+                        <tr><td>5</td><td>Storyboard e análise de tarefas (Simulador de IRA e Street View)</td><td>23/10</td><td>1 (P01)</td><td>Matheus (avaliador)</td><td><a href="entrega5_relato-m-resultados.html">Relato</a></td></tr>
+                        <tr><td>6</td><td>Protótipo de papel (Street View)</td><td>03/11</td><td>2 (P01 e P02)</td><td>Matheus (observador), Felipe (facilitador), Victor (computador)</td><td><a href="entrega6_relato-m-relato-prototipo-papel.html">Relato</a></td></tr>
+                        <tr><td>7</td><td>Teste de usabilidade do protótipo de alta fidelidade (Street View)</td><td>12 e 13/11</td><td>2 (P01 e P02)</td><td>Matheus (avaliador)</td><td><a href="entrega7_relato-m-relato-alta-fidelidade.html">Relato</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Matheus do Vale Lameira (2026).</p>
+            <h3 class="doc-subsection" id="mf-videos">5. Vídeos das verificações, reuniões e apresentações (tópicos 10 e 12)</h3>
+            <p class="doc-text">O plano pede a tabela de vídeos nos tópicos 10 e 12, este só para as apresentações; a <a href="#tab-11">Tabela 11</a> atende aos dois, e a coluna Tipo separa as apresentações.</p>
+            <div class="table-wrapper">
+                <table class="table-standard">
+                    <caption><span id="tab-11"></span>Tabela 11: vídeos de verificações, reuniões e apresentações de que participei, com os integrantes de cada gravação.</caption>
+                    <thead><tr><th>Etapa</th><th>Tipo</th><th>Vídeo</th><th>Integrantes na gravação</th><th>Fonte dos nomes</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Inspeção</td><td><a href="https://www.youtube.com/watch?v=sc6WnkltUWU" target="_blank" rel="noopener">Inspeção da Etapa 1</a></td><td>Felipe, Matheus, Victor e Wanda</td><td>ata de 07/09</td></tr>
+                        <tr><td>2</td><td>Reunião com usuários</td><td><a href="https://youtu.be/r89nhXXu1R0" target="_blank" rel="noopener">Brainstorming</a></td><td>Felipe, Matheus e Victor</td><td>Apêndice A</td></tr>
+                        <tr><td>2</td><td>Sessão com usuários</td><td><a href="https://youtu.be/WdHU48hT9bA" target="_blank" rel="noopener">Grupo de foco, parte 2</a></td><td>Matheus</td><td>Apêndice A</td></tr>
+                        <tr><td>2</td><td>Sessão com usuário</td><td><a href="https://youtu.be/vWU9vtzYGfo" target="_blank" rel="noopener">Minha entrevista</a></td><td>Matheus</td><td>Apêndice A</td></tr>
+                        <tr><td>2</td><td>Apresentação</td><td><a href="https://youtu.be/S1QbYlfRmTg" target="_blank" rel="noopener">Apresentação da Entrega 2</a></td><td>Grupo</td><td>participação declarada pelo autor</td></tr>
+                        <tr><td>3</td><td>Apresentação</td><td><a href="https://youtu.be/CoGg98Yhw5s" target="_blank" rel="noopener">Apresentação da Entrega 3</a></td><td>Felipe, Matheus, Tiago e Victor</td><td>ata de 06/10</td></tr>
+                        <tr><td>3</td><td>Inspeção</td><td><a href="https://youtu.be/coEfItAoSF4" target="_blank" rel="noopener">Inspeção da Etapa 3</a></td><td>Felipe, Matheus e Victor</td><td>lista de presentes da inspeção</td></tr>
+                        <tr><td>4</td><td>Apresentação</td><td><a href="https://youtu.be/EAJJUwOkjUA" target="_blank" rel="noopener">Apresentação da Entrega 4</a></td><td>Felipe, Matheus e Victor</td><td>ata de 12/10</td></tr>
+                        <tr><td>4</td><td>Verificação</td><td><a href="https://youtu.be/E9qEAd199xQ" target="_blank" rel="noopener">Lista de verificação do storyboard</a></td><td>Felipe e Matheus</td><td>autoria da lista e ata de 13/10</td></tr>
+                        <tr><td>4</td><td>Inspeção</td><td><a href="https://youtu.be/C9DjEsyEbwM" target="_blank" rel="noopener">Inspeção da Etapa 4</a></td><td>Felipe, Matheus, Tiago e Victor</td><td>lista de inspetores</td></tr>
+                        <tr><td>5</td><td>Sessão com usuário</td><td><a href="https://youtu.be/_XJFRji_GnI" target="_blank" rel="noopener">Avaliação do storyboard, parte 1</a></td><td>Matheus</td><td>relato da Entrega 5</td></tr>
+                        <tr><td>5</td><td>Sessão com usuário</td><td><a href="https://youtu.be/GDgbN-9HpE0" target="_blank" rel="noopener">Avaliação do storyboard, parte 2</a></td><td>Matheus</td><td>relato da Entrega 5</td></tr>
+                        <tr><td>5</td><td>Teste-piloto</td><td><a href="https://youtu.be/s32DnwO4Fzo" target="_blank" rel="noopener">Teste-piloto</a></td><td>Matheus</td><td>planejamento da Entrega 5</td></tr>
+                        <tr><td>5</td><td>Inspeção</td><td><a href="https://youtu.be/AUlBjuq78mE" target="_blank" rel="noopener">Inspeção da Etapa 5</a></td><td>Felipe, Matheus e Victor</td><td>lista de inspetores</td></tr>
+                        <tr><td>6</td><td>Apresentação</td><td><a href="https://youtu.be/eVR7WbtU-Vo" target="_blank" rel="noopener">Apresentação da Entrega 6</a></td><td>Felipe e Matheus</td><td>ata de 03/11</td></tr>
+                        <tr><td>6</td><td>Sessão com usuários</td><td><a href="https://youtu.be/q5Ce04oQnHU" target="_blank" rel="noopener">Sessões do protótipo de papel</a></td><td>Felipe, Matheus e Victor</td><td>relato da Entrega 6</td></tr>
+                        <tr><td>6</td><td>Teste-piloto</td><td><a href="https://youtu.be/OMCGGD0u4C0" target="_blank" rel="noopener">Teste-piloto</a></td><td>Matheus</td><td>relato da Entrega 6</td></tr>
+                        <tr><td>6</td><td>Verificação</td><td><a href="https://youtu.be/9UXauTqQSq4" target="_blank" rel="noopener">Lista de verificação e inspeção da Etapa 6</a></td><td>Felipe, Matheus e Victor</td><td>lista da Entrega 6</td></tr>
+                        <tr><td>6</td><td>Inspeção</td><td><a href="https://youtu.be/Ls1QXtju0Is" target="_blank" rel="noopener">Inspeção da Etapa 6</a></td><td>Felipe, Matheus e Victor</td><td>lista de inspetores</td></tr>
+                        <tr><td>7</td><td>Teste-piloto</td><td><a href="https://youtu.be/-4N_pkfInGk" target="_blank" rel="noopener">Teste-piloto</a></td><td>Matheus</td><td>relato da Entrega 7</td></tr>
+                        <tr><td>7</td><td>Sessão com usuário</td><td><a href="https://youtu.be/64iYZ0kyk9I" target="_blank" rel="noopener">Sessão de P01</a></td><td>Matheus</td><td>relato da Entrega 7</td></tr>
+                        <tr><td>7</td><td>Sessão com usuário</td><td><a href="https://youtu.be/72ukxd1-WYo" target="_blank" rel="noopener">Sessão de P02</a></td><td>Matheus</td><td>relato da Entrega 7</td></tr>
+                        <tr><td>7</td><td>Verificação</td><td><a href="https://youtu.be/EMS_GW9iFEQ" target="_blank" rel="noopener">Lista de verificação da Entrega 7</a></td><td>Felipe, Matheus e Victor</td><td>lista da Entrega 7</td></tr>
+                        <tr><td>7</td><td>Inspeção e reunião</td><td><a href="https://youtu.be/Gdg13hBQw9k" target="_blank" rel="noopener">Inspeção da Etapa 7</a></td><td>Felipe, Matheus e Victor</td><td>ata de 16/11</td></tr>
+                        <tr><td>8</td><td>Verificação</td><td><a href="https://www.youtube.com/watch?v=N_aQPGPILEs" target="_blank" rel="noopener">Inspeção dos artefatos de Felipe</a></td><td>Matheus</td><td>canal do autor</td></tr>
+                        <tr><td>8</td><td>Inspeção</td><td><a href="https://youtu.be/sjFnetTaEN4" target="_blank" rel="noopener">Inspeção do Grupo 1</a></td><td>Felipe e Matheus</td><td>página da inspeção</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="doc-source">Fonte: Matheus do Vale Lameira (2026).</p>
+            <h3 class="doc-subsection" id="mf-agradecimentos">6. Agradecimentos e uso de IA generativa</h3>
+            <p class="doc-text">Agradeço aos participantes das sessões e aos colegas do grupo. A ferramenta Claude (Anthropic) foi usada, a meu pedido, para redigir esta página a partir dos registros do site, do repositório e das atas; o uso está detalhado em <a href="entregafinal_m-reflexao.html#mf-ia">ferramentas de IA generativa</a>.</p>
+            <h3 class="doc-subsection" id="mf-referencias">Referências</h3>
+            <ul class="doc-list">
+                <li>SALES, André Barros de. <em>Plano de Ensino: Interação Humano-Computador (FGA0173), Turma 01, 2026/2</em>. Brasília: Universidade de Brasília, Faculdade UnB Gama, 2026.</li>
+                <li>BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da. <em>Interação Humano-Computador</em>. Rio de Janeiro: Elsevier, 2010.</li>
+                <li>GRUPO 02. <em>NoFluxo UnB: projeto da disciplina Interação Humano-Computador</em>. Universidade de Brasília, 2026. Disponível em: &lt;https://interacao-humano-computador.github.io/2026.2-Grupo02/entregas.html&gt;.</li>
+            </ul>
+
+<div class="doc-history">
+<section class="section-container" style="max-width: 1000px; margin: 3rem auto 0; padding: 0 1rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem; font-weight: 400; text-align: left;">Histórico de versão</h2>
+            <div style="overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; background: #000000;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                    <thead><tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Versão</th><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Data</th><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Descrição</th><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Autor(es)</th><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Revisor(es)</th><th style="padding: 1.5rem 1rem; font-weight: 700; color: #fafafa;">Declaração de ferramenta de IA</th></tr></thead>
+                    <tbody>
+                        <tr><td style="padding: 1.5rem 1rem; font-family: 'JetBrains Mono', monospace; color: #e4e4e7;">1.0</td><td style="padding: 1.5rem 1rem; color: #e4e4e7;">30/11/2026</td><td style="padding: 1.5rem 1rem; color: #e4e4e7;">Parte individual da Entrega Final: tópicos 6 a 12 do projeto final</td><td style="padding: 1.5rem 1rem; color: #e4e4e7;">Matheus do Vale Lameira</td><td style="padding: 1.5rem 1rem; color: #e4e4e7;">Revisão do autor pendente</td><td style="padding: 1.5rem 1rem; color: #e4e4e7;">Claude (Anthropic): redação da página a partir dos registros do site, do repositório e das atas, a pedido do autor</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+</div>
+
+                <nav class="doc-prevnext" aria-label="Navegação entre artefatos">
+                    <a class="prev" href="entregafinal_m-execucao.html"><span>← Anterior</span>3. Execução do projeto por etapa do ciclo de vida</a>
+                    <a class="next" href="entregafinal_m-reflexao.html"><span>Próximo →</span>5. Facilidades, dificuldades e IA generativa</a>
+                </nav>
+            </article>
+                <nav class="doc-toc" aria-label="Índice desta página">
+                    <p class="doc-toc-title">Índice</p>
+                    <ul id="docTocList"></ul>
+                </nav>
+        </div>
+    </main>
+
+    <footer class="footer-institutional">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h3 style="color: #fafafa; margin-bottom: 1rem;">IHC - Grupo 2</h3>
+            <p style="color: #a1a1aa; line-height: 1.6; margin-bottom: 2rem;">
+                Desenvolvido para acompanhar a documentação e o versionamento dos artefatos produzidos ao longo da disciplina.
+            </p>
+            <div style="padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: #71717a; font-size: 0.85rem;">
+                Universidade de Brasília (UnB) &copy; 2026<br>Equipe: darkymeubem, delvale412, felipelp2910, joaopedrosilveira, rafaelbdmelo, tiago.nepo21, wandawright
+            </div>
+        </div>
+    </footer>
+        </div> <!-- fim main-wrapper -->
+    </div> <!-- fim app-layout -->
+
+    <script src="js/components/highContrastBtn.js"></script>
+    <script src="js/components/botaoTamanhoFonte.js"></script>
+    <script src="js/components/docToc.js"></script>
+    <script src="js/components/youHere.js"></script>
+</body>
+</html>
